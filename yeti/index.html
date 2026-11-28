@@ -174,15 +174,15 @@
     <!-- Hero Background Artwork -->
     <div class="absolute inset-0 z-0">
       <img
-        src="image_generation_content/1155218764341186498"
-        alt="The Yeti Challenge — Colossal Frost Yeti Beast in the Blizzard"
-        onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/04070B/38BDF8?text=THE+YETI+CHALLENGE';"
-        class="w-full h-full object-cover object-center scale-105 brightness-90 contrast-115"
+        src="assets/yeti-gloom-hero.webp"
+        alt="A frost-covered Yeti carries a concrete coupon into a pre-dawn beatdown, with headlamps and a shovel flag behind him."
+        fetchpriority="high"
+        class="w-full h-full object-cover object-top brightness-100"
       />
       <!-- Deep Obsidian Vignettes & Icy Cyan Rim Glow -->
-      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/45 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/35 via-obsidian/55 to-obsidian"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-transparent to-obsidian/85"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.12)_0%,#04070B_88%)]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.05)_0%,rgba(4,7,11,0.65)_95%)]"></div>
     </div>
 
     <!-- Live HTML5 Canvas Blizzard Overlay -->
@@ -283,9 +283,9 @@
         <article class="art-frame rounded-2xl overflow-hidden group reveal flex flex-col">
           <div class="relative aspect-[4/5] w-full overflow-hidden bg-glacial">
             <img
-              src="image_generation_content/3291337803680554833"
-              alt="The Beast Awakens — Roaring Frost Yeti Crest"
-              onerror="this.onerror=null; this.src='https://placehold.co/800x1000/0A1018/38BDF8?text=THE+BEAST+AWAKENS';"
+              src="assets/yeti-beast-awakens.webp"
+              alt="A frost-covered Yeti emerges from the woods carrying a concrete coupon."
+              loading="lazy" decoding="async"
               class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
@@ -318,9 +318,9 @@
         <article class="art-frame rounded-2xl overflow-hidden group reveal flex flex-col">
           <div class="relative aspect-[4/5] w-full overflow-hidden bg-glacial">
             <img
-              src="image_generation_content/11203459056454311037"
-              alt="Leave Your Mark — Colossal Yeti Clawed Footprint in Shattered Ice"
-              onerror="this.onerror=null; this.src='https://placehold.co/800x1000/0A1018/38BDF8?text=LEAVE+YOUR+MARK';"
+              src="assets/yeti-leave-your-mark.webp"
+              alt="An enormous Yeti footprint in snow beside a trail of bootprints."
+              loading="lazy" decoding="async"
               class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
@@ -353,9 +353,9 @@
         <article class="art-frame rounded-2xl overflow-hidden group reveal flex flex-col">
           <div class="relative aspect-[4/5] w-full overflow-hidden bg-glacial">
             <img
-              src="image_generation_content/3859198357754747879"
-              alt="Conquer The Summit — Yeti Silhouette on Jagged Peak under Cyan Aurora"
-              onerror="this.onerror=null; this.src='https://placehold.co/800x1000/0A1018/38BDF8?text=CONQUER+THE+SUMMIT';"
+              src="assets/yeti-conquer-the-summit.webp"
+              alt="A Yeti and headlamp-wearing runners crest a snowy ridge beside a shovel flag."
+              loading="lazy" decoding="async"
               class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
@@ -554,9 +554,8 @@
   <script>
     // =========================================================================
     // CONFIGURE TARGET LAUNCH DATE HERE (ISO 8601 Format)
-    // Default: January 16, 2027 at 05:30:00 (approx. 49 days from Nov 28, 2026)
     // =========================================================================
-    const YETI_LAUNCH_DATE = '2027-01-16T05:30:00';
+    const YETI_LAUNCH_DATE = '2026-12-21T05:30:00';
 
     document.addEventListener('DOMContentLoaded', () => {
       /* ---------------------------------------------------------
