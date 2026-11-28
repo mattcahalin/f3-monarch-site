@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE YETI CHALLENGE // F3 Regions — Coming Soon</title>
+  <meta name="description" content="THE YETI CHALLENGE — F3 Monarch, F3 Spirit, F3 Corridor, and More Regions TBD. Coming Soon." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (900), Oswald (700), JetBrains Mono (500, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#04070B',
+            glacial: '#0A1018',
+            frostCard: '#0E1724',
+            iceCyan: '#38BDF8',
+            iceBright: '#7DD3FC',
+            frostWhite: '#F8FAFC',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            oswald: ['Oswald', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          animation: {
+            'pulse-glow': 'pulseGlow 3.6s ease-in-out infinite',
+            'shimmer': 'shimmer 6s linear infinite',
+          },
+          keyframes: {
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.04)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #04070B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #162336;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+
+    /* Glacial Chrome Text */
+    .text-glacial-title {
+      background: linear-gradient(180deg, #F8FAFC 18%, #BAE6FD 62%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 10px 35px rgba(56, 189, 248, 0.35));
+    }
+
+    /* Frosted Obsidian Artwork Frames */
+    .art-frame {
+      background: linear-gradient(165deg, rgba(14, 23, 36, 0.92) 0%, rgba(4, 7, 11, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(125, 211, 252, 0.14);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.45s ease;
+    }
+    .art-frame:hover {
+      transform: translateY(-6px);
+      border-color: rgba(125, 211, 252, 0.65);
+      box-shadow: 0 30px 70px -12px rgba(56, 189, 248, 0.26), 0 0 30px rgba(56, 189, 248, 0.15);
+    }
+
+    /* Confirmed & TBD Region Cards */
+    .region-card {
+      background: linear-gradient(160deg, rgba(10, 16, 24, 0.92) 0%, rgba(4, 7, 11, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: all 0.35s ease;
+    }
+    .region-card:hover {
+      border-color: rgba(125, 211, 252, 0.7);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.18);
+      transform: translateY(-3px);
+    }
+
+    .region-tbd {
+      background: linear-gradient(160deg, rgba(10, 16, 24, 0.55) 0%, rgba(4, 7, 11, 0.85) 100%);
+      border: 1px dashed rgba(125, 211, 252, 0.32);
+      transition: all 0.35s ease;
+    }
+    .region-tbd:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(160deg, rgba(14, 23, 36, 0.75) 0%, rgba(4, 7, 11, 0.95) 100%);
+    }
+
+    /* Subtle Ice Grid Overlay */
+    .bg-frost-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+    }
+
+    /* Smooth Entrance Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-frostWhite antialiased selection:bg-iceCyan selection:text-obsidian overflow-x-hidden">
+
+  <!-- =========================================================
+       MINIMAL TACTICAL TOP BAR (PURE ATMOSPHERIC — NO BUTTONS)
+  ========================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/75 backdrop-blur-md border-b border-iceCyan/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Custom Horned Yeti Skull Emblem + Brand -->
+      <div class="flex items-center gap-3">
+        <!-- Custom SVG 1: Horned Yeti Skull Silhouette -->
+        <svg class="w-8 h-8 text-iceCyan drop-shadow-[0_0_10px_rgba(56,189,248,0.5)]" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Curved Ram/Yeti Horns -->
+          <path d="M13 18C7 16 4 10 7 5C9 9 12 11 16 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35 18C41 16 44 10 41 5C39 9 36 11 32 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Brow & Cranium -->
+          <path d="M15 14L24 9L33 14L35 24L31 32L28 41H20L17 32L13 24L15 14Z" fill="#0A1018" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Fierce Angular Eyes -->
+          <polygon points="17,22 22,24 18,26" fill="#7DD3FC"/>
+          <polygon points="31,22 26,24 30,26" fill="#7DD3FC"/>
+          <!-- Ice Fangs -->
+          <path d="M19 33L21 38L23 33M25 33L27 38L29 33" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <span class="font-oswald font-bold tracking-[0.22em] text-sm sm:text-base text-frostWhite uppercase">
+          F3 <span class="text-iceCyan">//</span> THE YETI CHALLENGE
+        </span>
+      </div>
+
+      <!-- Pure Atmospheric Status Pill -->
+      <div class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-glacial/90 border border-iceCyan/30">
+        <span class="w-2 h-2 rounded-full bg-iceCyan animate-ping"></span>
+        <span class="font-mono font-bold text-[11px] sm:text-xs tracking-[0.2em] text-iceBright uppercase">
+          COMING SOON
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. FULL-BLEED CINEMATIC HERO + SWIRLING BLIZZARD CANVAS
+  ========================================================== -->
+  <section id="hero" class="relative min-h-screen w-full flex flex-col items-center justify-center pt-20 pb-14 px-4 sm:px-6 overflow-hidden">
+    <!-- Hero Background Artwork -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="image_generation_content/1155218764341186498"
+        alt="The Yeti Challenge — Colossal Frost Yeti Beast in the Blizzard"
+        onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/04070B/38BDF8?text=THE+YETI+CHALLENGE';"
+        class="w-full h-full object-cover object-center scale-105 brightness-90 contrast-115"
+      />
+      <!-- Deep Obsidian Vignettes & Icy Cyan Rim Glow -->
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/45 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-transparent to-obsidian/85"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.12)_0%,#04070B_88%)]"></div>
+    </div>
+
+    <!-- Live HTML5 Canvas Blizzard Overlay -->
+    <canvas id="blizzard-canvas" class="absolute inset-0 z-10 pointer-events-none w-full h-full"></canvas>
+
+    <!-- Minimal, High-Impact Hero Typography & Countdown -->
+    <div class="relative z-20 max-w-5xl mx-auto text-center flex flex-col items-center">
+
+      <!-- Custom 4-Claw Yeti Slash Mark SVG -->
+      <div class="mb-5">
+        <svg class="w-16 h-10 sm:w-20 sm:h-12 text-iceCyan drop-shadow-[0_0_16px_rgba(56,189,248,0.65)]" viewBox="0 0 80 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14 4L8 40L15 36L19 6L14 4Z" fill="currentColor"/>
+          <path d="M31 2L26 42L33 38L37 4L31 2Z" fill="#7DD3FC"/>
+          <path d="M49 2L44 42L51 38L55 4L49 2Z" fill="#7DD3FC"/>
+          <path d="M66 4L60 40L67 36L71 6L66 4Z" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <!-- Status Tag -->
+      <p class="font-mono font-bold text-xs sm:text-sm tracking-[0.35em] text-iceBright uppercase mb-4">
+        PREPARE FOR THE BEAST // WINTER CSAUP
+      </p>
+
+      <!-- Monumental Cinzel Title -->
+      <h1 class="font-cinzel font-black text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] uppercase tracking-[0.06em] leading-[0.95] text-glacial-title mb-5 select-none">
+        THE YETI<br />CHALLENGE
+      </h1>
+
+      <!-- Jagged Ice Fang Divider -->
+      <div class="flex items-center justify-center gap-4 w-full max-w-md mb-6">
+        <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-iceCyan/80"></div>
+        <!-- Custom SVG: Jagged Ice Fangs -->
+        <svg class="w-12 h-5 text-iceBright" viewBox="0 0 48 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="4,2 10,16 14,2" fill="currentColor" opacity="0.7"/>
+          <polygon points="18,2 24,19 30,2" fill="#38BDF8"/>
+          <polygon points="34,2 38,16 44,2" fill="currentColor" opacity="0.7"/>
+        </svg>
+        <div class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-iceCyan/80"></div>
+      </div>
+
+      <!-- Punchy One-Line Regional Tagline -->
+      <p class="font-oswald font-bold text-lg sm:text-2xl md:text-3xl tracking-[0.2em] text-frostWhite uppercase mb-10 drop-shadow-[0_4px_14px_rgba(0,0,0,0.95)]">
+        MONARCH <span class="text-iceCyan">•</span> SPIRIT <span class="text-iceCyan">•</span> CORRIDOR <span class="text-iceBright">// MORE REGIONS TBD</span>
+      </p>
+
+      <!-- Crisp Tabular Monospace Countdown Timer -->
+      <div class="w-full max-w-xl rounded-2xl bg-glacial/80 backdrop-blur-xl border border-iceCyan/30 p-4 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_30px_rgba(56,189,248,0.15)]">
+        <div class="flex items-center justify-center gap-2 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-iceCyan animate-pulse"></span>
+          <span class="font-mono font-bold text-[11px] sm:text-xs tracking-[0.28em] text-iceBright uppercase">
+            COMING SOON // FULL INTEL DROP IN
+          </span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 text-center">
+          <div class="rounded-xl bg-obsidian/90 border border-iceCyan/20 py-3 px-2">
+            <span id="cd-days" class="block font-mono font-bold tabular-nums text-2xl sm:text-4xl md:text-5xl text-frostWhite leading-none">00</span>
+            <span class="block font-mono text-[10px] sm:text-xs tracking-[0.22em] text-iceCyan uppercase mt-2">DAYS</span>
+          </div>
+          <div class="rounded-xl bg-obsidian/90 border border-iceCyan/20 py-3 px-2">
+            <span id="cd-hours" class="block font-mono font-bold tabular-nums text-2xl sm:text-4xl md:text-5xl text-frostWhite leading-none">00</span>
+            <span class="block font-mono text-[10px] sm:text-xs tracking-[0.22em] text-iceCyan uppercase mt-2">HRS</span>
+          </div>
+          <div class="rounded-xl bg-obsidian/90 border border-iceCyan/20 py-3 px-2">
+            <span id="cd-mins" class="block font-mono font-bold tabular-nums text-2xl sm:text-4xl md:text-5xl text-frostWhite leading-none">00</span>
+            <span class="block font-mono text-[10px] sm:text-xs tracking-[0.22em] text-iceCyan uppercase mt-2">MIN</span>
+          </div>
+          <div class="rounded-xl bg-obsidian/90 border border-iceBright/40 py-3 px-2">
+            <span id="cd-secs" class="block font-mono font-bold tabular-nums text-2xl sm:text-4xl md:text-5xl text-iceBright leading-none">00</span>
+            <span class="block font-mono text-[10px] sm:text-xs tracking-[0.22em] text-iceBright uppercase mt-2">SEC</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. CUSTOM YETI ARTWORK TRIPTYCH (ART DOES THE TALKING)
+  ========================================================== -->
+  <section id="artwork" class="relative py-20 sm:py-28 bg-obsidian bg-frost-grid border-t border-iceCyan/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Minimal Section Title -->
+      <div class="text-center mb-14 reveal">
+        <span class="font-mono font-bold text-xs tracking-[0.3em] text-iceCyan uppercase block mb-2">
+          // THE LEGEND RISES
+        </span>
+        <h2 class="font-cinzel font-black text-3xl sm:text-5xl md:text-6xl uppercase tracking-[0.08em] text-frostWhite">
+          EARNED IN <span class="text-glacial-title">THE FROST</span>
+        </h2>
+      </div>
+
+      <!-- 3 Custom Yeti Artwork Frames -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- ART 1: THE BEAST AWAKENS -->
+        <article class="art-frame rounded-2xl overflow-hidden group reveal flex flex-col">
+          <div class="relative aspect-[4/5] w-full overflow-hidden bg-glacial">
+            <img
+              src="image_generation_content/3291337803680554833"
+              alt="The Beast Awakens — Roaring Frost Yeti Crest"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x1000/0A1018/38BDF8?text=THE+BEAST+AWAKENS';"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+            <!-- Top Corner Custom Yeti Fang Badge -->
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-md bg-obsidian/80 backdrop-blur-md border border-iceCyan/35 flex items-center gap-2">
+              <svg class="w-4 h-4 text-iceCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 4L8 19L12 11L16 19L19 4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="font-mono font-bold text-[11px] tracking-[0.2em] text-iceBright uppercase">I // FEROCITY</span>
+            </div>
+          </div>
+
+          <div class="p-6 flex items-center justify-between border-t border-iceCyan/15 bg-obsidian/90">
+            <div>
+              <h3 class="font-oswald font-bold text-2xl tracking-[0.14em] text-frostWhite uppercase group-hover:text-iceBright transition-colors">
+                THE BEAST AWAKENS
+              </h3>
+              <p class="font-mono text-xs tracking-[0.2em] text-slate-400 uppercase mt-1">
+                ZERO MERCY IN THE GLOOM
+              </p>
+            </div>
+            <!-- Custom Yeti Claw Mark SVG -->
+            <svg class="w-7 h-7 text-iceCyan/75 group-hover:text-iceBright transition-colors shrink-0" viewBox="0 0 32 32" fill="none">
+              <path d="M7 5L5 27M13 4L11 28M19 4L17 28M25 5L23 27" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- ART 2: LEAVE YOUR MARK -->
+        <article class="art-frame rounded-2xl overflow-hidden group reveal flex flex-col">
+          <div class="relative aspect-[4/5] w-full overflow-hidden bg-glacial">
+            <img
+              src="image_generation_content/11203459056454311037"
+              alt="Leave Your Mark — Colossal Yeti Clawed Footprint in Shattered Ice"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x1000/0A1018/38BDF8?text=LEAVE+YOUR+MARK';"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-md bg-obsidian/80 backdrop-blur-md border border-iceCyan/35 flex items-center gap-2">
+              <svg class="w-4 h-4 text-iceCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M6 4v14M10 3v16M14 3v16M18 4v14" stroke-linecap="round"/>
+              </svg>
+              <span class="font-mono font-bold text-[11px] tracking-[0.2em] text-iceBright uppercase">II // BROTHERHOOD</span>
+            </div>
+          </div>
+
+          <div class="p-6 flex items-center justify-between border-t border-iceCyan/15 bg-obsidian/90">
+            <div>
+              <h3 class="font-oswald font-bold text-2xl tracking-[0.14em] text-frostWhite uppercase group-hover:text-iceBright transition-colors">
+                LEAVE YOUR MARK
+              </h3>
+              <p class="font-mono text-xs tracking-[0.2em] text-slate-400 uppercase mt-1">
+                SHATTER THE COMFORT ZONE
+              </p>
+            </div>
+            <!-- Custom Yeti Paw Print SVG -->
+            <svg class="w-7 h-7 text-iceCyan/75 group-hover:text-iceBright transition-colors shrink-0" viewBox="0 0 32 32" fill="none">
+              <ellipse cx="16" cy="21" rx="7" ry="6" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M8 12L7 7M13 10L13 5M19 10L19 5M24 12L25 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- ART 3: CONQUER THE SUMMIT -->
+        <article class="art-frame rounded-2xl overflow-hidden group reveal flex flex-col">
+          <div class="relative aspect-[4/5] w-full overflow-hidden bg-glacial">
+            <img
+              src="image_generation_content/3859198357754747879"
+              alt="Conquer The Summit — Yeti Silhouette on Jagged Peak under Cyan Aurora"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x1000/0A1018/38BDF8?text=CONQUER+THE+SUMMIT';"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-md bg-obsidian/80 backdrop-blur-md border border-iceCyan/35 flex items-center gap-2">
+              <svg class="w-4 h-4 text-iceCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M2 20L10 6L15 14L18 9L22 20H2Z" stroke-linejoin="round"/>
+              </svg>
+              <span class="font-mono font-bold text-[11px] tracking-[0.2em] text-iceBright uppercase">III // COVETED</span>
+            </div>
+          </div>
+
+          <div class="p-6 flex items-center justify-between border-t border-iceCyan/15 bg-obsidian/90">
+            <div>
+              <h3 class="font-oswald font-bold text-2xl tracking-[0.14em] text-frostWhite uppercase group-hover:text-iceBright transition-colors">
+                CONQUER THE SUMMIT
+              </h3>
+              <p class="font-mono text-xs tracking-[0.2em] text-slate-400 uppercase mt-1">
+                EARNED. NEVER GIVEN.
+              </p>
+            </div>
+            <!-- Custom Jagged Frosted Peak SVG -->
+            <svg class="w-7 h-7 text-iceCyan/75 group-hover:text-iceBright transition-colors shrink-0" viewBox="0 0 32 32" fill="none">
+              <path d="M3 26L13 7L19 17L23 11L29 26H3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M10 13L13 15L16 12" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. F3 REGIONS ALLIANCE + EXPANDABLE TBD SLOTS (NO DIVISIONS)
+  ========================================================== -->
+  <section id="regions" class="relative py-20 sm:py-28 bg-glacial border-t border-iceCyan/15 overflow-hidden">
+    <!-- Subtle Ambient Cyan Radial -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.1)_0%,transparent_65%)] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="text-center mb-14 reveal">
+        <span class="font-mono font-bold text-xs tracking-[0.3em] text-iceBright uppercase block mb-2">
+          // REGIONAL CONVERGENCE
+        </span>
+        <h2 class="font-cinzel font-black text-3xl sm:text-5xl md:text-6xl uppercase tracking-[0.08em] text-frostWhite">
+          THE <span class="text-glacial-title">F3 REGIONS</span>
+        </h2>
+      </div>
+
+      <!-- Confirmed Regions Grid (Clean, Bold, No Divisions) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 reveal">
+
+        <!-- Confirmed 1: F3 MONARCH -->
+        <div class="region-card rounded-2xl p-7 flex flex-col items-center text-center">
+          <!-- Custom Yeti Horned Crest SVG -->
+          <div class="w-14 h-14 rounded-xl bg-obsidian border border-iceCyan/40 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+            <svg class="w-8 h-8 text-iceCyan" viewBox="0 0 36 36" fill="none">
+              <path d="M9 14C5 12 4 8 6 5C7 8 9 9 12 10M27 14C31 12 32 8 30 5C29 8 27 9 24 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M11 12L18 8L25 12L26 21L18 29L10 21L11 12Z" stroke="#7DD3FC" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M15 21L18 25L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="font-mono font-bold text-[11px] tracking-[0.26em] text-iceCyan uppercase mb-1.5">
+            CONFIRMED REGION
+          </span>
+          <h3 class="font-oswald font-bold text-3xl tracking-[0.14em] text-frostWhite uppercase">
+            F3 MONARCH
+          </h3>
+        </div>
+
+        <!-- Confirmed 2: F3 SPIRIT -->
+        <div class="region-card rounded-2xl p-7 flex flex-col items-center text-center">
+          <!-- Custom Yeti 4-Claw Slash Crest SVG -->
+          <div class="w-14 h-14 rounded-xl bg-obsidian border border-iceCyan/40 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+            <svg class="w-8 h-8 text-iceCyan" viewBox="0 0 36 36" fill="none">
+              <path d="M18 4L30 10V20C30 26.5 24.8 31.2 18 33C11.2 31.2 6 26.5 6 20V10L18 4Z" stroke="#7DD3FC" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 12L10 25M16 10L14 26M20 10L18 26M24 12L22 25" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="font-mono font-bold text-[11px] tracking-[0.26em] text-iceCyan uppercase mb-1.5">
+            CONFIRMED REGION
+          </span>
+          <h3 class="font-oswald font-bold text-3xl tracking-[0.14em] text-frostWhite uppercase">
+            F3 SPIRIT
+          </h3>
+        </div>
+
+        <!-- Confirmed 3: F3 CORRIDOR -->
+        <div class="region-card rounded-2xl p-7 flex flex-col items-center text-center">
+          <!-- Custom Jagged Ice Peak Crest SVG -->
+          <div class="w-14 h-14 rounded-xl bg-obsidian border border-iceCyan/40 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+            <svg class="w-8 h-8 text-iceCyan" viewBox="0 0 36 36" fill="none">
+              <path d="M5 27L14 10L19 19L23 13L31 27H5Z" stroke="#7DD3FC" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 15L14 17L17 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="font-mono font-bold text-[11px] tracking-[0.26em] text-iceCyan uppercase mb-1.5">
+            CONFIRMED REGION
+          </span>
+          <h3 class="font-oswald font-bold text-3xl tracking-[0.14em] text-frostWhite uppercase">
+            F3 CORRIDOR
+          </h3>
+        </div>
+
+      </div>
+
+      <!-- Prominent TBD Expansion Slots -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+
+        <!-- TBD Slot 1 -->
+        <div class="region-tbd rounded-2xl p-6 sm:p-7 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <!-- Mysterious Pulsing Frosted Yeti Sigil SVG -->
+            <div class="w-12 h-12 rounded-xl bg-obsidian/90 border border-iceCyan/30 flex items-center justify-center animate-pulse-glow shrink-0">
+              <svg class="w-7 h-7 text-iceBright" viewBox="0 0 32 32" fill="none">
+                <path d="M8 12C5 10 4 7 6 4M24 12C27 10 28 7 26 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <polygon points="16,6 25,13 22,25 10,25 7,13" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/>
+                <text x="16" y="20" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-weight="bold" font-size="11">?</text>
+              </svg>
+            </div>
+            <div>
+              <span class="block font-mono font-bold text-[11px] tracking-[0.26em] text-iceCyan uppercase">
+                EXPANSION INCOMING
+              </span>
+              <h4 class="font-oswald font-bold text-2xl tracking-[0.15em] text-frostWhite/90 uppercase">
+                REGION TBD...
+              </h4>
+            </div>
+          </div>
+          <span class="font-mono text-xs tracking-[0.22em] text-iceBright/80 uppercase hidden sm:inline-block">
+            [ LOCKED ]
+          </span>
+        </div>
+
+        <!-- TBD Slot 2 -->
+        <div class="region-tbd rounded-2xl p-6 sm:p-7 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <!-- Mysterious Pulsing Frosted Yeti Claw Sigil SVG -->
+            <div class="w-12 h-12 rounded-xl bg-obsidian/90 border border-iceCyan/30 flex items-center justify-center animate-pulse-glow shrink-0">
+              <svg class="w-7 h-7 text-iceBright" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <path d="M11 10L10 22M16 9L15 23M21 10L20 22" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="block font-mono font-bold text-[11px] tracking-[0.26em] text-iceCyan uppercase">
+                ADDITIONAL REGIONS INCOMING
+              </span>
+              <h4 class="font-oswald font-bold text-2xl tracking-[0.15em] text-frostWhite/90 uppercase">
+                MORE REGIONS TBD...
+              </h4>
+            </div>
+          </div>
+          <span class="font-mono text-xs tracking-[0.22em] text-iceBright/80 uppercase hidden sm:inline-block">
+            [ STAND BY ]
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. MINIMAL ATMOSPHERIC FOOTER (NO FORMS, NO CTAs)
+  ========================================================== -->
+  <footer class="bg-obsidian border-t border-iceCyan/15 py-12 px-4 sm:px-6 text-center">
+    <div class="max-w-4xl mx-auto flex flex-col items-center gap-4">
+      <!-- Custom Horned Yeti Skull Emblem -->
+      <svg class="w-9 h-9 text-iceCyan/80" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M13 18C7 16 4 10 7 5C9 9 12 11 16 12M35 18C41 16 44 10 41 5C39 9 36 11 32 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M15 14L24 9L33 14L35 24L31 32L28 41H20L17 32L13 24L15 14Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="17,22 22,24 18,26" fill="#7DD3FC"/>
+        <polygon points="31,22 26,24 30,26" fill="#7DD3FC"/>
+      </svg>
+
+      <p class="font-cinzel font-black text-xl sm:text-2xl tracking-[0.14em] text-frostWhite uppercase">
+        THE YETI CHALLENGE
+      </p>
+
+      <p class="font-mono text-xs tracking-[0.25em] text-iceCyan uppercase">
+        F3 MONARCH • F3 SPIRIT • F3 CORRIDOR • + MORE REGIONS TBD
+      </p>
+
+      <p class="font-mono text-[11px] tracking-[0.2em] text-slate-500 uppercase mt-2">
+        FULL SITE &amp; MISSION DETAILS COMING SOON // LEAVE NO MAN WHERE YOU FOUND HIM
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: CONFIGURABLE COUNTDOWN & SWIRLING BLIZZARD
+  ========================================================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURE TARGET LAUNCH DATE HERE (ISO 8601 Format)
+    // Default: January 16, 2027 at 05:30:00 (approx. 49 days from Nov 28, 2026)
+    // =========================================================================
+    const YETI_LAUNCH_DATE = '2027-01-16T05:30:00';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ---------------------------------------------------------
+         1. TABULAR MONOSPACE COUNTDOWN TIMER
+      ---------------------------------------------------------- */
+      const targetTimestamp = new Date(YETI_LAUNCH_DATE).getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMins = document.getElementById('cd-mins');
+      const elSecs = document.getElementById('cd-secs');
+
+      function tickCountdown() {
+        const now = Date.now();
+        const remaining = Math.max(0, targetTimestamp - now);
+
+        const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((remaining / (1000 * 60)) % 60);
+        const secs = Math.floor((remaining / 1000) % 60);
+
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMins.textContent = String(mins).padStart(2, '0');
+        elSecs.textContent = String(secs).padStart(2, '0');
+      }
+
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      /* ---------------------------------------------------------
+         2. HTML5 CANVAS SWIRLING BLIZZARD PARTICLE ENGINE
+      ---------------------------------------------------------- */
+      const canvas = document.getElementById('blizzard-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      function resizeBlizzard() {
+        const hero = document.getElementById('hero');
+        width = canvas.width = hero.offsetWidth;
+        height = canvas.height = hero.offsetHeight;
+      }
+
+      class BlizzardFlake {
+        constructor() {
+          this.spawn(true);
+        }
+
+        spawn(randomY = false) {
+          this.x = Math.random() * (width + 240) - 120;
+          this.y = randomY ? Math.random() * height : -12;
+          this.size = Math.random() * 2.5 + 0.6;
+          this.vx = Math.random() * 2.4 + 0.9;
+          this.vy = Math.random() * 2.6 + 1.3;
+          this.swirlOffset = Math.random() * Math.PI * 2;
+          this.swirlSpeed = Math.random() * 0.02 + 0.008;
+          this.alpha = Math.random() * 0.6 + 0.2;
+          this.isCyanGlint = Math.random() > 0.76;
+        }
+
+        update() {
+          this.swirlOffset += this.swirlSpeed;
+          this.x += this.vx + Math.cos(this.swirlOffset) * 0.75;
+          this.y += this.vy;
+
+          if (this.y > height + 12 || this.x > width + 120) {
+            this.spawn(false);
+          }
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = this.isCyanGlint
+            ? `rgba(125, 211, 252, ${this.alpha})`
+            : `rgba(248, 250, 252, ${this.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      function initBlizzard() {
+        resizeBlizzard();
+        const count = Math.min(160, Math.floor((width * height) / 8500));
+        flakes = Array.from({ length: count }, () => new BlizzardFlake());
+      }
+
+      function renderBlizzard() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < flakes.length; i++) {
+          flakes[i].update();
+          flakes[i].draw();
+        }
+        requestAnimationFrame(renderBlizzard);
+      }
+
+      window.addEventListener('resize', resizeBlizzard);
+      initBlizzard();
+      renderBlizzard();
+
+      /* ---------------------------------------------------------
+         3. SCROLL REVEAL OBSERVER
+      ---------------------------------------------------------- */
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
