@@ -656,7 +656,7 @@
   }
   // Whammy plays a recorded clip in place of the spoken announcement. It's decoded into Web Audio
   // (unlocked on the first touch of the deck) so phones don't block it for coming after a delay.
-  const WHAMMY_CLIP = 'audio/casino/whammy.m4a';
+  const WHAMMY_CLIP = 'audio/casino/whammy.m4a?v=1ed6ddc1';
   let whammyBuf = null, whammyLoading = null;
   function loadWhammy(a) {
     if (whammyBuf || whammyLoading || !a) return;
