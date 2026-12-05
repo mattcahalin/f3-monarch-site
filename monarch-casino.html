@@ -584,6 +584,9 @@
   // A round runs from a shuffle to the next reshuffle. Its settings lock once the first card is drawn.
   const roundStarted = () => drawnThisShuffle() > 0 || !!G.current;
 
+  // How the voice should say exercise names that are written as acronyms.
+  const SPOKEN = { BBSUs: 'Big Boy Sit-Ups' };
+  const spoken = (ex) => SPOKEN[ex] || ex;
   function resolve(id) {
     const [a, b] = id.split(':');
     if (a === 'JK') {
@@ -603,7 +606,7 @@
       return { kind: 'std', suit: a, rank: b, ex, reps, main: `${reps} reps`, sub: `${cardName} · Player's Choice: you pick the exercise`,
         say: `${cardName}. ${reps} reps, player's choice.` };
     }
-    return { kind: 'std', suit: a, rank: b, ex, reps, main: `${reps} ${ex}`, sub: cardName, say: `${cardName}. ${reps} ${ex}.` };
+    return { kind: 'std', suit: a, rank: b, ex, reps, main: `${reps} ${ex}`, sub: cardName, say: `${cardName}. ${reps} ${spoken(ex)}.` };
   }
 
   /* ---- card faces ---- */
