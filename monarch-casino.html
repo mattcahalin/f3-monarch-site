@@ -176,11 +176,11 @@
   .total-chip b { color: #0d1b2a; }
 
   /* Settings sheet */
-  #bp-settings { position: fixed; inset: 0; z-index: 90; background: rgba(5,10,16,0.7); display: flex; align-items: flex-end; justify-content: center; }
-  #bp-settings[hidden] { display: none; }
+  #bp-settings, #bp-resume { position: fixed; inset: 0; z-index: 90; background: rgba(5,10,16,0.7); display: flex; align-items: flex-end; justify-content: center; }
+  #bp-settings[hidden], #bp-resume[hidden] { display: none; }
   .sheet { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #0d1b2a; color: var(--off-white);
     border-radius: 18px 18px 0 0; border-top: 4px solid var(--gold); padding: 18px 18px 28px; }
-  @media (min-width: 640px) { #bp-settings { align-items: center; } .sheet { border-radius: 18px; } }
+  @media (min-width: 640px) { #bp-settings, #bp-resume { align-items: center; } .sheet { border-radius: 18px; } }
   .sheet h3 { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 18px; color: var(--gold-lt); margin-top: 22px; }
   .sheet .hint { font-size: 13px; color: var(--blue-ice); }
   .field { width: 100%; background: #13263a; color: #fff; border: 1px solid rgba(168,200,232,0.35); border-radius: 8px; padding: 9px 10px; font-size: 16px; }
@@ -384,6 +384,18 @@
       </ol>
     </div>
   </section>
+</div>
+
+<!-- RESUME (game opened with a round already underway) -->
+<div id="bp-resume" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bp-resume-title">
+    <h2 id="bp-resume-title" class="font-display font-bold text-2xl" style="color:#fff;">Round in progress</h2>
+    <p class="mt-2" style="color:#a8c8e8;" id="bp-resume-text"></p>
+    <div class="mt-6 grid gap-3">
+      <button type="button" id="bp-resume-continue" class="btn-ghost font-bold px-4 py-3 rounded-xl">Continue This Round</button>
+      <button type="button" id="bp-resume-new" class="btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">New Game &middot; Set the Table</button>
+    </div>
+  </div>
 </div>
 
 <!-- SETTINGS -->
@@ -1012,6 +1024,19 @@
     G.ready = true; saveGame();
     closeSettings(); sndShuffle(); showDeck();
   }
+  // Opening the game always starts at the settings: Set the Table if no card is out yet,
+  // otherwise a choice to continue the saved round or start a new game.
+  function openGamePrompt() {
+    if (!roundStarted()) { G.ready = false; saveGame(); promptRound(); return; }
+    const n = drawnThisShuffle();
+    $('bp-resume-title').textContent = `Round ${G.shuffle} in progress`;
+    $('bp-resume-text').textContent = `${n} card${n === 1 ? '' : 's'} drawn, ${G.deck.length} left in the deck. Pick up where you left off, or start a new game and set the table.`;
+    $('bp-resume').hidden = false; document.body.style.overflow = 'hidden';
+    $('bp-resume-new').focus({ preventScroll: true });
+  }
+  function closeResume() { $('bp-resume').hidden = true; document.body.style.overflow = ''; }
+  $('bp-resume-continue').addEventListener('click', closeResume);
+  $('bp-resume-new').addEventListener('click', () => { closeResume(); G = newGame(); saveGame(); showDeck(); promptRound(); });
   $('bp-deal').addEventListener('click', deal);
   $('bp-keep-defaults').addEventListener('click', () => { S = clone(DEFAULTS); saveSettings(); deal(); });
   $('bp-open-settings').addEventListener('click', () => openSettings('edit'));
@@ -1027,11 +1052,12 @@
     currentView = game ? game.id : 'lobby';
     document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'view-' + currentView; });
     if (!$('bp-settings').hidden) closeSettings();
+    if (!$('bp-resume').hidden) closeResume();
     $('bp-locked').hidden = true;
     if (currentView === 'burpee-poker') {
       document.title = 'Burpee Poker | Monarch Casino | F3 Monarch STL';
       if (G.current) showReveal(false); else showDeck();
-      promptRound();
+      openGamePrompt();
       lockScreen();
     } else {
       document.title = 'Monarch Casino | F3 Monarch STL';
