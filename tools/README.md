@@ -23,3 +23,15 @@ Whenever `data/backblasts.md` or `js/beatdown-generator.js` changes, update its 
 ```
 sed -i "s#beatdown-generator.js?v=[0-9a-f]*#beatdown-generator.js?v=$(md5sum js/beatdown-generator.js | cut -c1-8)#; s#backblasts.md?v=[0-9a-f]*#backblasts.md?v=$(md5sum data/backblasts.md | cut -c1-8)#" beatdown-generator.html
 ```
+
+## Monarch Casino court cards
+
+`make_court_cards.py` turns one court-card image (e.g. the Queen of Hearts art) into all four suits:
+it swaps the corner and large suit marks and recolors the rank letters for the other color.
+
+```
+python -I tools/make_court_cards.py Q H path/to/queen-of-hearts.jpg images/casino
+```
+
+Writes `images/casino/queen-S.jpg`, `-H`, `-D`, `-C` (640x896). Suit marks are found automatically in the
+two index corners; check the output, since art with a different layout may need the regions adjusted.

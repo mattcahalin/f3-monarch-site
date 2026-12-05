@@ -202,6 +202,8 @@
   .stepper button:disabled { opacity: 0.35; }
   .stepper output { min-width: 44px; text-align: center; font-weight: 700; font-size: 18px; }
   .extra-opts.off { opacity: 0.4; pointer-events: none; }
+  .sheet-actions { position: sticky; bottom: -28px; margin: 20px -18px -28px; padding: 14px 18px 22px; background: #0d1b2a;
+    border-top: 1px solid rgba(243,217,139,0.35); display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
   .note { font-size: 13px; color: #2a1d00; background: var(--gold-lt); border-radius: 8px; padding: 8px 10px; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -315,7 +317,8 @@
         <h1 class="font-display font-bold text-2xl uppercase tracking-wide" style="color:#fff;">Burpee Poker</h1>
         <button type="button" id="bp-open-settings" class="pill" aria-label="Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span class="hidden sm:inline">Settings</span>
+          <span class="hidden sm:inline" id="bp-gear-label">Settings</span>
+          <svg id="bp-lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </button>
       </div>
 
@@ -324,6 +327,7 @@
         <span class="stat">Drawn <b id="bp-drawn">0</b></span>
         <span class="stat">Shuffle <b id="bp-shuffle">1</b></span>
       </div>
+      <p id="bp-locked" class="note mt-3 text-left" role="status" hidden>Settings are locked once a round starts. Reshuffle the deck to change them for the next round.</p>
 
       <!-- DECK: cut to draw -->
       <div class="screen" id="bp-screen-deck">
@@ -372,7 +376,7 @@
 
       <h2 class="font-display font-bold text-2xl mt-10" style="color:#0d1b2a;">How to Play</h2>
       <ol class="mt-3 space-y-2 list-decimal pl-5" style="color:#1a3a5c;">
-        <li>The Q sets the table in <b>Settings</b>: an exercise for each suit, reps for each card, and whether Jokers and Whammies are in the deck.</li>
+        <li>At the start of each round the Q <b>sets the table</b>: an exercise for each suit, reps for each card, and how many Jokers and Whammies are in the deck. Tap <b>Keep Defaults</b> to skip it. Settings lock once the first card is drawn, until the deck is reshuffled.</li>
         <li>Circle up. The whole PAX plays as one group.</li>
         <li>Hand the phone to the first PAX. He <b>cuts the deck</b>: slide a finger along the cards and let go on the one he wants.</li>
         <li>The card flips. Everyone does it: the suit picks the exercise, the card picks the reps.</li>
@@ -389,7 +393,7 @@
       <h2 id="bp-settings-title" class="font-display font-bold text-2xl" style="color:#fff;">Table Settings</h2>
       <button type="button" id="bp-close-settings" class="pill">Done</button>
     </div>
-    <p id="bp-comp-note" class="note mt-3" hidden>Joker and Whammy changes go into the deck at the next reshuffle.</p>
+    <p id="bp-round-intro" class="hint mt-1" hidden>Check the table before the first card is cut. Settings lock for the rest of the round once a card is drawn.</p>
 
     <h3>Suits &rarr; exercise</h3>
     <div class="mt-2 grid gap-2" id="bp-suit-fields"></div>
@@ -428,6 +432,11 @@
     </div>
 
     <button type="button" id="bp-defaults" class="mt-6 text-sm font-semibold underline" style="color:#a8c8e8;">Reset all settings to defaults</button>
+
+    <div class="sheet-actions" id="bp-round-actions" hidden>
+      <button type="button" id="bp-keep-defaults" class="btn-ghost font-bold px-4 py-3 rounded-xl">Keep Defaults</button>
+      <button type="button" id="bp-deal" class="btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">Deal the Cards</button>
+    </div>
   </div>
 </div>
 
@@ -549,15 +558,19 @@
     for (let i = 1; i <= whammyN(); i++) ids.push('WH:' + i);
     return shuffle(ids);
   }
-  function newGame() { return { deck: buildDeck(), comp: comp(), shuffle: 1, log: [], current: false }; }
+  function newGame() { return { deck: buildDeck(), comp: comp(), shuffle: 1, log: [], current: false, ready: false }; }
   function loadGame() {
     let g = null;
     try { g = JSON.parse(localStorage.getItem(GAME_KEY)); } catch (e) {}
-    return g && Array.isArray(g.deck) && Array.isArray(g.log) ? g : null;
+    if (!g || !Array.isArray(g.deck) || !Array.isArray(g.log)) return null;
+    if (typeof g.ready !== 'boolean') g.ready = g.log.some((l) => l.shuffle === g.shuffle);   // saved before round prompts existed
+    return g;
   }
   let G = loadGame() || newGame();
   const saveGame = () => { try { localStorage.setItem(GAME_KEY, JSON.stringify(G)); } catch (e) {} };
   const drawnThisShuffle = () => G.log.filter((l) => l.shuffle === G.shuffle).length;
+  // A round runs from a shuffle to the next reshuffle. Its settings lock once the first card is drawn.
+  const roundStarted = () => drawnThisShuffle() > 0 || !!G.current;
 
   function resolve(id) {
     const [a, b] = id.split(':');
@@ -599,6 +612,7 @@
     if (a === 'WH') {
       return `<div class="pcard card-art"><img src="images/casino/whammy.jpg" alt="Whammy"></div>`;
     }
+    if (COURT_ART[b]) return `<div class="pcard card-art"><img src="images/casino/${COURT_ART[b]}-${a}.jpg" alt="${RANK_NAME[b]} of ${SUIT_NAME[a]}"></div>`;
     const suit = svgUse('suit-' + a);
     const idx = `<span>${b}</span>${suit}`;
     let mid;
@@ -617,7 +631,10 @@
     return m;
   }
 
-  ['joker', 'whammy'].forEach((n) => { new Image().src = `images/casino/${n}.jpg`; });   // warm the cache so the first flip isn't blank
+  // Court cards use custom art, one image per suit (made with tools/make_court_cards.py).
+  const COURT_ART = { J: 'jack', Q: 'queen', K: 'king' };
+  ['joker', 'whammy'].concat(...Object.values(COURT_ART).map((n) => SUITS.map((s) => `${n}-${s}`)))
+    .forEach((n) => { new Image().src = `images/casino/${n}.jpg`; });   // warm the cache so the first flip isn't blank   // warm the cache so the first flip isn't blank
 
   /* ---- sound + voice ---- */
   let ac = null;
@@ -699,6 +716,7 @@
     const n = G.deck.length;
     fan.innerHTML = '';
     hot = -1;
+    $('bp-cut-hint').textContent = 'Slide along the deck, let go on your card.';
     $('bp-empty').hidden = n > 0;
     fan.hidden = n === 0;
     $('bp-cut-hint').style.visibility = n ? 'visible' : 'hidden';
@@ -735,6 +753,7 @@
   }
   fan.addEventListener('pointerdown', (e) => {
     if (busy || !G.deck.length) return;
+    if (!G.ready) { promptRound(); return; }
     dragging = true;
     try { fan.setPointerCapture(e.pointerId); } catch (err) {}
     const a = audio() || unlockAudio();   // unlock audio on the first touch
@@ -763,6 +782,7 @@
 
   function draw(i) {
     if (busy || i < 0 || i >= G.deck.length) return;
+    if (!G.ready) { promptRound(); return; }
     busy = true;
     loadWhammy(audio() || unlockAudio());   // keyboard draws skip pointerdown
     const card = fan.children[i];
@@ -814,6 +834,11 @@
     $('bp-left').textContent = G.deck.length;
     $('bp-drawn').textContent = drawnThisShuffle();
     $('bp-shuffle').textContent = G.shuffle;
+    const locked = roundStarted();
+    $('bp-lock-icon').toggleAttribute('hidden', !locked);   // SVG has no .hidden property
+    $('bp-gear-label').textContent = locked ? 'Locked' : 'Settings';
+    $('bp-open-settings').setAttribute('aria-label', locked ? 'Settings (locked for this round)' : 'Settings');
+    if (!locked) $('bp-locked').hidden = true;
   }
 
   function totals() {
@@ -857,8 +882,8 @@
     if (ask && drawnThisShuffle() > 0 && !confirm('Shuffle every drawn card back into the deck?')) return;
     G.deck = buildDeck(); G.comp = comp();
     if (drawnThisShuffle() > 0) G.shuffle += 1;
-    G.current = false;
-    saveGame(); sndShuffle(); showDeck(); updateCompNote();
+    G.current = false; G.ready = false;
+    saveGame(); showDeck(); promptRound();
   }
 
   $('bp-done').addEventListener('click', () => { G.current = false; saveGame(); showDeck(); $('bp-stage').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -873,7 +898,7 @@
   $('bp-reshuffle').addEventListener('click', () => reshuffle(true));
   $('bp-newgame').addEventListener('click', () => {
     if (!confirm('Start a new game? This clears the hand history and reshuffles the deck.')) return;
-    G = newGame(); saveGame(); sndShuffle(); showDeck(); updateCompNote();
+    G = newGame(); saveGame(); showDeck(); promptRound();
   });
   $('bp-copy').addEventListener('click', async () => {
     const { reps, counts } = totals();
@@ -950,26 +975,49 @@
     $('bp-jokers').checked = S.jokers; $('bp-joker-ex').value = travel(S.jokerEx, DEFAULTS.jokerEx); $('bp-joker-amt').value = S.jokerAmt;
     $('bp-whammies').checked = S.whammiesOn; syncExtras(); $('bp-whammy-ex').value = travel(S.whammyEx, DEFAULTS.whammyEx);
     $('bp-sound').checked = S.sound; $('bp-speak').checked = S.speak;
-    updateCompNote();
   }
-  // Joker/Whammy count changes rebuild the deck right away if nothing has been drawn yet; otherwise at the next reshuffle.
+  // Joker/Whammy changes rebuild the deck. Settings can only change before a round's first draw, so the deck is always whole here.
   function compChanged() {
-    if (G.comp !== comp() && drawnThisShuffle() === 0 && !G.current) { G.deck = buildDeck(); G.comp = comp(); saveGame(); if (currentView === 'burpee-poker') showDeck(); }
-    updateCompNote();
+    if (G.comp !== comp() && !roundStarted()) { G.deck = buildDeck(); G.comp = comp(); saveGame(); if (currentView === 'burpee-poker') showDeck(); }
   }
-  function updateCompNote() { $('bp-comp-note').hidden = G.comp === comp(); }
 
-  let lastFocus = null;
-  function openSettings() { lastFocus = document.activeElement; fillSettings(); $('bp-settings').hidden = false; document.body.style.overflow = 'hidden'; $('bp-close-settings').focus(); }
+  // Two modes: 'round' is the Set the Table prompt at the start of each round (must Deal or Keep Defaults);
+  // 'edit' is the gear button, only allowed before the round's first draw.
+  let lastFocus = null, sheetMode = 'edit', lockT;
+  function openSettings(mode) {
+    if (mode !== 'round' && roundStarted()) {
+      const n = $('bp-locked'); n.hidden = false; clearTimeout(lockT); lockT = setTimeout(() => { n.hidden = true; }, 5000);
+      return;
+    }
+    sheetMode = mode === 'round' ? 'round' : 'edit';
+    const round = sheetMode === 'round';
+    $('bp-settings-title').textContent = round ? `Set the Table \u00b7 Round ${G.shuffle}` : 'Table Settings';
+    $('bp-round-intro').hidden = !round;
+    $('bp-round-actions').hidden = !round;
+    $('bp-close-settings').hidden = round;
+    lastFocus = document.activeElement; fillSettings();
+    $('bp-settings').hidden = false; document.body.style.overflow = 'hidden';
+    $('bp-settings').querySelector('.sheet').scrollTop = 0;
+    (round ? $('bp-deal') : $('bp-close-settings')).focus({ preventScroll: true });
+  }
   function closeSettings() {
     $('bp-settings').hidden = true; document.body.style.overflow = '';
-    if (G.current) { const last = G.log[G.log.length - 1]; if (last) { $('bp-task-main').textContent = last.main; $('bp-task-sub').textContent = last.sub; } }
-    lastFocus && lastFocus.focus && lastFocus.focus();
+    lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
   }
-  $('bp-open-settings').addEventListener('click', openSettings);
+  function promptRound() {
+    if (currentView === 'burpee-poker' && !G.ready && !roundStarted() && $('bp-settings').hidden) openSettings('round');
+  }
+  function deal() {
+    compChanged();
+    G.ready = true; saveGame();
+    closeSettings(); sndShuffle(); showDeck();
+  }
+  $('bp-deal').addEventListener('click', deal);
+  $('bp-keep-defaults').addEventListener('click', () => { S = clone(DEFAULTS); saveSettings(); deal(); });
+  $('bp-open-settings').addEventListener('click', () => openSettings('edit'));
   $('bp-close-settings').addEventListener('click', closeSettings);
-  $('bp-settings').addEventListener('click', (e) => { if (e.target.id === 'bp-settings') closeSettings(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('bp-settings').hidden) closeSettings(); });
+  $('bp-settings').addEventListener('click', (e) => { if (e.target.id === 'bp-settings' && sheetMode === 'edit') closeSettings(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('bp-settings').hidden && sheetMode === 'edit') closeSettings(); });
 
   /* ================= Router ================= */
   let currentView = 'lobby';
@@ -979,9 +1027,11 @@
     currentView = game ? game.id : 'lobby';
     document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'view-' + currentView; });
     if (!$('bp-settings').hidden) closeSettings();
+    $('bp-locked').hidden = true;
     if (currentView === 'burpee-poker') {
       document.title = 'Burpee Poker | Monarch Casino | F3 Monarch STL';
       if (G.current) showReveal(false); else showDeck();
+      promptRound();
       lockScreen();
     } else {
       document.title = 'Monarch Casino | F3 Monarch STL';
