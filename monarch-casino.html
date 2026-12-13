@@ -596,7 +596,7 @@
     if (a === 'JK') {
       const ex = drawTravel(S.jokerEx, DEFAULTS.jokerEx), amt = S.jokerAmt.trim();
       const pc = ex === PLAYERS_CHOICE ? ' · You pick the travel' : '';
-      return { kind: 'joker', ex, reps: null, main: ex, sub: 'Joker' + pc + (amt ? ' · ' + amt : ''), say: `Joker! ${ex}${amt ? ', ' + amt : ''}.` };
+      return { kind: 'joker', ex, reps: null, main: ex, sub: 'Joker' + pc + (amt ? ' · ' + amt : ''), say: `${ex}${amt ? ', ' + amt : ''}.` };
     }
     if (a === 'WH') {
       const ex = drawTravel(S.whammyEx, DEFAULTS.whammyEx);
@@ -657,7 +657,7 @@
 
   /* ---- sound + voice ---- */
   let ac = null;
-  // An audio context even when card sounds are off, for the Whammy clip.
+  // An audio context even when card sounds are off, for the recorded clips.
   function unlockAudio() {
     if (!S.speak) return null;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -690,26 +690,75 @@
     g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
     o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
   }
-  // Whammy plays a recorded clip in place of the spoken announcement. It's decoded into Web Audio
-  // (unlocked on the first touch of the deck) so phones don't block it for coming after a delay.
+  // Recorded clips: Whammy plays one in place of the spoken announcement, and each Joker opens with one before
+  // its exercise is read out. They're decoded into Web Audio (unlocked on the first touch of the deck) so phones
+  // don't block them for coming after a delay.
   const WHAMMY_CLIP = 'audio/casino/whammy.m4a?v=1ed6ddc1';
-  let whammyBuf = null, whammyLoading = null;
-  function loadWhammy(a) {
-    if (whammyBuf || whammyLoading || !a) return;
-    whammyLoading = fetch(WHAMMY_CLIP).then((r) => r.arrayBuffer())
-      .then((data) => new Promise((ok, bad) => a.decodeAudioData(data, ok, bad)))
-      .then((buf) => { whammyBuf = buf; }).catch(() => {}).finally(() => { whammyLoading = null; });
+  const JOKER_CLIPS = ['a7959082', '5b301a84', 'f6b66911', 'f9c13e2f', '6f792b4f', '30ec4fe0']
+    .map((v, i) => `audio/casino/joker-${i + 1}.m4a?v=${v}`);
+  const clipBufs = {}, clipLoading = {};
+  function loadClips(a) {
+    if (!a) return;
+    [WHAMMY_CLIP].concat(S.speak && jokerN() ? JOKER_CLIPS : []).forEach((url) => {
+      if (clipBufs[url] || clipLoading[url]) return;
+      clipLoading[url] = fetch(url).then((r) => r.arrayBuffer())
+        .then((data) => new Promise((ok, bad) => a.decodeAudioData(data, ok, bad)))
+        .then((buf) => { clipBufs[url] = buf; }).catch(() => {}).finally(() => { delete clipLoading[url]; });
+    });
+  }
+  // Plays one clip at a time. onEnd(played) runs once when it finishes or fails, but not if stopClip() cuts it off.
+  let clip = null;
+  function stopClip() {
+    if (!clip) return;
+    const c = clip; clip = null;
+    clearTimeout(c.timer);
+    try { c.stop(); } catch (e) {}
+  }
+  function playClip(url, onEnd) {
+    stopClip();
+    const c = clip = { stop() {}, timer: 0 };
+    const finish = (played) => { if (clip !== c) return; stopClip(); if (onEnd) onEnd(played); };
+    const buf = clipBufs[url], a = ac;
+    if (a && buf) {
+      if (a.state === 'suspended') a.resume();
+      const src = a.createBufferSource(); src.buffer = buf; src.connect(a.destination);
+      src.onended = () => finish(true);
+      c.stop = () => src.stop();
+      c.timer = setTimeout(() => finish(true), buf.duration * 1000 + 1000);   // in case the phone pauses audio and onended never comes
+      src.start();
+      return;
+    }
+    const el = new Audio(url);
+    c.stop = () => el.pause();
+    c.timer = setTimeout(() => finish(false), 8000);
+    el.onended = () => finish(true); el.onerror = () => finish(false);
+    const pr = el.play(); if (pr) pr.catch(() => finish(false));
   }
   function sndWhammy() {
     if (!S.sound && !S.speak) return;
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
-    const a = ac;
-    if (a && whammyBuf) {
-      if (a.state === 'suspended') a.resume();
-      const src = a.createBufferSource(); src.buffer = whammyBuf; src.connect(a.destination); src.start();
-      return;
+    playClip(WHAMMY_CLIP);
+  }
+  // Every Joker clip gets a turn before any repeats.
+  let jokerBag = [], lastJokerClip = null;
+  function nextJokerClip() {
+    if (!jokerBag.length) {
+      jokerBag = shuffle(JOKER_CLIPS.slice());
+      if (jokerBag[jokerBag.length - 1] === lastJokerClip) jokerBag.reverse();
     }
-    try { const el = new Audio(WHAMMY_CLIP); el.play().catch(() => {}); } catch (e) {}
+    return (lastJokerClip = jokerBag.pop());
+  }
+  function sayJoker(text) {
+    if (!S.speak) return;
+    try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+    playClip(nextJokerClip(), (played) => say(played ? text : 'Joker! ' + text));
+  }
+  // iPhones only allow delayed speech once something has been spoken from a tap, so speak silence on the first draw.
+  let speechPrimed = false;
+  function primeSpeech() {
+    if (speechPrimed || !S.speak || !window.speechSynthesis) return;
+    speechPrimed = true;
+    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
   }
   function sndJoker() { [660, 880, 1320].forEach((f, i) => setTimeout(() => sndTone('triangle', f, f, 0.18, 0.2), i * 90)); }
   function say(text) {
@@ -776,7 +825,7 @@
     dragging = true;
     try { fan.setPointerCapture(e.pointerId); } catch (err) {}
     const a = audio() || unlockAudio();   // unlock audio on the first touch
-    loadWhammy(a);
+    loadClips(a);
     setHot(idxAt(e.clientX));
     e.preventDefault();
   });
@@ -799,11 +848,14 @@
   });
   fan.addEventListener('blur', () => { if (!dragging) setHot(-1); });
 
+  let revealT;   // pending voice for the card just flipped
   function draw(i) {
     if (busy || i < 0 || i >= G.deck.length) return;
     if (!G.ready) { promptRound(); return; }
     busy = true;
-    loadWhammy(audio() || unlockAudio());   // keyboard draws skip pointerdown
+    clearTimeout(revealT); stopClip();       // the last card's clip doesn't talk over this one
+    loadClips(audio() || unlockAudio());     // keyboard draws skip pointerdown
+    primeSpeech();
     const card = fan.children[i];
     if (card) card.classList.add('pulled');
     const id = G.deck.splice(i, 1)[0];
@@ -831,9 +883,9 @@
       void flip.offsetWidth;                      // restart the flip
       requestAnimationFrame(() => flip.classList.add('show'));
       sndFlip();
-      if (last.kind === 'whammy') { setTimeout(sndWhammy, 250); void view.offsetWidth; view.classList.add('whammy-hit'); }
-      if (last.kind === 'joker') setTimeout(sndJoker, 250);
-      if (last.kind !== 'whammy') setTimeout(() => say(last.say), 450);
+      if (last.kind === 'whammy') { revealT = setTimeout(sndWhammy, 250); void view.offsetWidth; view.classList.add('whammy-hit'); }
+      if (last.kind === 'joker') { setTimeout(sndJoker, 250); revealT = setTimeout(() => sayJoker(last.say), S.sound ? 650 : 300); }   // after the chime
+      if (last.kind === 'std') revealT = setTimeout(() => say(last.say), 450);
       $('bp-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       flip.classList.add('show');
@@ -910,6 +962,7 @@
     const last = G.log.pop();
     if (last) G.deck.splice(Math.floor(Math.random() * (G.deck.length + 1)), 0, last.id);
     G.current = false;
+    clearTimeout(revealT); stopClip();
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
     saveGame(); showDeck();
   });
