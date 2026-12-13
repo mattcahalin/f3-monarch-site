@@ -376,7 +376,7 @@
 
       <h2 class="font-display font-bold text-2xl mt-10" style="color:#0d1b2a;">How to Play</h2>
       <ol class="mt-3 space-y-2 list-decimal pl-5" style="color:#1a3a5c;">
-        <li>At the start of each round the Q <b>sets the table</b>: an exercise for each suit, reps for each card, and how many Jokers and Whammies are in the deck. Tap <b>Keep Defaults</b> to skip it. Settings lock once the first card is drawn, until the deck is reshuffled.</li>
+        <li>At the start of each round the Q <b>sets the table</b>: an exercise for each suit, reps for each card, and how many Jokers and Whammies are in the deck. Set the Joker or Whammy exercise to <b>Random</b> and each one drawn gets a surprise travel. Tap <b>Keep Defaults</b> to skip it. Settings lock once the first card is drawn, until the deck is reshuffled.</li>
         <li>Circle up. The whole PAX plays as one group.</li>
         <li>Hand the phone to the first PAX. He <b>cuts the deck</b>: slide a finger along the cards and let go on the one he wants.</li>
         <li>The card flips. Everyone does it: the suit picks the exercise, the card picks the reps.</li>
@@ -534,11 +534,15 @@
     ['Lower Body', ['Air Squats', 'Al Gores', 'Bobby Hurleys', 'Bonnie Blairs', 'Hillbillies', 'Imperial Stormtroopers', 'Monkey Humpers']],
     ['Full Body', ['Burpees', 'Groiners', 'Side Straddle Hops', 'Smurf Jacks']],
   ];
-  // Joker / Whammy choices: the travels already on the site (PAX Library glossary + Burpee Timebomb), plus Run a Lap and Player's Choice.
+  // Joker / Whammy choices: the travels already on the site (PAX Library glossary + Burpee Timebomb), plus Run a Lap, Player's Choice and Random.
   const TRAVELS = ['Bear Crawl', 'Crab Walk', 'Gorilla Walk', 'Lunge Walk', 'Murder Bunnies', 'Farmer Carry', 'Rifle Carry', 'Burpee Broad Jumps',
-    'Run a Lap', "Player's Choice"];
+    'Run a Lap'];
   const PLAYERS_CHOICE = "Player's Choice";
-  const travel = (v, d) => (TRAVELS.includes(v) ? v : d);
+  const RANDOM = 'Random';
+  const TRAVEL_CHOICES = TRAVELS.concat(PLAYERS_CHOICE, RANDOM);
+  const travel = (v, d) => (TRAVEL_CHOICES.includes(v) ? v : d);
+  // Random picks an actual travel each time a card is drawn (never Player's Choice).
+  const drawTravel = (v, d) => { const t = travel(v, d); return t === RANDOM ? TRAVELS[Math.floor(Math.random() * TRAVELS.length)] : t; };
   const SUIT_CHOICES = SUIT_EXERCISES.flatMap(([, list]) => list).concat(PLAYERS_CHOICE);
   const suitEx = (s) => (SUIT_CHOICES.includes(S.suits[s]) ? S.suits[s] : DEFAULTS.suits[s]);
   const SET_KEY = 'monarch-casino-burpee-poker-settings';
@@ -590,12 +594,12 @@
   function resolve(id) {
     const [a, b] = id.split(':');
     if (a === 'JK') {
-      const ex = travel(S.jokerEx, DEFAULTS.jokerEx), amt = S.jokerAmt.trim();
+      const ex = drawTravel(S.jokerEx, DEFAULTS.jokerEx), amt = S.jokerAmt.trim();
       const pc = ex === PLAYERS_CHOICE ? ' · You pick the travel' : '';
       return { kind: 'joker', ex, reps: null, main: ex, sub: 'Joker' + pc + (amt ? ' · ' + amt : ''), say: `Joker! ${ex}${amt ? ', ' + amt : ''}.` };
     }
     if (a === 'WH') {
-      const ex = travel(S.whammyEx, DEFAULTS.whammyEx);
+      const ex = drawTravel(S.whammyEx, DEFAULTS.whammyEx);
       const pc = ex === PLAYERS_CHOICE ? ' You pick the travel.' : '';
       return { kind: 'whammy', ex, reps: null, main: ex, sub: 'Whammy!' + pc, say: `Whammy! ${ex}.` };
     }
@@ -961,7 +965,7 @@
   bindText('bp-joker-amt', 'jokerAmt');
   [['bp-joker-ex', 'jokerEx'], ['bp-whammy-ex', 'whammyEx']].forEach(([id, key]) => {
     const sel = $(id);
-    TRAVELS.forEach((t) => { const o = el('option', null, t); o.value = t; sel.append(o); });
+    TRAVEL_CHOICES.forEach((t) => { const o = el('option', null, t); o.value = t; sel.append(o); });
     sel.addEventListener('change', () => { S[key] = sel.value; saveSettings(); });
   });
   $('bp-jokers').addEventListener('change', (e) => { S.jokers = e.target.checked; saveSettings(); syncExtras(); compChanged(); });
