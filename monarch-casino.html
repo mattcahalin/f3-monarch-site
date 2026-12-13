@@ -608,9 +608,9 @@
     const cardName = `${RANK_NAME[b] || b} of ${SUIT_NAME[a]}`;
     if (ex === PLAYERS_CHOICE) {
       return { kind: 'std', suit: a, rank: b, ex, reps, main: `${reps} reps`, sub: `${cardName} · Player's Choice: you pick the exercise`,
-        say: `${cardName}. ${reps} reps, player's choice.` };
+        call: `${reps} reps, player's choice.`, say: `${cardName}. ${reps} reps, player's choice.` };
     }
-    return { kind: 'std', suit: a, rank: b, ex, reps, main: `${reps} ${ex}`, sub: cardName, say: `${cardName}. ${reps} ${spoken(ex)}.` };
+    return { kind: 'std', suit: a, rank: b, ex, reps, main: `${reps} ${ex}`, sub: cardName, call: `${reps} ${spoken(ex)}.`, say: `${cardName}. ${reps} ${spoken(ex)}.` };
   }
 
   /* ---- card faces ---- */
@@ -690,23 +690,31 @@
     g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
     o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
   }
-  // Recorded clips: Whammy plays one in place of the spoken announcement, and each Joker opens with one before
-  // its exercise is read out. They're decoded into Web Audio (unlocked on the first touch of the deck) so phones
+  // Recorded clips: Whammy plays one in place of the spoken announcement, each Joker opens with one before its
+  // exercise is read out, and suited cards are named by one before their reps and exercise are read out. They're decoded into Web Audio (unlocked on the first touch of the deck) so phones
   // don't block them for coming after a delay.
   const WHAMMY_CLIP = 'audio/casino/whammy.m4a?v=1ed6ddc1';
   const JOKER_CLIPS = ['a7959082', '5b301a84', 'f6b66911', 'f9c13e2f', '6f792b4f', '30ec4fe0']
     .map((v, i) => `audio/casino/joker-${i + 1}.m4a?v=${v}`);
+  // All 52 card names in one file, as [start, length] in seconds for Ace to King of each suit.
+  const CARDS_CLIP = 'audio/casino/cards.m4a?v=f2f7b7b7';
+  const CARD_CUES = {
+    S: [[0.16, 1.21], [1.52, 1.05], [2.73, 1.04], [3.92, 1.13], [5.2, 1.14], [6.49, 1.21], [7.85, 1.22], [9.22, 1.07], [10.45, 1.22], [11.82, 1.08], [13.05, 1.18], [14.38, 1.1], [15.63, 1.14]],
+    H: [[16.91, 1.38], [18.44, 1.15], [19.74, 1.24], [21.12, 1.24], [22.52, 1.3], [23.97, 1.34], [25.46, 1.34], [26.96, 1.04], [28.14, 1.24], [29.54, 1.12], [30.81, 1.38], [32.33, 1.22], [33.71, 1.18]],
+    D: [[35.03, 1.4], [36.58, 1.16], [37.9, 1.28], [39.33, 1.36], [40.84, 1.2], [42.19, 1.26], [43.6, 1.39], [45.13, 1.06], [46.34, 1.28], [47.77, 1.08], [49, 1.32], [50.48, 1.25], [51.87, 1.21]],
+    C: [[53.23, 1.02], [54.4, 0.71], [55.26, 1.05], [56.46, 0.75], [57.36, 1], [58.51, 0.86], [59.52, 1.25], [60.93, 1], [62.07, 0.91], [63.13, 1.15], [64.44, 1.02], [65.61, 1.18], [66.94, 1.13]],
+  };
   const clipBufs = {}, clipLoading = {};
   function loadClips(a) {
     if (!a) return;
-    [WHAMMY_CLIP].concat(S.speak && jokerN() ? JOKER_CLIPS : []).forEach((url) => {
+    [WHAMMY_CLIP].concat(S.speak ? [CARDS_CLIP] : [], S.speak && jokerN() ? JOKER_CLIPS : []).forEach((url) => {
       if (clipBufs[url] || clipLoading[url]) return;
       clipLoading[url] = fetch(url).then((r) => r.arrayBuffer())
         .then((data) => new Promise((ok, bad) => a.decodeAudioData(data, ok, bad)))
         .then((buf) => { clipBufs[url] = buf; }).catch(() => {}).finally(() => { delete clipLoading[url]; });
     });
   }
-  // Plays one clip at a time. onEnd(played) runs once when it finishes or fails, but not if stopClip() cuts it off.
+  // Plays one clip at a time, or just the [start, length] part of it. onEnd(played) runs once when it finishes or fails, but not if stopClip() cuts it off.
   let clip = null;
   function stopClip() {
     if (!clip) return;
@@ -714,7 +722,7 @@
     clearTimeout(c.timer);
     try { c.stop(); } catch (e) {}
   }
-  function playClip(url, onEnd) {
+  function playClip(url, onEnd, part) {
     stopClip();
     const c = clip = { stop() {}, timer: 0 };
     const finish = (played) => { if (clip !== c) return; stopClip(); if (onEnd) onEnd(played); };
@@ -724,10 +732,11 @@
       const src = a.createBufferSource(); src.buffer = buf; src.connect(a.destination);
       src.onended = () => finish(true);
       c.stop = () => src.stop();
-      c.timer = setTimeout(() => finish(true), buf.duration * 1000 + 1000);   // in case the phone pauses audio and onended never comes
-      src.start();
+      c.timer = setTimeout(() => finish(true), (part ? part[1] : buf.duration) * 1000 + 1000);   // in case the phone pauses audio and onended never comes
+      if (part) src.start(0, part[0], part[1]); else src.start();
       return;
     }
+    if (part) { finish(false); return; }
     const el = new Audio(url);
     c.stop = () => el.pause();
     c.timer = setTimeout(() => finish(false), 8000);
@@ -752,6 +761,15 @@
     if (!S.speak) return;
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
     playClip(nextJokerClip(), (played) => say(played ? text : 'Joker! ' + text));
+  }
+  // Names the card with its recorded clip, then reads the exercise. If the clips are still loading it waits up to
+  // 1.5 seconds, then has the voice read the whole thing.
+  function sayCard(l, tries = 0) {
+    if (!S.speak) return;
+    if (!clipBufs[CARDS_CLIP] && clipLoading[CARDS_CLIP] && tries < 15) { revealT = setTimeout(() => sayCard(l, tries + 1), 100); return; }
+    const [suit, rank] = l.id.split(':');
+    try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+    playClip(CARDS_CLIP, (played) => say(played ? l.call : l.say), CARD_CUES[suit][RANKS.indexOf(rank)]);
   }
   // iPhones only allow delayed speech once something has been spoken from a tap, so speak silence on the first draw.
   let speechPrimed = false;
@@ -860,7 +878,7 @@
     if (card) card.classList.add('pulled');
     const id = G.deck.splice(i, 1)[0];
     const r = resolve(id);
-    G.log.push({ id, shuffle: G.shuffle, kind: r.kind, ex: r.ex, reps: r.reps, main: r.main, sub: r.sub, say: r.say, t: Date.now() });
+    G.log.push({ id, shuffle: G.shuffle, kind: r.kind, ex: r.ex, reps: r.reps, main: r.main, sub: r.sub, say: r.say, call: r.call, t: Date.now() });
     G.current = true;
     saveGame();
     if (typeof gtag === 'function') gtag('event', 'burpee_poker_draw', { card: id });
@@ -885,7 +903,7 @@
       sndFlip();
       if (last.kind === 'whammy') { revealT = setTimeout(sndWhammy, 250); void view.offsetWidth; view.classList.add('whammy-hit'); }
       if (last.kind === 'joker') { setTimeout(sndJoker, 250); revealT = setTimeout(() => sayJoker(last.say), S.sound ? 650 : 300); }   // after the chime
-      if (last.kind === 'std') revealT = setTimeout(() => say(last.say), 450);
+      if (last.kind === 'std') revealT = setTimeout(() => sayCard(last), 450);
       $('bp-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       flip.classList.add('show');
@@ -1118,6 +1136,7 @@
       document.title = 'Burpee Poker | Monarch Casino | F3 Monarch STL';
       if (G.current) showReveal(false); else showDeck();
       openGamePrompt();
+      if (S.speak) fetch(CARDS_CLIP).catch(() => {});   // download it early so the first card isn't kept waiting
       lockScreen();
     } else {
       document.title = 'Monarch Casino | F3 Monarch STL';
