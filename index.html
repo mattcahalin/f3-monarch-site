@@ -614,7 +614,16 @@
 
 <script>
   (function() {
-    const heroImages = [
+    // TEMPORARY (Yeti contest): the hero rotates the Yeti artwork below.
+    // To go back to the regular photos, change `yetiHeroImages` to
+    // `standardHeroImages` in the `heroImages` line after these lists.
+    const yetiHeroImages = [
+      "yeti/assets/yeti-gloom-hero.webp",
+      "yeti/assets/yeti-beast-awakens.webp",
+      "yeti/assets/yeti-conquer-the-summit.webp",
+      "yeti/assets/yeti-leave-your-mark.webp"
+    ];
+    const standardHeroImages = [
       "images/starfish/IMG_5704.JPG",
       "images/starfish/IMG_5712.JPG",
       "images/starfish/IMG_5714.JPG",
@@ -659,6 +668,7 @@
       "images/starfish/IMG_5810.JPG",
       "images/cincodemayo.JPG"
     ];
+    const heroImages = yetiHeroImages.slice();
 
     for (let i = heroImages.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
