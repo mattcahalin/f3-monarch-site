@@ -206,6 +206,19 @@
     border-top: 1px solid rgba(243,217,139,0.35); display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
   .note { font-size: 13px; color: #2a1d00; background: var(--gold-lt); border-radius: 8px; padding: 8px 10px; }
 
+  /* Glove-friendly controls: big targets, no double-tap zoom, clear press feedback */
+  #view-burpee-poker :is(button, a, label), #bp-settings :is(button, label), #bp-resume button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  #bp-done, #bp-shuffle-empty { min-height: 64px; }
+  #bp-deal, #bp-keep-defaults, #bp-resume-continue, #bp-resume-new, #bp-copy, #bp-newgame { min-height: 56px; }
+  #view-burpee-poker .pill, #bp-close-settings { min-height: 48px; min-width: 48px; padding: 10px 16px; justify-content: center; font-size: 15px; }
+  .glove-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 18px; border-radius: 10px;
+    border: 1.5px solid currentColor; text-decoration: none !important; font-size: 15px; }
+  .stepper button { width: 54px; height: 54px; font-size: 24px; }
+  .opt { min-height: 54px; }
+  .opt input { width: 24px; height: 24px; }
+  .pressing { filter: brightness(0.82); transform: scale(0.97); }
+  .btn-gold.pressing { transform: translateY(4px); box-shadow: 0 2px 0 #8a6b12; }
+
   @media (prefers-reduced-motion: reduce) {
     .marquee::before, .marquee::after, .task-main, .task-sub { animation: none !important; }
     .flip.show { transition-duration: 0.01s; }
@@ -354,7 +367,7 @@
           <p class="task-sub mt-2 text-lg" id="bp-task-sub"></p>
         </div>
         <button type="button" id="bp-done" class="btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-6 px-6 py-4 rounded-xl">Done &middot; Pass the Phone</button>
-        <div><button type="button" id="bp-putback" class="mt-4 text-sm font-semibold underline" style="color:#d8ecdf;">Misdeal? Put it back</button></div>
+        <div><button type="button" id="bp-putback" class="glove-link mt-4 font-semibold" style="color:#d8ecdf;">Misdeal? Put it back</button></div>
       </div>
     </div>
   </section>
@@ -363,7 +376,7 @@
     <div class="max-w-xl mx-auto px-4 py-10">
       <div class="flex items-center justify-between gap-3">
         <h2 class="font-display font-bold text-2xl" style="color:#0d1b2a;">Hand History</h2>
-        <button type="button" id="bp-reshuffle" class="text-sm font-semibold underline" style="color:#5b8db8;">Reshuffle deck</button>
+        <button type="button" id="bp-reshuffle" class="glove-link font-semibold" style="color:#1a3a5c;">Reshuffle deck</button>
       </div>
       <div id="bp-totals" class="mt-3 flex flex-wrap gap-2" hidden></div>
       <ol class="log mt-3" id="bp-log"></ol>
@@ -443,7 +456,7 @@
       <label class="opt"><input type="checkbox" id="bp-speak"><span>Read each card out loud</span></label>
     </div>
 
-    <button type="button" id="bp-defaults" class="mt-6 text-sm font-semibold underline" style="color:#a8c8e8;">Reset all settings to defaults</button>
+    <button type="button" id="bp-defaults" class="glove-link mt-6 font-semibold" style="color:#a8c8e8;">Reset all settings to defaults</button>
 
     <div class="sheet-actions" id="bp-round-actions" hidden>
       <button type="button" id="bp-keep-defaults" class="btn-ghost font-bold px-4 py-3 rounded-xl">Keep Defaults</button>
@@ -837,7 +850,12 @@
     if (cards[hot]) cards[hot].classList.add('hot');
     $('bp-cut-hint').textContent = hot >= 0 ? `Cut at card ${hot + 1} of ${layout.n}. Let go to draw.` : 'Slide along the deck, let go on your card.';
   }
+  // Gloves lose contact for a split second mid-slide. A release only draws once the
+  // finger has stayed off for LIFT_GRACE ms; touching down again keeps the cut going.
+  const LIFT_GRACE = 220;
+  let liftT = null;
   fan.addEventListener('pointerdown', (e) => {
+    if (liftT) { clearTimeout(liftT); liftT = null; }
     if (busy || !G.deck.length) return;
     if (!G.ready) { promptRound(); return; }
     dragging = true;
@@ -853,9 +871,11 @@
     dragging = false;
     const r = fan.getBoundingClientRect();
     if (e.clientY < r.top - 90 || e.clientY > r.bottom + 90) { setHot(-1); return; }   // dragged off the table = cancel
-    if (hot >= 0) draw(hot);
+    if (hot < 0) return;
+    if (e.pointerType === 'mouse') { draw(hot); return; }
+    liftT = setTimeout(() => { liftT = null; if (!dragging && hot >= 0) draw(hot); }, LIFT_GRACE);
   });
-  fan.addEventListener('pointercancel', () => { dragging = false; setHot(-1); });
+  fan.addEventListener('pointercancel', () => { dragging = false; if (liftT) { clearTimeout(liftT); liftT = null; } setHot(-1); });
   fan.addEventListener('keydown', (e) => {
     if (busy || !G.deck.length) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -1147,6 +1167,37 @@
   let rT;
   window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (currentView === 'burpee-poker' && !$('bp-screen-deck').hidden) renderFan(); }, 120); });
   window.addEventListener('hashchange', route);
+
+  // Glove taps: a gloved fingertip wobbles, so the browser often reads the tap as a
+  // tiny scroll and drops the click. If a touch on a Burpee Poker control ends close
+  // to where it started (and on or near the control) but no click arrives, click it.
+  (function gloveTaps() {
+    const SEL = '#view-burpee-poker button, #view-burpee-poker a.pill, #bp-settings button, #bp-settings label.opt, #bp-resume button';
+    const SLOP = 40, PAD = 24, WAIT = 250;   // WAIT: give slow phones time to send their own click first
+    let t = null, clicked = false;
+    document.addEventListener('touchstart', (e) => {
+      const b = e.target.closest && e.target.closest(SEL);
+      if (!b || b.disabled || e.touches.length > 1) { t = null; return; }
+      const p = e.touches[0];
+      t = { b, x: p.clientX, y: p.clientY, sy: window.scrollY, at: Date.now() };
+      b.classList.add('pressing');
+    }, { passive: true, capture: true });
+    const clear = () => { if (t) t.b.classList.remove('pressing'); t = null; };
+    document.addEventListener('touchcancel', clear, { capture: true });
+    document.addEventListener('touchend', (e) => {
+      if (!t) return;
+      const { b, x, y, sy, at } = t; clear();
+      const p = e.changedTouches[0];
+      if (Date.now() - at > 900) return;                                  // a long hold, not a tap
+      if (Math.hypot(p.clientX - x, p.clientY - y) > SLOP) return;          // a real swipe
+      if (Math.abs(window.scrollY - sy) > SLOP) return;                     // the page really scrolled
+      const r = b.getBoundingClientRect();
+      if (p.clientX < r.left - PAD || p.clientX > r.right + PAD || p.clientY < r.top - PAD || p.clientY > r.bottom + PAD) return;
+      clicked = false;
+      setTimeout(() => { if (!clicked && !b.disabled && b.isConnected) b.click(); }, WAIT);
+    }, { capture: true });
+    document.addEventListener('click', () => { clicked = true; }, true);
+  })();
   renderLobby();
   route();
 })();
