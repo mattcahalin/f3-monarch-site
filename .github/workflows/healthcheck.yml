@@ -1,0 +1,65 @@
+name: Site health check
+
+on:
+  schedule:
+    - cron: '0 12 * * *'   # 6:00 AM Central (7:00 AM during daylight time)
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: healthcheck
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tools/healthcheck
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/healthcheck/package-lock.json
+
+      # GitHub's Ubuntu runners already have Google Chrome, so skip Playwright's browser download.
+      - name: Install
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+      - name: Restore check history
+        uses: actions/cache/restore@v4
+        with:
+          path: tools/healthcheck/out/history.json
+          key: healthcheck-history-${{ github.run_id }}
+          restore-keys: healthcheck-history-
+
+      - name: Run checks and email the report
+        run: node healthcheck.mjs
+        env:
+          BROWSER_CHANNEL: chrome
+          RELAY_URL: ${{ secrets.HEALTHCHECK_RELAY_URL }}
+          RELAY_TOKEN: ${{ secrets.HEALTHCHECK_RELAY_TOKEN }}
+
+      - name: Save check history
+        if: always() && hashFiles('tools/healthcheck/out/history.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: tools/healthcheck/out/history.json
+          key: healthcheck-history-${{ github.run_id }}
+
+      - name: Attach report and screenshots to the run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-report
+          path: tools/healthcheck/out/
+          retention-days: 14
+          if-no-files-found: ignore

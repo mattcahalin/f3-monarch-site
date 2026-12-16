@@ -1,0 +1,12 @@
+{
+  "name": "monarch-healthcheck",
+  "private": true,
+  "description": "Daily health check of f3-monarchstl.com; emails a report through the Apps Script relay.",
+  "type": "module",
+  "scripts": {
+    "check": "node healthcheck.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
