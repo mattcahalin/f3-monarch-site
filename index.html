@@ -110,6 +110,18 @@
   .tile-dark { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); border: 1px solid var(--navy-mid); }
   .tile-dark:hover { box-shadow: 0 8px 22px rgba(13,27,42,0.3); transform: translateY(-4px); }
 
+  /* Monarch Bulletin */
+  .bulletin { background: linear-gradient(180deg, #0d1b2a 0%, #13263a 100%); border-bottom: 1px solid #1a3a5c; }
+  .bulletin-poster { display: block; border-radius: 14px; overflow: hidden; border: 2px solid rgba(125,211,252,0.6);
+    box-shadow: 0 0 22px rgba(56,189,248,0.35); }
+  .bulletin-poster:hover { transform: translateY(-3px); box-shadow: 0 0 34px rgba(125,211,252,0.7); }
+  .bulletin-poster img { display: block; width: 100%; height: auto; }
+  .bulletin-btn { display: inline-flex; align-items: center; gap: 10px; font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; background: linear-gradient(180deg, #F8FAFC, #7DD3FC); color: #04070B; padding: 14px 26px; border-radius: 10px;
+    font-size: 18px; min-height: 52px; box-shadow: 0 6px 0 #0e7490, 0 0 20px rgba(56,189,248,0.45); }
+  .bulletin-btn:hover { filter: brightness(1.05); }
+  .bulletin-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0e7490; }
+
   .form-input { background: #ffffff; border: 1px solid var(--blue-ice); color: var(--navy); }
   .form-input:focus { outline: none; border-color: var(--navy-mid); box-shadow: 0 0 0 2px rgba(91,141,184,0.25); }
 
@@ -234,6 +246,27 @@
         </div>
         <h3 class="font-display font-bold text-xl mb-2" style="color:#0d1b2a;">Faith</h3>
         <p class="text-sm leading-relaxed" style="color:#1a3a5c;">A calling to lead and serve &mdash; in our homes, workplaces, and communities. F3 is faith-friendly to all men, regardless of background or belief.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MONARCH BULLETIN
+     To post a new bulletin, change: the image src/alt, the headline, the blurb,
+     and the link (both href="..." values, on the poster and the button). -->
+<section id="bulletin" class="bulletin">
+  <div class="max-w-5xl mx-auto px-4 py-16 md:py-20">
+    <div class="text-center mb-10">
+      <h2 class="font-display font-black text-3xl md:text-4xl" style="color:#F8FAFC;">Monarch Bulletin</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <a href="https://yeti.f3-monarchstl.com/" class="bulletin-poster max-w-sm mx-auto w-full">
+        <img src="images/bulletin/yeti-challenge-poster.jpg" alt="Conquer the Winter: Yeti Challenge. Earned in the frost." width="768" height="1024" loading="lazy">
+      </a>
+      <div class="text-center md:text-left">
+        <h3 class="font-display font-bold text-3xl md:text-4xl" style="color:#BAE6FD;">Conquer the Winter: The Yeti Challenge</h3>
+        <p class="mt-4 text-lg leading-relaxed" style="color:#a8c8e8;">Monarch, Spirit, Corridor and more regions go head to head this winter. Earned in the frost. Get the details and join the challenge.</p>
+        <a href="https://yeti.f3-monarchstl.com/" class="bulletin-btn mt-8">Take the Challenge &rarr;</a>
       </div>
     </div>
   </div>
