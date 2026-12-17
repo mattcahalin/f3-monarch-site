@@ -186,6 +186,7 @@
   .field { width: 100%; background: #13263a; color: #fff; border: 1px solid rgba(168,200,232,0.35); border-radius: 8px; padding: 9px 10px; font-size: 16px; }
   .field:focus { outline: none; border-color: var(--gold-lt); box-shadow: 0 0 0 2px rgba(243,217,139,0.25); }
   .suit-row { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; }
+  .suit-row .suit-badge { align-self: start; margin-top: 4px; }
   .suit-badge { width: 34px; height: 34px; border-radius: 8px; background: #fffdf7; display: flex; align-items: center; justify-content: center; color: #111; }
   .suit-badge.red { color: var(--red); }
   .suit-badge svg { width: 20px; height: 20px; }
@@ -389,7 +390,7 @@
 
       <h2 class="font-display font-bold text-2xl mt-10" style="color:#0d1b2a;">How to Play</h2>
       <ol class="mt-3 space-y-2 list-decimal pl-5" style="color:#1a3a5c;">
-        <li>At the start of each round the Q <b>sets the table</b>: an exercise for each suit, reps for each card, and how many Jokers and Whammies are in the deck. Set the Joker or Whammy exercise to <b>Random</b> and each one drawn gets a surprise travel. Tap <b>Keep Defaults</b> to skip it. Settings lock once the first card is drawn, until the deck is reshuffled.</li>
+        <li>At the start of each round the Q <b>sets the table</b>: an exercise for each suit, reps for each card, and how many Jokers and Whammies are in the deck. Set the Joker or Whammy exercise to <b>Random</b> and each one drawn gets a surprise travel. Don't see the exercise you want? Pick <b>Custom</b> in any list and type your own. Tap <b>Keep Defaults</b> to skip it. Settings lock once the first card is drawn, until the deck is reshuffled.</li>
         <li>Circle up. The whole PAX plays as one group.</li>
         <li>Hand the phone to the first PAX. He <b>cuts the deck</b>: slide a finger along the cards and let go on the one he wants.</li>
         <li>The card flips. Everyone does it: the suit picks the exercise, the card picks the reps.</li>
@@ -438,6 +439,7 @@
       <label class="text-sm">Exercise<select class="field mt-1" id="bp-joker-ex"></select></label>
       <label class="text-sm">Distance / reps<input class="field mt-1" id="bp-joker-amt" maxlength="40" placeholder="e.g. to the light pole"></label>
     </div>
+    <input class="field mt-2 custom-ex" id="bp-joker-custom" maxlength="40" placeholder="Type the Joker exercise" aria-label="Custom Joker exercise" autocomplete="off" hidden>
     </div>
 
     <h3>Whammies</h3>
@@ -448,6 +450,7 @@
       <span class="hint">Whammy cards in the deck</span>
     </div>
     <label class="text-sm block mt-2">Exercise<select class="field mt-1" id="bp-whammy-ex"></select></label>
+    <input class="field mt-2 custom-ex" id="bp-whammy-custom" maxlength="40" placeholder="Type the Whammy exercise" aria-label="Custom Whammy exercise" autocomplete="off" hidden>
     </div>
 
     <h3>Effects</h3>
@@ -539,7 +542,13 @@
     jokers: true, jokerCount: 2, jokerEx: 'Bear Crawl', jokerAmt: '',
     whammiesOn: true, whammies: 1, whammyEx: 'Run a Lap',
     sound: true, speak: true,
+    custom: { S: '', H: '', D: '', C: '', joker: '', whammy: '' },   // typed-in exercises, used when a picker is set to CUSTOM
   };
+  // Picker value meaning "use the exercise typed in the box under it" (S.custom[key]).
+  const CUSTOM = '__custom__';
+  const CUSTOM_LABEL = 'Custom (type your own)…';
+  const MAX_CUSTOM = 40;
+  const customText = (key) => String((S.custom && S.custom[key]) || '').trim().slice(0, MAX_CUSTOM);
   // Suit choices: the non-travel exercises in the PAX Library glossary (sections 4-7), plus Player's Choice.
   const SUIT_EXERCISES = [
     ['Upper Body', ['Carolina Dry Docks', 'Derkins', 'Diamond Merkins', 'Hand-Release Merkins', 'Incline Merkins', 'Merkins', 'Peter Parkers', 'Ranger Merkins', 'Werkins']],
@@ -553,11 +562,17 @@
   const PLAYERS_CHOICE = "Player's Choice";
   const RANDOM = 'Random';
   const TRAVEL_CHOICES = TRAVELS.concat(PLAYERS_CHOICE, RANDOM);
-  const travel = (v, d) => (TRAVEL_CHOICES.includes(v) ? v : d);
+  const travel = (v, d) => (TRAVEL_CHOICES.includes(v) || v === CUSTOM ? v : d);
   // Random picks an actual travel each time a card is drawn (never Player's Choice).
-  const drawTravel = (v, d) => { const t = travel(v, d); return t === RANDOM ? TRAVELS[Math.floor(Math.random() * TRAVELS.length)] : t; };
+  // Custom uses the typed-in exercise, or the default if the box was left empty.
+  const drawTravel = (v, d, key) => {
+    const t = travel(v, d);
+    if (t === CUSTOM) return customText(key) || d;
+    return t === RANDOM ? TRAVELS[Math.floor(Math.random() * TRAVELS.length)] : t;
+  };
   const SUIT_CHOICES = SUIT_EXERCISES.flatMap(([, list]) => list).concat(PLAYERS_CHOICE);
-  const suitEx = (s) => (SUIT_CHOICES.includes(S.suits[s]) ? S.suits[s] : DEFAULTS.suits[s]);
+  const suitPick = (s) => (SUIT_CHOICES.includes(S.suits[s]) || S.suits[s] === CUSTOM ? S.suits[s] : DEFAULTS.suits[s]);
+  const suitEx = (s) => (suitPick(s) === CUSTOM ? customText(s) || DEFAULTS.suits[s] : suitPick(s));
   const SET_KEY = 'monarch-casino-burpee-poker-settings';
   const GAME_KEY = 'monarch-casino-burpee-poker-game';
 
@@ -567,7 +582,7 @@
     try { s = JSON.parse(localStorage.getItem(SET_KEY)); } catch (e) {}
     const d = clone(DEFAULTS);
     if (!s || typeof s !== 'object') return d;
-    const out = Object.assign(d, s, { suits: Object.assign(d.suits, s.suits), reps: Object.assign(d.reps, s.reps) });
+    const out = Object.assign(d, s, { suits: Object.assign(d.suits, s.suits), reps: Object.assign(d.reps, s.reps), custom: Object.assign(d.custom, s.custom) });
     // Earlier versions stored "0 whammies" instead of an include switch.
     if (!('whammiesOn' in s) && +s.whammies === 0) { out.whammiesOn = false; out.whammies = DEFAULTS.whammies; }
     ['jokerCount', 'whammies'].forEach((k) => { const n = parseInt(out[k], 10); out[k] = n >= 1 && n <= MAX_EXTRA ? n : DEFAULTS[k]; });
@@ -607,12 +622,12 @@
   function resolve(id) {
     const [a, b] = id.split(':');
     if (a === 'JK') {
-      const ex = drawTravel(S.jokerEx, DEFAULTS.jokerEx), amt = S.jokerAmt.trim();
+      const ex = drawTravel(S.jokerEx, DEFAULTS.jokerEx, 'joker'), amt = S.jokerAmt.trim();
       const pc = ex === PLAYERS_CHOICE ? ' · You pick the travel' : '';
       return { kind: 'joker', ex, reps: null, main: ex, sub: 'Joker' + pc + (amt ? ' · ' + amt : ''), say: `${ex}${amt ? ', ' + amt : ''}.` };
     }
     if (a === 'WH') {
-      const ex = drawTravel(S.whammyEx, DEFAULTS.whammyEx);
+      const ex = drawTravel(S.whammyEx, DEFAULTS.whammyEx, 'whammy');
       const pc = ex === PLAYERS_CHOICE ? ' You pick the travel.' : '';
       return { kind: 'whammy', ex, reps: null, main: ex, sub: 'Whammy!' + pc, say: `Whammy! ${ex}.` };
     }
@@ -1040,8 +1055,25 @@
       inp.append(og);
     });
     const pc = el('option', null, PLAYERS_CHOICE); pc.value = PLAYERS_CHOICE; inp.append(pc);
-    inp.addEventListener('change', () => { S.suits[s] = inp.value; saveSettings(); });
-    row.append(badge, inp); suitWrap.append(row);
+    const cu = el('option', null, CUSTOM_LABEL); cu.value = CUSTOM; inp.append(cu);
+    inp.addEventListener('change', () => { S.suits[s] = inp.value; saveSettings(); syncCustom(); });
+    const box = el('input', 'field mt-2 custom-ex'); box.id = 'bp-custom-' + s; box.maxLength = MAX_CUSTOM; box.autocomplete = 'off';
+    box.placeholder = 'Type the ' + SUIT_NAME[s] + ' exercise'; box.setAttribute('aria-label', 'Custom ' + SUIT_NAME[s] + ' exercise'); box.hidden = true;
+    const col = el('div'); col.append(inp, box);
+    row.append(badge, col); suitWrap.append(row);
+  });
+  // Custom exercise boxes: shown only while their picker is set to Custom.
+  const CUSTOM_FIELDS = [['S', 'bp-suit-S'], ['H', 'bp-suit-H'], ['D', 'bp-suit-D'], ['C', 'bp-suit-C'], ['joker', 'bp-joker-ex'], ['whammy', 'bp-whammy-ex']];
+  const customBox = (key) => $(key.length === 1 ? 'bp-custom-' + key : 'bp-' + key + '-custom');
+  function syncCustom() {
+    CUSTOM_FIELDS.forEach(([key, selId]) => {
+      const box = customBox(key), on = $(selId).value === CUSTOM, wasHidden = box.hidden;
+      box.hidden = !on;
+      if (on && wasHidden && !box.value) box.focus();
+    });
+  }
+  CUSTOM_FIELDS.forEach(([key]) => {
+    customBox(key).addEventListener('input', (e) => { S.custom[key] = e.target.value.slice(0, MAX_CUSTOM); saveSettings(); });
   });
   const rankWrap = $('bp-rank-fields');
   RANKS.forEach((r) => {
@@ -1057,7 +1089,8 @@
   [['bp-joker-ex', 'jokerEx'], ['bp-whammy-ex', 'whammyEx']].forEach(([id, key]) => {
     const sel = $(id);
     TRAVEL_CHOICES.forEach((t) => { const o = el('option', null, t); o.value = t; sel.append(o); });
-    sel.addEventListener('change', () => { S[key] = sel.value; saveSettings(); });
+    const cu = el('option', null, CUSTOM_LABEL); cu.value = CUSTOM; sel.append(cu);
+    sel.addEventListener('change', () => { S[key] = sel.value; saveSettings(); syncCustom(); });
   });
   $('bp-jokers').addEventListener('change', (e) => { S.jokers = e.target.checked; saveSettings(); syncExtras(); compChanged(); });
   $('bp-whammies').addEventListener('change', (e) => { S.whammiesOn = e.target.checked; saveSettings(); syncExtras(); compChanged(); });
@@ -1080,11 +1113,13 @@
   $('bp-defaults').addEventListener('click', () => { if (!confirm('Reset all Burpee Poker settings to the defaults?')) return; S = clone(DEFAULTS); saveSettings(); fillSettings(); compChanged(); });
 
   function fillSettings() {
-    SUITS.forEach((s) => { $('bp-suit-' + s).value = suitEx(s); });
+    SUITS.forEach((s) => { $('bp-suit-' + s).value = suitPick(s); });
+    CUSTOM_FIELDS.forEach(([key]) => { customBox(key).value = S.custom[key] || ''; });
     RANKS.forEach((r) => { $('bp-rank-' + r).value = S.reps[r]; });
     $('bp-jokers').checked = S.jokers; $('bp-joker-ex').value = travel(S.jokerEx, DEFAULTS.jokerEx); $('bp-joker-amt').value = S.jokerAmt;
     $('bp-whammies').checked = S.whammiesOn; syncExtras(); $('bp-whammy-ex').value = travel(S.whammyEx, DEFAULTS.whammyEx);
     $('bp-sound').checked = S.sound; $('bp-speak').checked = S.speak;
+    CUSTOM_FIELDS.forEach(([key, selId]) => { customBox(key).hidden = $(selId).value !== CUSTOM; });
   }
   // Joker/Whammy changes rebuild the deck. Settings can only change before a round's first draw, so the deck is always whole here.
   function compChanged() {
