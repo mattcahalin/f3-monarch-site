@@ -4,3 +4,7 @@ tools/sim-output/
 # Site health check (tools/healthcheck)
 tools/healthcheck/node_modules/
 tools/healthcheck/out/
+
+node_modules/
+dist/
+.astro/

@@ -1,23 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EPR8J7Z71X"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-EPR8J7Z71X');
-</script>
-
+---
+import Base from '../layouts/Base.astro';
+---
+<Base home>
+<Fragment slot="head">
 <title>F3 Monarch STL | Fitness, Fellowship, Faith</title>
 <meta name="description" content="F3 Monarch STL offers free, peer-led outdoor workouts for men every morning across Chesterfield, Wildwood, and Ballwin, MO. No cost, no membership, all fitness levels welcome.">
 <link rel="canonical" href="https://f3-monarchstl.com/">
-<link rel="icon" type="image/png" href="images/monarch%20logo.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="F3 Monarch STL | Fitness, Fellowship, Faith">
@@ -31,7 +19,7 @@
 <meta name="twitter:description" content="Free, peer-led outdoor workouts for men every morning across Chesterfield, Wildwood, and Ballwin, MO. No cost, no membership, all fitness levels welcome.">
 <meta name="twitter:image" content="https://f3-monarchstl.com/images/starfish/IMG_5798.JPG">
 
-<script type="application/ld+json">
+<script is:inline type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -50,21 +38,13 @@
   ]
 }
 </script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+</Fragment>
+<Fragment slot="libs">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<style>
-  body { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-  .font-display { font-family: 'Oswald', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.01em; }
-
-  a, button, input, select, textarea {
-    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
-  }
-
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</Fragment>
+<Fragment slot="style">
+<style is:inline>
   /* Logo palette */
   :root {
     --navy:      #0d1b2a;
@@ -84,19 +64,6 @@
     background-size: 200% 100%;
     animation: hero-shimmer 1.8s ease-in-out infinite;
   }
-
-  /* Reusable component classes (replace repeated inline style/hover JS) */
-  .nav-link { color: var(--blue-ice); }
-  .nav-link:hover { color: var(--off-white); }
-
-  .mobile-nav-link { color: var(--blue-ice); padding: 8px 0; border-bottom: 1px solid rgba(26,58,92,0.13); }
-
-  .dropdown-item { display: block; padding: 10px 16px; color: var(--blue-ice); }
-  .dropdown-item:hover { background: var(--navy); color: var(--off-white); }
-  .dropdown-item + .dropdown-item { border-top: 1px solid rgba(168,200,232,0.15); }
-
-  .btn-primary { background: var(--blue-mid); color: var(--off-white); }
-  .btn-primary:hover { background: var(--blue-ice); color: var(--navy); }
 
   .btn-outline { border-color: var(--blue-mid); color: var(--blue-ice); }
   .btn-outline:hover { border-color: var(--blue-ice); color: var(--off-white); }
@@ -124,72 +91,11 @@
 
   .form-input { background: #ffffff; border: 1px solid var(--blue-ice); color: var(--navy); }
   .form-input:focus { outline: none; border-color: var(--navy-mid); box-shadow: 0 0 0 2px rgba(91,141,184,0.25); }
-
-  /* Yeti nav callout */
-  .nav-yeti { display:inline-block; line-height:0; transition:transform .2s, filter .2s;
-    filter:drop-shadow(0 0 4px rgba(56,189,248,0.55)); }
-  .nav-yeti:hover { transform:translateY(-1px) scale(1.06); filter:drop-shadow(0 0 8px rgba(125,211,252,0.95)); }
-  .nav-yeti img { height:40px; width:auto; display:block; }
-  .mobile-nav-yeti { align-self:flex-start; margin:6px 0; }
-  .mobile-nav-yeti img { height:64px; }
 </style>
-</head>
-<body style="background:#ffffff; color:#1a3a5c;">
-
+</Fragment>
+<Fragment slot="before-header">
 <!-- NAV -->
-<header class="sticky top-0 z-50 backdrop-blur" style="background:#1a3a5c; border-bottom:3px solid #5b8db8;">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <img src="images/monarch%20logo%20transparent.png" alt="F3 Monarch STL Logo" style="width:36px; height:36px; object-fit:contain;">
-      <span class="font-display font-bold text-lg tracking-tight" style="color:#e8f4f8;">F3 MONARCH <span style="color:#a8c8e8;">STL</span></span>
-    </div>
-    <nav class="hidden md:flex gap-6 text-sm font-semibold items-center" style="color:#a8c8e8;">
-      <a href="#fs" class="nav-link">The 3 F's</a>
-      <a href="#aos" class="nav-link">AOs</a>
-      <a href="#meet" class="nav-link">Monarch Region Map</a>
-      <a href="https://yeti.f3-monarchstl.com/" class="nav-yeti"><img src="images/yeti-challenge-nav.png" alt="Yeti Challenge"></a>
-      <div class="relative" id="more-dropdown">
-        <button type="button" class="nav-link flex items-center gap-1" onclick="document.getElementById('more-menu').classList.toggle('hidden')">
-          More
-          <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 4l4 4 4-4"/></svg>
-        </button>
-        <div id="more-menu" class="hidden absolute right-0 mt-3 rounded-lg shadow-lg overflow-hidden" style="background:#1a3a5c; border:1px solid #5b8db8; min-width:180px; z-index:60;">
-          <a href="#contact" class="dropdown-item">Contact</a>
-          <a href="gallery.html" class="dropdown-item">Photo Gallery</a>
-          <a href="pax-spotlight.html" class="dropdown-item">M.A.C.E. Spotlight</a>
-          <a href="pax-library.html" class="dropdown-item">PAX Library</a>
-        </div>
-      </div>
-    </nav>
-    <div class="flex items-center gap-3">
-      <a href="#aos" class="hidden md:inline-block font-bold text-sm px-4 py-2 rounded btn-primary">Find a Workout</a>
-      <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Menu">
-        <span style="display:block; width:22px; height:2px; background:#a8c8e8;"></span>
-        <span style="display:block; width:22px; height:2px; background:#a8c8e8;"></span>
-        <span style="display:block; width:22px; height:2px; background:#a8c8e8;"></span>
-      </button>
-    </div>
-  </div>
-  <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-3 text-sm font-semibold" style="border-top:1px solid #1a3a5c;">
-    <a href="#fs" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="mobile-nav-link">The 3 F's</a>
-    <a href="#aos" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="mobile-nav-link">AOs</a>
-    <a href="#meet" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="mobile-nav-link">Monarch Region Map</a>
-    <a href="https://yeti.f3-monarchstl.com/" class="nav-yeti mobile-nav-yeti"><img src="images/yeti-challenge-nav.png" alt="Yeti Challenge"></a>
-    <a href="#contact" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="mobile-nav-link">Contact</a>
-    <a href="gallery.html" class="mobile-nav-link">Photo Gallery</a>
-    <a href="pax-spotlight.html" class="mobile-nav-link">M.A.C.E. Spotlight</a>
-    <a href="pax-library.html" class="mobile-nav-link">PAX Library</a>
-    <a href="#aos" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="text-center font-bold rounded py-2 mt-1 btn-primary">Find a Workout</a>
-  </div>
-</header>
-<script>
-  document.addEventListener('click', (e) => {
-    const dropdown = document.getElementById('more-dropdown');
-    const menu = document.getElementById('more-menu');
-    if (dropdown && menu && !dropdown.contains(e.target)) menu.classList.add('hidden');
-  });
-</script>
+</Fragment>
 
 <!-- HERO -->
 <section class="relative border-b" style="border-color:#1a3a5c; min-height:100vh; overflow:hidden;">
@@ -536,7 +442,7 @@
     <p class="text-center mt-12" style="color:#5b8db8;">Still can't find a place nearby? F3 is global &mdash; check out our <a href="https://map.f3nation.com/" target="_blank" rel="noopener" class="font-bold" style="color:#1a3a5c;">interactive global site map</a>.</p>
   </div>
 </section>
-<script>
+<script is:inline>
   function toggleRegionGroup(btn) {
     const content = btn.nextElementSibling;
     const chevron = btn.querySelector('.chevron');
@@ -635,17 +541,8 @@
 </section>
 
 <!-- FOOTER -->
-<footer style="background:#0d1b2a; border-top:1px solid #1a3a5c;">
-  <div class="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
-    <div class="flex items-center gap-2">
-      <img src="images/monarch%20logo%20transparent.png" alt="F3 Monarch STL Logo" style="width:32px; height:32px; object-fit:contain;">
-      <span class="font-display font-bold" style="color:#e8f4f8;">F3 MONARCH STL</span>
-    </div>
-    <p class="text-sm text-center" style="color:#5b8db8;">&copy; 2026 F3 Monarch STL. No man left behind. No man left where he is.</p>
-  </div>
-</footer>
-
-<script>
+<Fragment slot="after-footer">
+<script is:inline>
   (function() {
     // TEMPORARY (Yeti contest): the hero rotates the Yeti artwork below.
     // To go back to the regular photos, change `yetiHeroImages` to
@@ -743,7 +640,7 @@
   })();
 </script>
 
-<script>
+<script is:inline>
   (function() {
     const videos = [
       'videos/jeepPull1.mp4',
@@ -832,7 +729,7 @@
   })();
 </script>
 
-<script>
+<script is:inline>
   const map = L.map('ao-map').setView([38.620, -90.590], 11);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -1030,5 +927,5 @@
     });
   })();
 </script>
-</body>
-</html>
+</Fragment>
+</Base>

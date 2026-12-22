@@ -1,0 +1,57 @@
+---
+// Shared page shell: <head> basics, analytics, fonts, Tailwind, shared CSS, header and footer.
+// Slots: head (title/meta), libs (extra CSS/JS libraries), style (page CSS),
+//        before-header, default (page content), after-footer (page scripts).
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../site.config.mjs';
+import sharedCss from '../styles/shared.css?raw';
+const { home = false, active } = Astro.props;
+const p = site.palette;
+const rootCss = `
+  :root {
+    --navy:      ${p.navy};
+    --navy-mid:  ${p.navyMid};
+    --blue-mid:  ${p.blueMid};
+    --blue-ice:  ${p.blueIce};
+    --off-white: ${p.offWhite};
+  }
+`;
+const gtag = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '${site.gaId}');
+`;
+---
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google tag (gtag.js) -->
+<script async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>
+<script is:inline set:html={gtag}></script>
+
+<slot name="head" />
+<link rel="icon" type="image/png" href={site.favicon}>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script is:inline src="https://cdn.tailwindcss.com"></script>
+<slot name="libs" />
+<style is:inline set:html={rootCss + '\n' + sharedCss}></style>
+<slot name="style" />
+</head>
+<body style="background:#ffffff; color:#1a3a5c;">
+
+<slot name="before-header" />
+<Header home={home} active={active} />
+<slot />
+
+<Footer />
+<slot name="after-footer" />
+</body>
+</html>

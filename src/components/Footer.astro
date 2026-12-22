@@ -1,0 +1,12 @@
+---
+import site from '../site.config.mjs';
+---
+<footer style="background:#0d1b2a; border-top:1px solid #1a3a5c;">
+  <div class="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <img src={site.logo} alt={`${site.name} Logo`} style="width:32px; height:32px; object-fit:contain;">
+      <span class="font-display font-bold" style="color:#e8f4f8;">{site.name.toUpperCase()}</span>
+    </div>
+    <p class="text-sm text-center" style="color:#5b8db8;" set:html={site.footerTagline}></p>
+  </div>
+</footer>
