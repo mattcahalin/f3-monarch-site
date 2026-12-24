@@ -1,0 +1,65 @@
+name: Deploy Monarch site
+
+# Builds sites/monarch with Astro and publishes dist/monarch to GitHub Pages
+# (https://f3-monarchstl.com). Requires Settings > Pages > Source = "GitHub Actions".
+# Rollback: set the Pages source back to "Deploy from a branch" (main, / root)
+# after reverting the Astro merge, or re-run an older successful run of this workflow.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'sites/spirit/**'   # Spirit-only changes don't touch Monarch
+      - 'tools/**'
+      - 'README.md'           # (not **.md: backblasts.md is site data)
+  workflow_dispatch:         # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-monarch
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build Monarch
+        run: npm run build:monarch
+
+      - name: Check the build has every page
+        run: |
+          for f in index gallery pax-spotlight pax-library beatdown-generator burpee-timebomb monarch-casino; do
+            test -s "dist/monarch/$f.html" || { echo "::error::missing dist/monarch/$f.html"; exit 1; }
+          done
+          test -f dist/monarch/CNAME
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/monarch
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

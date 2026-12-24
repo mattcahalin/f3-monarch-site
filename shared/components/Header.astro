@@ -16,8 +16,8 @@ const Brand = home ? 'div' : 'a';
 <header class="sticky top-0 z-50 backdrop-blur" style="background:var(--primary); border-bottom:3px solid var(--accent);">
   <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
     <Brand href={home ? undefined : 'index.html'} class="flex items-center gap-2">
-      <img src={site.logo} alt={`${site.name} Logo`} style="width:36px; height:36px; object-fit:contain;">
-      <span class="font-display font-bold text-lg tracking-tight" style="color:var(--light);">{site.wordmark.main} <span style="color:var(--accent-light);">{site.wordmark.accent}</span></span>
+      <img src={site.logo} alt={`${site.name} Logo`} style={site.headerLogoStyle || 'width:36px; height:36px; object-fit:contain;'}>
+      {site.wordmark && <span class="font-display font-bold text-lg tracking-tight" style="color:var(--light);">{site.wordmark.main} <span style="color:var(--accent-light);">{site.wordmark.accent}</span></span>}
     </Brand>
     <nav class="hidden md:flex gap-6 text-sm font-semibold items-center" style="color:var(--accent-light);">
       {navMain.map((item) => <a href={href(item)} class="nav-link" style={activeStyle(item)}>{item.label}</a>)}

@@ -1,13 +1,15 @@
 // Spirit of St. Louis region settings.
-// PLACEHOLDER: the palette and logo are stand-ins until Spirit leadership supplies the real
-// brand colours and logo files. The logo is the region badge Monarch already shows on its
-// Neighboring Regions list.
+// Logo: "basic region logo.png" with the white made transparent, in white ink for dark
+// backgrounds (spirit-logo-white.png) and the original black for light ones (spirit-logo-black.png).
+// PLACEHOLDER: the palette is a stand-in until Spirit leadership supplies brand colours.
 export default {
   url: 'https://f3spiritofstl.com',
   name: 'F3 Spirit of STL',
-  wordmark: { main: 'F3 SPIRIT', accent: 'OF STL' },
-  logo: 'images/spirit-logo.png',
-  favicon: 'images/spirit-logo.png',
+  wordmark: null,        // the logo already spells out the name
+  logo: 'images/spirit-logo-white.png',
+  headerLogoStyle: 'height:44px; width:auto;',
+  footerLogoStyle: 'height:40px; width:auto;',
+  favicon: 'images/spirit-logo-black.png',
   appleTouchIcon: null,  // TODO: 180x180 PNG of the Spirit logo
   gaId: null,            // TODO: Spirit's Google Analytics ID, if they want analytics
   footerTagline: '&copy; 2026 F3 Spirit of St. Louis. No man left behind. No man left where he is.',

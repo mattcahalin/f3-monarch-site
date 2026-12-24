@@ -27,3 +27,15 @@ One Astro repo that builds the websites for several F3 regions.
 Theme colours are CSS variables (`--dark`, `--primary`, `--accent`, `--accent-light`, `--light`,
 `--page-bg`, `--page-text`) set from each region's palette. Monarch's pages also use the older
 names (`--navy`, `--blue-ice`, ...), which are kept as aliases.
+
+## Deploying
+
+**Monarch:** each push to `main` runs `.github/workflows/deploy-monarch.yml`, which builds `sites/monarch`
+and publishes `dist/monarch` to GitHub Pages (Settings > Pages > Source must be **GitHub Actions**).
+Changes only under `sites/spirit/`, `tools/` or `README.md` skip the deploy. To redeploy by hand,
+use **Run workflow** on the Actions tab.
+
+Rollback: on the Actions tab, re-run the last good deploy. For a full fallback to the pre-Astro
+site, revert the Astro merge on `main` and set the Pages source back to **Deploy from a branch** (`main`, `/`).
+
+**Spirit:** not deployed yet (will be a Cloudflare project building `npm run build:spirit`, output `dist/spirit`).
