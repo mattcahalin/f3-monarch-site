@@ -1,0 +1,27 @@
+---
+// Spirit of St. Louis photo gallery. Photos are listed in ../data/gallery.mjs.
+import Base from '@shared/layouts/Base.astro';
+import PhotoGallery from '@shared/components/f3/PhotoGallery.astro';
+import { PHOTOS } from '../data/gallery.mjs';
+---
+<Base active="gallery">
+<Fragment slot="head">
+<title>Photo Gallery | F3 Spirit of St. Louis</title>
+<meta name="description" content="Photos from F3 Spirit of St. Louis workouts across west St. Louis County. See the fitness, fellowship, and faith in action.">
+<link rel="canonical" href="https://f3spiritofstl.com/gallery.html">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Photo Gallery | F3 Spirit of St. Louis">
+<meta property="og:site_name" content="F3 Spirit of St. Louis">
+</Fragment>
+
+<!-- PAGE HEADER -->
+<section style="background:linear-gradient(to bottom, var(--dark), var(--primary)); border-bottom:1px solid var(--primary);">
+  <div class="max-w-6xl mx-auto px-4 py-16 text-center">
+    <h1 class="font-display font-black text-4xl md:text-5xl" style="color:var(--light);">Photo Gallery</h1>
+    <p class="mt-4 text-lg" style="color:var(--accent-light);">F3 Spirit of St. Louis in action — early mornings, every day.</p>
+  </div>
+</section>
+
+<PhotoGallery photos={PHOTOS} />
+</Base>

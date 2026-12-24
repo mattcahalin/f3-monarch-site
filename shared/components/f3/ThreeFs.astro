@@ -1,0 +1,33 @@
+---
+// "The 3 F's" section: generic F3 content any region can use. Colours follow the region palette.
+import SectionHeading from './SectionHeading.astro';
+const { id = 'fs' } = Astro.props;
+const items = [
+  { title: 'Fitness', icon: 'M5 6h2v12H5V6zm12 0h2v12h-2V6zM7 11h10v2H7v-2z',
+    text: 'Free, intense, peer-led workouts every morning. Every workout is functional, scalable, and led by a different man each time. No two are alike.' },
+  { title: 'Fellowship', icon: 'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-9a4 4 0 110 8 4 4 0 010-8zm6 3a3 3 0 110 6 3 3 0 010-6zM5 9a3 3 0 110 6 3 3 0 010-6z',
+    text: "Men holding each other accountable, on the field and off. The sweat fades, the bonds don't. This is where real friendships are built." },
+  { title: 'Faith', icon: 'M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.9 6.5 19.5l1-6.3L3 8.9 9 8z',
+    text: 'A belief in something bigger than yourself, and a calling to lead and serve in our homes, workplaces, and communities. F3 is open to all men, regardless of background or belief.' },
+];
+---
+<section id={id} class="border-b" style="background:var(--page-bg); border-color:var(--light);">
+  <div class="max-w-6xl mx-auto px-4 py-16 md:py-24">
+    <SectionHeading title="The 3 F's" subtitle="F3 stands on three core pillars. Everything we do flows from these." />
+    <div class="grid md:grid-cols-3 gap-6">
+      {items.map((f) => (
+        <div class="f3-card rounded-lg p-8">
+          <div class="w-12 h-12 rounded flex items-center justify-center mb-5" style="background:var(--page-bg); border:1px solid var(--accent);">
+            <svg class="w-6 h-6" style="color:var(--primary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d={f.icon}/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-2" style="color:var(--dark);">{f.title}</h3>
+          <p class="text-sm leading-relaxed" style="color:var(--page-text);">{f.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .f3-card { background: var(--light); border: 1px solid var(--accent-light); transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .f3-card:hover { border-color: var(--primary); box-shadow: 0 8px 20px rgba(0,0,0,0.15); transform: translateY(-4px); }
+</style>

@@ -1,0 +1,79 @@
+---
+// Weekly AO schedule built from a region's AO data file (see sites/spirit/data/aos.mjs).
+// Wide screens: a Monday-Sunday grid. Phones and tablets: one card per AO with its days and times.
+// Every AO name links to Google Maps directions.
+const { aos, days, dayNames, types, mapUrl } = Astro.props;
+const sessionText = (s) => (s.label ? `${s.label}: ${s.time}` : s.time);
+// A type sets either `style` ('solid' | 'outline' | 'soft', in the palette's own colours)
+// or `color` (a hex colour for a coloured badge).
+const badgeClass = (t) => `ao-badge ao-badge--${t.style || 'color'}`;
+const badgeStyle = (t) => (t.color ? `--badge:${t.color};` : undefined);
+---
+<div class="ao-schedule">
+  <!-- Wide screens: weekly grid -->
+  <div class="hidden xl:block overflow-x-auto rounded-lg shadow-sm" style="border:1px solid var(--accent-light);">
+    <table class="w-full text-sm" style="background:var(--page-bg);">
+      <thead>
+        <tr style="background:var(--primary); color:var(--light);">
+          <th class="text-left px-4 py-3 font-display tracking-wide">AO</th>
+          <th class="text-left px-3 py-3 font-display tracking-wide">Location</th>
+          {days.map((d) => <th class="px-2 py-3 font-display tracking-wide">{d}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {aos.map((ao, i) => (
+          <tr style={i % 2 ? 'background:var(--light);' : undefined}>
+            <td class="px-4 py-3 align-top">
+              <div class="font-bold" style="color:var(--dark);">{ao.name}</div>
+              <span class={badgeClass(types[ao.type])} style={badgeStyle(types[ao.type])}>{types[ao.type].label}</span>
+            </td>
+            <td class="px-3 py-3 align-top">
+              <a href={mapUrl(ao)} target="_blank" rel="noopener" class="ao-map-link">{ao.location}</a>
+            </td>
+            {days.map((d) => (
+              <td class="px-2 py-3 text-center align-top whitespace-nowrap">
+                {ao.days[d] ? ao.days[d].map((s) => <div class="ao-time">{sessionText(s)}</div>) : <span style="color:var(--accent-light);">&mdash;</span>}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Phones and tablets: cards (two columns on tablets) -->
+  <ul class="xl:hidden grid md:grid-cols-2 gap-3">
+    {aos.map((ao) => (
+      <li class="rounded-lg p-4" style="background:var(--page-bg); border:1px solid var(--accent-light);">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="font-display font-bold text-lg" style="color:var(--dark);">{ao.name}</div>
+            <a href={mapUrl(ao)} target="_blank" rel="noopener" class="ao-map-link text-sm">{ao.location}</a>
+          </div>
+          <span class={`${badgeClass(types[ao.type])} flex-none`} style={badgeStyle(types[ao.type])}>{types[ao.type].label}</span>
+        </div>
+        <dl class="mt-3 grid grid-cols-[5.5rem_1fr] gap-y-1 text-sm">
+          {days.filter((d) => ao.days[d]).map((d) => (
+            <>
+              <dt class="font-semibold" style="color:var(--muted);">{dayNames[d]}</dt>
+              <dd style="color:var(--page-text);">{ao.days[d].map(sessionText).join(' · ')}</dd>
+            </>
+          ))}
+        </dl>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .ao-badge { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; border: 1px solid transparent; }
+  .ao-badge--color { color: var(--badge); border-color: var(--badge); background: color-mix(in srgb, var(--badge) 10%, transparent); }
+  .ao-badge--solid { color: var(--light); background: var(--dark); border-color: var(--dark); }
+  .ao-badge--outline { color: var(--dark); border-color: var(--dark); background: transparent; }
+  .ao-badge--soft { color: var(--dark); background: var(--accent-light); border-color: var(--accent-light); }
+  .ao-time { font-weight: 600; color: var(--primary); }
+  .ao-time + .ao-time { margin-top: 2px; }
+  .ao-map-link { color: var(--primary); text-decoration: underline; text-decoration-color: var(--accent-light); text-underline-offset: 3px; }
+  .ao-map-link:hover { text-decoration-color: var(--accent); }
+  .ao-map-link::after { content: ' ↗'; font-size: .8em; color: var(--muted); }
+</style>

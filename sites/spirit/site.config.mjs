@@ -1,7 +1,6 @@
 // Spirit of St. Louis region settings.
 // Logo: "basic region logo.png" with the white made transparent, in white ink for dark
 // backgrounds (spirit-logo-white.png) and the original black for light ones (spirit-logo-black.png).
-// PLACEHOLDER: the palette is a stand-in until Spirit leadership supplies brand colours.
 export default {
   url: 'https://f3spiritofstl.com',
   name: 'F3 Spirit of STL',
@@ -14,23 +13,34 @@ export default {
   gaId: null,            // TODO: Spirit's Google Analytics ID, if they want analytics
   footerTagline: '&copy; 2026 F3 Spirit of St. Louis. No man left behind. No man left where he is.',
 
-  palette: {             // PLACEHOLDER colours
-    dark: '#111111',
-    primary: '#1f1f1f',
-    accent: '#b22234',
-    accentLight: '#d6d6d6',
-    light: '#f5f5f5',
+  palette: {             // black, white and grayscale (matches the logo)
+    dark: '#0e0e0e',       // hero, footer, darkest backgrounds
+    primary: '#1c1c1c',    // header bar, table headers
+    accent: '#6a6a6a',     // buttons, header underline (white text on it)
+    accentLight: '#c9c9c9',// nav links on dark, borders on light
+    light: '#f2f2f2',      // light section backgrounds, text on dark
     pageBg: '#ffffff',
-    pageText: '#1f1f1f',
+    pageText: '#1c1c1c',
+    muted: '#6b6b6b',      // subtitles and small print
   },
   legacyColorNames: false,
 
   navMain: [
     { label: "The 3 F's", href: '#fs', home: true },
     { label: 'AOs', href: '#aos', home: true },
-    { label: 'FNGs', href: '#fng', home: true },
+    { label: 'Region Map', href: '#meet', home: true },
+    { label: 'New to F3?', href: '#fng', home: true },
   ],
   navBadge: null,
-  navMore: [],
+  navMore: [
+    { label: 'Get Connected', href: '#connect', home: true },
+    { label: 'Contact', href: '#contact', home: true },
+    { id: 'gallery', label: 'Photo Gallery', href: 'gallery.html' },
+    { id: 'library', label: 'PAX Library', href: 'pax-library.html' },
+    { id: 'slack', label: 'Slack Guide', href: 'slack-guide.html' },
+  ],
+  // Where the "Got Questions?" form sends messages (e.g. a Formspree or email-forwarding URL).
+  // null = not connected yet: the form shows a note instead of sending.
+  contactFormAction: null,
   cta: { label: 'Find a Workout', href: '#aos', home: true },
 };

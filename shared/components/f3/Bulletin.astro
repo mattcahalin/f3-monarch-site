@@ -1,0 +1,50 @@
+---
+// Region bulletin: a poster on the left, headline, blurb and a big button on the right
+// (stacks on phones). Same layout and styling as the Monarch Bulletin on f3-monarchstl.com.
+// Props come from a region data file, e.g. sites/spirit/data/bulletin.mjs.
+// accent: 'ice' = the icy blue glow/button (Yeti look); 'mono' = the region's own palette.
+const { id = 'bulletin', title, href, image, imageAlt, imageWidth, imageHeight, headline, blurb, button, accent = 'ice' } = Astro.props;
+---
+<section id={id} class={`bulletin bulletin--${accent}`}>
+  <div class="max-w-5xl mx-auto px-4 py-16 md:py-20">
+    <div class="text-center mb-10">
+      <h2 class="font-display font-black text-3xl md:text-4xl bulletin-title">{title}</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <a href={href} class="bulletin-poster max-w-sm mx-auto w-full">
+        <img src={image} alt={imageAlt} width={imageWidth} height={imageHeight} loading="lazy">
+      </a>
+      <div class="text-center md:text-left">
+        <h3 class="font-display font-bold text-3xl md:text-4xl bulletin-headline">{headline}</h3>
+        <p class="mt-4 text-lg leading-relaxed bulletin-blurb">{blurb}</p>
+        <a href={href} class="bulletin-btn mt-8" set:html={button}></a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .bulletin { background: linear-gradient(180deg, var(--dark) 0%, var(--primary) 100%); border-bottom: 1px solid var(--primary); }
+  .bulletin-title { color: #F8FAFC; }
+  .bulletin-blurb { color: var(--accent-light); }
+  .bulletin-poster { display: block; border-radius: 14px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .bulletin-poster:hover { transform: translateY(-3px); }
+  .bulletin-poster img { display: block; width: 100%; height: auto; }
+  .bulletin-btn { display: inline-flex; align-items: center; gap: 10px; font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 14px 26px; border-radius: 10px; font-size: 18px; min-height: 52px; transition: transform .1s, filter .2s; }
+  .bulletin-btn:hover { filter: brightness(1.05); }
+  .bulletin-btn:active { transform: translateY(4px); }
+
+  /* ice: the Yeti Challenge look */
+  .bulletin--ice .bulletin-poster { border: 2px solid rgba(125,211,252,0.6); box-shadow: 0 0 22px rgba(56,189,248,0.35); }
+  .bulletin--ice .bulletin-poster:hover { box-shadow: 0 0 34px rgba(125,211,252,0.7); }
+  .bulletin--ice .bulletin-headline { color: #BAE6FD; }
+  .bulletin--ice .bulletin-btn { background: linear-gradient(180deg, #F8FAFC, #7DD3FC); color: #04070B; box-shadow: 0 6px 0 #0e7490, 0 0 20px rgba(56,189,248,0.45); }
+  .bulletin--ice .bulletin-btn:active { box-shadow: 0 2px 0 #0e7490; }
+
+  /* mono: the region's own palette */
+  .bulletin--mono .bulletin-poster { border: 2px solid var(--accent-light); box-shadow: 0 0 22px rgba(255,255,255,0.15); }
+  .bulletin--mono .bulletin-poster:hover { box-shadow: 0 0 34px rgba(255,255,255,0.3); }
+  .bulletin--mono .bulletin-headline { color: var(--light); }
+  .bulletin--mono .bulletin-btn { background: linear-gradient(180deg, #ffffff, var(--accent-light)); color: var(--dark); box-shadow: 0 6px 0 var(--accent); }
+  .bulletin--mono .bulletin-btn:active { box-shadow: 0 2px 0 var(--accent); }
+</style>

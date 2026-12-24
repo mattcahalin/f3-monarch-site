@@ -23,7 +23,8 @@ const rootCss = `
     --accent-light: ${p.accentLight};
     --light:        ${p.light};
     --page-bg:      ${p.pageBg};
-    --page-text:    ${p.pageText};${legacy}
+    --page-text:    ${p.pageText};
+    --muted:        ${p.muted || p.accent};${legacy}
   }
 `;
 const gtag = site.gaId && `

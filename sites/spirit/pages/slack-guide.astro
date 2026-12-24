@@ -1,0 +1,69 @@
+---
+// How the region uses Slack. Wording carried over (condensed) from the region's previous site.
+import Base from '@shared/layouts/Base.astro';
+---
+<Base active="slack">
+<Fragment slot="head">
+<title>Slack Guide | F3 Spirit of St. Louis</title>
+<meta name="description" content="How F3 Spirit of St. Louis uses Slack: preblasts, backblasts, Slackblast and QSource.">
+<link rel="canonical" href="https://f3spiritofstl.com/slack-guide.html">
+<meta name="robots" content="noindex">
+</Fragment>
+
+<section style="background:linear-gradient(to bottom, var(--dark), var(--primary)); border-bottom:1px solid var(--primary);">
+  <div class="max-w-6xl mx-auto px-4 py-16 text-center">
+    <h1 class="font-display font-black text-4xl md:text-5xl" style="color:var(--light);">Slack Guide</h1>
+    <p class="mt-4 text-lg max-w-2xl mx-auto" style="color:var(--accent-light);">Preblasts, backblasts, and how the region stays connected between workouts.</p>
+  </div>
+</section>
+
+<article class="guide max-w-3xl mx-auto px-4 py-12 md:py-16">
+  <h2>How we use Slack</h2>
+  <p>Slack is a messaging app organized into channels. In F3 we use it to announce when a beatdown is going to happen (a <strong>Preblast</strong>), post a recap after a beatdown or QSource (a <strong>Backblast</strong>), and share what's going on around the region. Our Nant'an (the leader of the SLT) generally posts weekly updates.</p>
+  <p>We also use Slack apps to sign up to Q a beatdown (<strong>Qsignups</strong>), post preblasts and backblasts (<strong>Slackblast</strong>), sync PAX info to our database (<strong>PAXminer</strong>), and post achievements (<strong>WeaselBot</strong>).</p>
+
+  <h2>Slackblast</h2>
+  <p>Slackblast gives you a form inside Slack. When you submit it, your backblast goes straight into the region's database: no special formatting, no waiting for a sync.</p>
+
+  <h3>Post a Preblast</h3>
+  <ol>
+    <li>In the AO's channel, type <code>/preblast</code> in the message box and press Enter. (Or tap the <code>/</code> shortcut icon under the message box.)</li>
+    <li>Fill out the form that pops up and submit. Your preblast posts to the channel.</li>
+  </ol>
+
+  <h3>Post a Backblast</h3>
+  <ol>
+    <li>Type <code>/backblast</code> or <code>/slackblast</code> (they do the same thing) and press Enter.</li>
+    <li>Fill out the form: AO, date, Q, PAX, and what you did. Check which channel it will post to.</li>
+    <li>Submit. Tip: the PAX picker can be fiddly on phones; type slowly and pick from the list.</li>
+  </ol>
+
+  <h3>QSource Backblasts</h3>
+  <ol>
+    <li>Run <code>/slackblast</code> in the <code>#qsource</code> channel. This is important.</li>
+    <li>For AO, pick the AO where QSource took place (don't type <code>#qsource</code> as the AO).</li>
+    <li>For "Choose where to post this," pick <strong>Current channel</strong>.</li>
+    <li>Optional but helpful: set Event Type to <strong>QSource</strong>.</li>
+  </ol>
+
+  <h2>New to Slack?</h2>
+  <ul>
+    <li><a href="https://slack.com/help/articles/115004071768-What-is-Slack" target="_blank" rel="noopener">What is Slack?</a></li>
+    <li><a href="https://slack.com/help/articles/360059928654-How-to-use-Slack--your-quick-start-guide" target="_blank" rel="noopener">Quick start guide</a></li>
+    <li><a href="https://slack.com/help/articles/213817348-Slack-glossary" target="_blank" rel="noopener">Slack glossary</a></li>
+  </ul>
+  <p>Not in the Spirit Slack yet? Ask any PAX at a workout for an invite.</p>
+</article>
+</Base>
+
+<style>
+  .guide h2 { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.75rem; color: var(--dark); margin-top: 2.5rem; }
+  .guide h2:first-child { margin-top: 0; }
+  .guide h3 { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 1.25rem; color: var(--primary); margin-top: 1.75rem; }
+  .guide p, .guide li { line-height: 1.7; margin-top: .75rem; }
+  .guide ol { list-style: decimal; padding-left: 1.5rem; }
+  .guide ul { list-style: disc; padding-left: 1.5rem; }
+  .guide li { margin-top: .4rem; }
+  .guide a { color: var(--primary); text-decoration: underline; }
+  .guide code { background: var(--light); border: 1px solid var(--accent-light); border-radius: 4px; padding: 1px 6px; font-size: .9em; }
+</style>

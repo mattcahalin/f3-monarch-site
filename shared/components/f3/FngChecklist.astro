@@ -1,0 +1,16 @@
+---
+// "What to Bring" checklist for first-timers (FNGs): generic F3 content any region can use.
+const items = ['Running shoes', 'Water bottle', 'Gloves (cold mornings / pull-up bars)', 'Weather-appropriate layers', 'A good attitude', 'A buddy (optional, but encouraged)'];
+---
+<div class="rounded-lg p-8 max-w-2xl mx-auto shadow-sm" style="background:var(--page-bg); border:1px solid var(--accent-light);">
+  <h3 class="font-display font-bold text-xl mb-6 text-center" style="color:var(--dark);">What to Bring (FNG Checklist)</h3>
+  <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-5" style="color:var(--page-text);">
+    {items.map((item) => (
+      <li class="flex items-center gap-3">
+        <span class="w-6 h-6 flex-none flex items-center justify-center rounded font-bold text-sm" style="background:var(--light); border:1px solid var(--accent); color:var(--primary);">✓</span>
+        {item}
+      </li>
+    ))}
+  </ul>
+  <p class="text-xs text-center mt-6" style="color:var(--muted);">No experience necessary. No cost, ever. All ages, all fitness levels. No sign-up: just show up.</p>
+</div>
