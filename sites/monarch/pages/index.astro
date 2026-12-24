@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
+import Base from '@shared/layouts/Base.astro';
 ---
 <Base home>
 <Fragment slot="head">
@@ -46,14 +46,6 @@ import Base from '../layouts/Base.astro';
 <Fragment slot="style">
 <style is:inline>
   /* Logo palette */
-  :root {
-    --navy:      #0d1b2a;
-    --navy-mid:  #1a3a5c;
-    --blue-mid:  #5b8db8;
-    --blue-ice:  #a8c8e8;
-    --off-white: #e8f4f8;
-  }
-
   /* Hero slideshow loading skeleton */
   @keyframes hero-shimmer {
     0%   { background-position: -200% 0; }

@@ -1,0 +1,12 @@
+---
+import site from '@site';
+---
+<footer style="background:var(--dark); border-top:1px solid var(--primary);">
+  <div class="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <img src={site.logo} alt={`${site.name} Logo`} style="width:32px; height:32px; object-fit:contain;">
+      <span class="font-display font-bold" style="color:var(--light);">{site.name.toUpperCase()}</span>
+    </div>
+    <p class="text-sm text-center" style="color:var(--accent);" set:html={site.footerTagline}></p>
+  </div>
+</footer>

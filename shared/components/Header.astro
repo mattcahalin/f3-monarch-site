@@ -1,0 +1,60 @@
+---
+// Shared site header: logo, desktop nav with "More" dropdown, mobile menu.
+// Links and branding come from the region's site.config.mjs (@site); colours from its palette.
+// home:   true on the home page (anchors stay in-page, logo is not a link)
+// active: id of the nav item to highlight (see navMore in site.config.mjs)
+import site from '@site';
+const { home = false, active } = Astro.props;
+
+const navMain = site.navMain || [];
+const navMore = site.navMore || [];
+const href = (item) => (item.home && !home ? `index.html${item.href}` : item.href);
+const activeStyle = (item) => (item.id && item.id === active ? 'color:var(--light); font-weight:700;' : undefined);
+const closeMenu = (item) => (home && item.home ? "document.getElementById('mobile-menu').classList.add('hidden')" : undefined);
+const Brand = home ? 'div' : 'a';
+---
+<header class="sticky top-0 z-50 backdrop-blur" style="background:var(--primary); border-bottom:3px solid var(--accent);">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <Brand href={home ? undefined : 'index.html'} class="flex items-center gap-2">
+      <img src={site.logo} alt={`${site.name} Logo`} style="width:36px; height:36px; object-fit:contain;">
+      <span class="font-display font-bold text-lg tracking-tight" style="color:var(--light);">{site.wordmark.main} <span style="color:var(--accent-light);">{site.wordmark.accent}</span></span>
+    </Brand>
+    <nav class="hidden md:flex gap-6 text-sm font-semibold items-center" style="color:var(--accent-light);">
+      {navMain.map((item) => <a href={href(item)} class="nav-link" style={activeStyle(item)}>{item.label}</a>)}
+      {site.navBadge && <a href={site.navBadge.href} class="nav-yeti"><img src={site.navBadge.img} alt={site.navBadge.alt}></a>}
+      {navMore.length > 0 && (
+      <div class="relative" id="more-dropdown">
+        <button type="button" class="nav-link flex items-center gap-1" onclick="document.getElementById('more-menu').classList.toggle('hidden')">
+          More
+          <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 4l4 4 4-4"/></svg>
+        </button>
+        <div id="more-menu" class="hidden absolute right-0 mt-3 rounded-lg shadow-lg overflow-hidden" style="background:var(--primary); border:1px solid var(--accent); min-width:180px; z-index:60;">
+          {navMore.map((item) => <a href={href(item)} class="dropdown-item" style={activeStyle(item)}>{item.label}</a>)}
+        </div>
+      </div>
+      )}
+    </nav>
+    <div class="flex items-center gap-3">
+      {site.cta && <a href={href(site.cta)} class="hidden md:inline-block font-bold text-sm px-4 py-2 rounded btn-primary">{site.cta.label}</a>}
+      <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Menu">
+        <span style="display:block; width:22px; height:2px; background:var(--accent-light);"></span>
+        <span style="display:block; width:22px; height:2px; background:var(--accent-light);"></span>
+        <span style="display:block; width:22px; height:2px; background:var(--accent-light);"></span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-3 text-sm font-semibold" style="border-top:1px solid var(--primary);">
+    {navMain.map((item) => <a href={href(item)} onclick={closeMenu(item)} class="mobile-nav-link" style={activeStyle(item)}>{item.label}</a>)}
+    {site.navBadge && <a href={site.navBadge.href} class="nav-yeti mobile-nav-yeti"><img src={site.navBadge.img} alt={site.navBadge.alt}></a>}
+    {navMore.map((item) => <a href={href(item)} onclick={closeMenu(item)} class="mobile-nav-link" style={activeStyle(item)}>{item.label}</a>)}
+    {site.cta && <a href={href(site.cta)} onclick={closeMenu(site.cta)} class="text-center font-bold rounded py-2 mt-1 btn-primary">{site.cta.label}</a>}
+  </div>
+</header>
+<script is:inline>
+  document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('more-dropdown');
+    const menu = document.getElementById('more-menu');
+    if (dropdown && menu && !dropdown.contains(e.target)) menu.classList.add('hidden');
+  });
+</script>

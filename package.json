@@ -1,13 +1,21 @@
 {
-  "name": "f3-monarch-site",
+  "name": "f3-region-sites",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "dev": "npm run dev:monarch",
+    "dev:monarch": "cross-env REGION=monarch astro dev",
+    "dev:spirit": "cross-env REGION=spirit astro dev --port 4322",
+    "build": "npm run build:monarch && npm run build:spirit",
+    "build:monarch": "cross-env REGION=monarch astro build",
+    "build:spirit": "cross-env REGION=spirit astro build",
+    "preview:monarch": "cross-env REGION=monarch astro preview --host",
+    "preview:spirit": "cross-env REGION=spirit astro preview --host --port 4322"
   },
   "dependencies": {
     "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
   }
 }

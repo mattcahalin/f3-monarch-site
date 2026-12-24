@@ -1,51 +1,60 @@
 ---
-// Shared page shell: <head> basics, analytics, fonts, Tailwind, shared CSS, header and footer.
+// Shared page shell for every region: <head> basics, analytics, fonts, Tailwind, theme colours,
+// shared CSS, header and footer. Region details come from sites/<region>/site.config.mjs (@site).
 // Slots: head (title/meta), libs (extra CSS/JS libraries), style (page CSS),
 //        before-header, default (page content), after-footer (page scripts).
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import site from '../site.config.mjs';
+import site from '@site';
 import sharedCss from '../styles/shared.css?raw';
 const { home = false, active } = Astro.props;
 const p = site.palette;
+const legacy = site.legacyColorNames ? `
+    --navy:      var(--dark);
+    --navy-mid:  var(--primary);
+    --blue-mid:  var(--accent);
+    --blue-ice:  var(--accent-light);
+    --off-white: var(--light);` : '';
 const rootCss = `
   :root {
-    --navy:      ${p.navy};
-    --navy-mid:  ${p.navyMid};
-    --blue-mid:  ${p.blueMid};
-    --blue-ice:  ${p.blueIce};
-    --off-white: ${p.offWhite};
+    --dark:         ${p.dark};
+    --primary:      ${p.primary};
+    --accent:       ${p.accent};
+    --accent-light: ${p.accentLight};
+    --light:        ${p.light};
+    --page-bg:      ${p.pageBg};
+    --page-text:    ${p.pageText};${legacy}
   }
 `;
-const gtag = `
+const gtag = site.gaId && `
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', '${site.gaId}');
 `;
+const fonts = site.fontsHref || 'https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap';
 ---
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Google tag (gtag.js) -->
-<script async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>
-<script is:inline set:html={gtag}></script>
+{gtag && <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}></script>}
+{gtag && <script is:inline set:html={gtag}></script>}
 
 <slot name="head" />
 <link rel="icon" type="image/png" href={site.favicon}>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+{site.appleTouchIcon && <link rel="apple-touch-icon" href={site.appleTouchIcon}>}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href={fonts} rel="stylesheet">
 <script is:inline src="https://cdn.tailwindcss.com"></script>
 <slot name="libs" />
 <style is:inline set:html={rootCss + '\n' + sharedCss}></style>
 <slot name="style" />
 </head>
-<body style="background:#ffffff; color:#1a3a5c;">
+<body style="background:var(--page-bg); color:var(--page-text);">
 
 <slot name="before-header" />
 <Header home={home} active={active} />

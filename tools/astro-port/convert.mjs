@@ -1,3 +1,4 @@
+// HISTORICAL: already run (Dec 2026). Paths below predate the move to shared/ + sites/monarch/; do not re-run.
 // One-time port: turns the hand-written root *.html pages into src/pages/*.astro that use
 // the shared layout (head, gtag, fonts, Tailwind, shared CSS), Header and Footer.
 // Page-specific markup, CSS and scripts are kept byte-for-byte (scripts/styles marked is:inline
