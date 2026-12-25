@@ -657,7 +657,7 @@ import Base from '@shared/layouts/Base.astro';
         <li><b>First roll, 7 or 11:</b> a natural. Everybody but the shooter pays, and the shooter rolls again.</li>
         <li><b>First roll, 2, 3 or 12:</b> craps. The shooter pays alone, then rolls again.</li>
         <li><b>First roll, anything else:</b> that number is the point, and everybody does its exercise.</li>
-        <li>With the point on, everybody <b>holds</b> while the shooter tries to roll it again. Tap the hold's name to see how it's done. Any other number adds time to the clock before the next roll.</li>
+        <li>With the point on, everybody <b>holds</b> while the shooter tries to roll it again. Tap the hold's name to see how it's done. With a <b>Random</b> hold, every new clock is a new hold. Any other number adds time to the clock before the next roll.</li>
         <li><b>Make the point:</b> everybody but the shooter pays, and the shooter keeps the dice.</li>
         <li><b>Seven out:</b> a 7 before the point burns the whole group. Pass the phone to the next shooter.</li>
       </ol>
@@ -689,6 +689,9 @@ import Base from '@shared/layouts/Base.astro';
 <div id="cr-settings" class="table-overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cr-settings-title">
     <h2 id="cr-settings-title" class="font-display font-bold text-2xl" style="color:#fff;">Set the Table</h2>
+
+    <button type="button" id="cr-random-all" class="mid-btn btn-ghost font-bold w-full mt-4 px-4 py-3 rounded-xl">Randomize every exercise and the hold</button>
+    <p class="hint mt-2">Or pick <b>Random</b> in any list below. A new one is drawn each time it comes up.</p>
 
     <h3>Points &rarr; exercise</h3>
     <div class="mt-2 grid gap-2" id="cr-point-fields"></div>
@@ -1750,6 +1753,7 @@ import Base from '@shared/layouts/Base.astro';
   const CRAPS = (() => {
     const POINTS = [4, 5, 6, 8, 9, 10];
     // [name, demo in js/exercise-anim.js, how to]. Anything held one side at a time says so.
+    const GEAR = 'Needs a wall or bar';
     const HOLDS = [
       ['Planks', [
         ['Plank', 'plank', 'Hands under your shoulders, arms straight, body in one line from head to heels. Squeeze your gut and glutes, and don\'t let your hips sag.'],
@@ -1790,7 +1794,7 @@ import Base from '@shared/layouts/Base.astro';
         ['Overhead Hold', 'overhead-hold', 'Reach both arms straight overhead with your elbows locked. Keep your ribs down.'],
         ['Prayer Press', 'prayer-press', 'Put your palms together in front of your chest with your elbows out, and push them against each other as hard as you can.'],
       ]],
-      ['Needs a wall or bar', [
+      [GEAR, [
         ['Wall Sit', 'wall-sit', 'Back flat on a wall, slide down until your knees are at 90 degrees. Hands off your knees if you want it harder.'],
         ['Balls to the Wall', 'bttw', 'Start in a plank with your feet at a wall. Walk your feet up and your hands in until you\'re nearly upright. Come down the same way, slowly.'],
         ['Dead Hang', 'dead-hang', 'Hang from a bar with straight arms and your feet off the ground. Grip hard and keep your shoulders active.'],
@@ -1814,19 +1818,31 @@ import Base from '@shared/layouts/Base.astro';
     (function load() {
       const s = read(SKEY);
       if (!s || typeof s !== 'object') return;
-      KEYS.forEach((k) => { const v = s.ex && s.ex[k]; if (SUIT_CHOICES.includes(v) || v === CUSTOM) st.ex[k] = v; });
+      KEYS.forEach((k) => { const v = s.ex && s.ex[k]; if (SUIT_CHOICES.includes(v) || v === CUSTOM || v === RANDOM) st.ex[k] = v; });
       Object.assign(st.custom, s.custom);
       st.per = num(s.per, MAX_PER, DEF.per); st.secs = num(s.secs, MAX_PER, DEF.secs);
       st.crapsReps = num(s.crapsReps, MAX_REPS, DEF.crapsReps); st.sevenReps = num(s.sevenReps, MAX_REPS, DEF.sevenReps);
-      if (HOW.has(s.holdEx) || s.holdEx === CUSTOM) st.holdEx = s.holdEx;
+      if (HOW.has(s.holdEx) || s.holdEx === RANDOM || s.holdEx === CUSTOM) st.holdEx = s.holdEx;
       st.sound = s.sound !== false; st.speak = s.speak !== false;
     })();
     const save = () => write(SKEY, st);
-    const exOf = (k) => (st.ex[k] === CUSTOM ? customText(k, st) || DEF.ex[k] : st.ex[k]);
-    const holdOf = () => (st.holdEx === CUSTOM ? customText('hold', st) || DEF.holdEx : st.holdEx);
+    // Random draws a new one each time it comes up, never the same one twice in a row. Player's Choice is left out,
+    // and so are the holds that need a wall or a bar.
+    const pick = (list, not) => { const l = list.filter((x) => x !== not); return l[Math.floor(Math.random() * l.length)]; };
+    const ANY_EXERCISE = SUIT_EXERCISES.flatMap(([, list]) => list);
+    const ANY_HOLD = HOLDS.filter(([group]) => group !== GEAR).flatMap(([, list]) => list.map(([name]) => name));
+    const exOf = (k) => {
+      if (st.ex[k] === RANDOM) return pick(ANY_EXERCISE, (g.log.filter((l) => l.reps).pop() || {}).ex);
+      return st.ex[k] === CUSTOM ? customText(k, st) || DEF.ex[k] : st.ex[k];
+    };
+    const drawHold = () => {
+      if (st.holdEx === RANDOM) return pick(ANY_HOLD, g.hold);
+      return st.holdEx === CUSTOM ? customText('hold', st) || DEF.holdEx : st.holdEx;
+    };
+    const holdOf = () => g.hold || drawHold();                // the hold everybody is in right now
 
     // stage: 'ready' to roll, 'hold' on the clock, or 'pay'. prev is what Undo goes back to.
-    const fresh = () => ({ point: 0, shooter: 1, stage: 'ready', holdEnd: 0, dice: [5, 2], prev: null, log: [] });
+    const fresh = () => ({ point: 0, shooter: 1, stage: 'ready', holdEnd: 0, hold: null, dice: [5, 2], prev: null, log: [] });
     let g = read(GKEY);
     if (!g || !Array.isArray(g.log) || !Array.isArray(g.dice)) g = fresh();
     const saveG = () => write(GKEY, g);
@@ -1880,17 +1896,18 @@ import Base from '@shared/layouts/Base.astro';
       if (g.stage !== 'ready' || !ready()) return;
       hush(); audio() || unlockAudio(); primeSpeech();
       const dice = [0, 0].map(() => 1 + Math.floor(Math.random() * 6)), sum = dice[0] + dice[1];
-      const j = judge(sum, g.point), ex = j.key ? exOf(j.key) : holdOf(), choice = ex === PLAYERS_CHOICE;
+      const j = judge(sum, g.point), was = g.hold, hold = j.point ? drawHold() : null;
+      const ex = j.key ? exOf(j.key) : hold, choice = ex === PLAYERS_CHOICE;
       const entry = { dice, sum, result: j.result, payer: j.payer, shooter: g.shooter, ex };
-      if (j.result === 'hold') Object.assign(entry, { secs: j.secs, say: `${sum}. Hold for ${j.secs} seconds.` });
+      if (j.result === 'hold') Object.assign(entry, { secs: j.secs, fresh: !!was && hold !== was, say: `${sum}. ${was && hold !== was ? `New hold. ${hold}, ` : 'Hold '}for ${j.secs} seconds.` });
       else {
         const head = j.result === 'point' ? `The point is ${sum}. Everybody pays` : HEAD[j.result];
         Object.assign(entry, { reps: j.reps, who: head, main: `${j.reps} ${choice ? 'reps' : ex}`,
           sub: choice ? "Player's Choice: the shooter picks the exercise" : '',
           say: `${sum}. ${head.replace('!', '.')}. ${j.reps} ${choice ? "reps, player's choice" : spoken(ex)}.` });
       }
-      g.prev = { point: g.point, dice: g.dice };
-      g.dice = dice; g.point = j.point; g.stage = j.result === 'hold' ? 'hold' : 'pay';
+      g.prev = { point: g.point, dice: g.dice, hold: was };
+      g.dice = dice; g.point = j.point; g.hold = hold; g.stage = j.result === 'hold' ? 'hold' : 'pay';
       g.holdEnd = j.result === 'hold' ? Date.now() + ROLL_MS + j.secs * 1000 : 0;
       g.log.push(entry); saveG();
       rolling = true; render(); showDice(true); sndDice();
@@ -1911,7 +1928,7 @@ import Base from '@shared/layouts/Base.astro';
     function undo() {
       if (!g.prev || !ready()) return;
       guard(); hush(); g.log.pop();
-      Object.assign(g, { point: g.prev.point, dice: g.prev.dice, stage: 'ready', holdEnd: 0, prev: null });
+      Object.assign(g, { point: g.prev.point, dice: g.prev.dice, hold: g.prev.hold || null, stage: 'ready', holdEnd: 0, prev: null });
       saveG(); render();
     }
     function tick() {
@@ -1983,7 +2000,7 @@ import Base from '@shared/layouts/Base.astro';
         $('cr-roll').textContent = g.point ? `Roll for the ${g.point}` : 'Roll the Dice';
       }
       if (screen === 'hold') {
-        holdHead('cr-hold-head', `${l.sum}! Keep holding: `, l.ex);
+        holdHead('cr-hold-head', `${l.sum}! ${l.fresh ? 'New hold' : 'Keep holding'}: `, l.ex);
         $('cr-hold-note').textContent = `Shooter still needs ${aN(g.point)}.`;
         clockT = setInterval(tick, 200); tick();
       }
@@ -2041,6 +2058,7 @@ import Base from '@shared/layouts/Base.astro';
       r.inp.addEventListener('change', () => { st.ex[k] = r.inp.value; save(); sync(); if (!r.box.hidden && !r.box.value) r.box.focus(); });
       r.box.addEventListener('input', () => { st.custom[k] = r.box.value.slice(0, MAX_CUSTOM); save(); });
       r.fill = () => { r.inp.value = st.ex[k]; r.box.value = st.custom[k] || ''; sync(); };
+      { const o = el('option', null, RANDOM); o.value = RANDOM; r.inp.insertBefore(o, r.inp.lastChild); }   // just above Custom
       if (POINTS.includes(+k)) {
         const row = el('label', 'suit-row'); row.append(el('span', 'num-badge suit-badge', k), r.col); $('cr-point-fields').append(row);
       } else $(`cr-${k}-field`).append(r.col);
@@ -2050,13 +2068,14 @@ import Base from '@shared/layouts/Base.astro';
       list.forEach(([name]) => { const o = el('option', null, name); o.value = name; og.append(o); });
       $('cr-hold-ex').append(og);
     });
-    { const o = el('option', null, CUSTOM_LABEL); o.value = CUSTOM; $('cr-hold-ex').append(o); }
+    [[RANDOM, RANDOM], [CUSTOM, CUSTOM_LABEL]].forEach(([v, label]) => { const o = el('option', null, label); o.value = v; $('cr-hold-ex').append(o); });
     let stopPreview = null;
     function preview(on) {
       if (stopPreview) { stopPreview(); stopPreview = null; }
       $('cr-hold-anim').replaceChildren();
-      const h = on && HOW.get(st.holdEx);
-      $('cr-hold-how').hidden = !h;
+      const h = on && HOW.get(st.holdEx), any = on && st.holdEx === RANDOM;
+      $('cr-hold-how').hidden = !h && !any;
+      if (any) $('cr-hold-text').textContent = 'A new hold when the point is set, and again every time the clock starts. Skips the ones that need a wall or a bar.';
       if (!h) return;
       $('cr-hold-text').textContent = h.how;
       if (window.ExerciseAnim) stopPreview = ExerciseAnim.mount($('cr-hold-anim'), h.term);
@@ -2097,6 +2116,7 @@ import Base from '@shared/layouts/Base.astro';
 
     $('cr-open-settings').addEventListener('click', openSettings);
     $('cr-save').addEventListener('click', closeSettings);
+    $('cr-random-all').addEventListener('click', () => { KEYS.forEach((k) => { st.ex[k] = RANDOM; }); st.holdEx = RANDOM; save(); fill(); preview(true); });
     $('cr-defaults').addEventListener('click', () => { Object.assign(st, clone(DEF)); save(); closeSettings(); });
     $('cr-roll').addEventListener('click', roll);
     $('cr-done').addEventListener('click', done);
