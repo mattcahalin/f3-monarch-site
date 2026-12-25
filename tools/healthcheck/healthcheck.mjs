@@ -56,7 +56,7 @@ const PAGES = [
 // Files the casino builds into template strings, so they never show up as plain paths.
 const CASINO_ART = [
   ...['jack', 'queen', 'king'].flatMap((r) => ['S', 'H', 'D', 'C'].map((s) => `images/casino/${r}-${s}.jpg`)),
-  'images/casino/joker.jpg', 'images/casino/whammy.jpg',
+  'images/casino/joker.jpg', 'images/casino/whammy.jpg', 'images/casino/craps-shooter.webp',
 ];
 const CASINO_CLIPS = [
   'audio/casino/cards.m4a', 'audio/casino/whammy.m4a',
@@ -421,7 +421,7 @@ async function checkCasino(page) {
     return `rolled "${task}"`;
   });
   const missingArt = (await mapLimit(CASINO_ART, 6, async (f) => (await fileExists(`${BASE}/${f}`)) ? null : f.split('/').pop())).filter(Boolean);
-  add(S, 'Card face art (J/Q/K × 4 suits, Joker, Whammy)', missingArt.length ? 'fail' : 'pass',
+  add(S, 'Casino art (J/Q/K × 4 suits, Joker, Whammy, Craps shooter)', missingArt.length ? 'fail' : 'pass',
     missingArt.length ? `missing: ${list(missingArt)}` : `${CASINO_ART.length}/${CASINO_ART.length}`);
   const missingClips = (await mapLimit(CASINO_CLIPS, 6, async (f) => (await fileExists(`${BASE}/${f}`)) ? null : f.split('/').pop())).filter(Boolean);
   add(S, 'Voice clips (cards, whammy, joker 1–6)', missingClips.length ? 'fail' : 'pass',

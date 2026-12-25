@@ -156,18 +156,32 @@ import Base from '@shared/layouts/Base.astro';
 
   /* ---------- Craps ---------- */
   #cr-stage { scroll-margin-top: 64px; }
-  .cr-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; font-size: 14px; color: #d8ecdf; }
   .cr-puck { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 68px; height: 68px; border-radius: 50%;
     background: #111; color: #fff; border: 4px solid #444; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 20px; line-height: 1; }
   .cr-puck.on { background: #fff; color: #111; border-color: var(--gold); box-shadow: 0 0 18px rgba(243,217,139,0.6); font-size: 28px; }
   .cr-puck small { font-size: 11px; letter-spacing: 0.08em; margin-bottom: 2px; }
-  .cr-dice { --die: 92px; display: flex; justify-content: center; gap: 40px; margin: 20px 0 26px; perspective: 900px; }
+  .cr-throw { display: flex; align-items: stretch; justify-content: center; gap: 10px; margin: 10px 0 14px; }
+  .cr-guy { position: relative; flex: none; width: 172px; padding-bottom: 9px; }
+  .cr-guy img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
+  .cr-guy::after { content: ''; position: absolute; left: -6px; right: 14px; bottom: 0; height: 10px; border-radius: 5px; background: linear-gradient(#9a6335 40%, #6b4022 40%); }
+  .cr-side { display: flex; flex-direction: column; align-items: center; color: #d8ecdf; font-size: 14px; }
+  .cr-counts { display: flex; gap: 14px; margin-top: 8px; white-space: nowrap; }
+  .cr-dice { --die: 62px; display: flex; justify-content: center; gap: 22px; margin: auto 0 16px; perspective: 900px; }
+  @media (max-width: 374px) { .cr-guy { width: 156px; } .cr-dice { --die: 56px; } }
+  @media (min-width: 480px) { .cr-throw { gap: 26px; } .cr-guy { width: 210px; } .cr-dice { --die: 80px; gap: 30px; } }
+  .die-fly { transform-style: preserve-3d; }
+  /* The photo itself never changes: it leans a touch as a whole, and the dice leave from the hand */
+  .cr-throw.throwing .cr-guy img { animation: guyLean 1.2s ease-in-out both; }
+  .cr-throw.throwing .die-fly { animation: dieFly 1.2s linear both; }
+  @keyframes guyLean { 0%, 100% { transform: none; } 14% { transform: translateX(-7px); } 32% { transform: translateX(7px); } }
+  @keyframes dieFly { 0%, 20% { transform: translate(var(--x0), var(--y0)) scale(0.2); opacity: 0; } 24% { transform: translate(var(--x0), var(--y0)) scale(0.25); opacity: 1; }
+    52% { transform: translate(calc(var(--x0) * 0.45), -72px) scale(0.75); } 76% { transform: none; } 86% { transform: translate(0, -13px); } 100% { transform: none; } }
   .die-tilt { width: var(--die); height: var(--die); transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(14deg); }
   .die { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
-  .die.rolling { transition: transform 1s cubic-bezier(.15,.7,.3,1); }
-  .die-face { position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(135deg, #e2203c, #a80d24); border: 1px solid #7a0618;
-    display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 13px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-  .die-face i { width: 17px; height: 17px; border-radius: 50%; background: #fff; place-self: center; }
+  .die.rolling { transition: transform 0.9s cubic-bezier(.2,.6,.35,1) 0.25s; }
+  .die-face { position: absolute; inset: 0; border-radius: 16%; background: linear-gradient(135deg, #e2203c, #a80d24); border: 1px solid #7a0618;
+    display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 13%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .die-face i { width: 72%; aspect-ratio: 1; border-radius: 50%; background: #fff; place-self: center; }
   .cr-body { min-height: 236px; }
   .cr-head { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; text-transform: uppercase; margin-top: 18px; }
   .task .cr-head { margin-top: 0; }
@@ -597,14 +611,16 @@ import Base from '@shared/layouts/Base.astro';
       </div>
       <p id="cr-locked" class="note mt-3 text-left" role="status" hidden>The point is on. Settings open up once it's made or somebody sevens out.</p>
 
-      <div class="cr-top mt-4">
-        <span class="stat">Shooter <b id="cr-shooter">1</b></span>
-        <span class="cr-puck" id="cr-puck"></span>
-        <span class="stat">Rolls <b id="cr-rolls">0</b></span>
-      </div>
-      <div class="cr-dice" id="cr-dice" role="img" aria-label="Dice">
-        <div class="die-tilt"><div class="die" id="cr-die-0"></div></div>
-        <div class="die-tilt"><div class="die" id="cr-die-1"></div></div>
+      <div class="cr-throw" id="cr-throw">
+        <div class="cr-guy" id="cr-guy"><img src="images/casino/craps-shooter.webp" width="580" height="808" alt="The shooter, throwing the dice"></div>
+        <div class="cr-side">
+          <span class="cr-puck" id="cr-puck"></span>
+          <div class="cr-counts"><span class="stat">Shooter <b id="cr-shooter">1</b></span><span class="stat">Rolls <b id="cr-rolls">0</b></span></div>
+          <div class="cr-dice" id="cr-dice" role="img" aria-label="Dice">
+            <div class="die-fly"><div class="die-tilt"><div class="die" id="cr-die-0"></div></div></div>
+            <div class="die-fly"><div class="die-tilt"><div class="die" id="cr-die-1"></div></div></div>
+          </div>
+        </div>
       </div>
 
       <div class="cr-body">
@@ -1809,7 +1825,7 @@ import Base from '@shared/layouts/Base.astro';
     const KEYS = Object.keys(DEF.ex);
     const SKEY = 'monarch-casino-craps-settings', GKEY = 'monarch-casino-craps-game';
     const aN = (n) => (n === 8 ? 'an 8' : 'a ' + n);
-    const MAX_PER = 5, MAX_REPS = 200, ROLL_MS = 1050;
+    const MAX_PER = 5, MAX_REPS = 200, ROLL_MS = 1250;
     const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
     const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
     const num = (v, max, d) => { const n = parseInt(v, 10); return n >= 1 ? Math.min(max, n) : d; };
@@ -1870,13 +1886,30 @@ import Base from '@shared/layouts/Base.astro';
       g.dice.forEach((n, d) => {
         const die = $('cr-die-' + d);
         die.classList.toggle('rolling', !!spin && !calm);
-        if (spin) turns[d] += 2 + d;
+        turns[d] = spin ? 2 + d : 0;                          // back to zero once landed, so the angle can't grow all day
         const [x, y] = SHOW[n];
         die.style.transform = `rotateX(${x + 360 * turns[d]}deg) rotateY(${y + 360 * turns[d]}deg)`;
       });
       $('cr-dice').setAttribute('aria-label', spin ? 'Rolling' : `Dice show ${g.dice[0]} and ${g.dice[1]}`);
     }
-    function sndDice() { const a = audio(); if (!a) return; const t = a.currentTime; for (let i = 0; i < 11; i++) noise(a, t + (i / 11) ** 1.5 * 0.9, 0.035, 0.9 - i * 0.05, 900 + Math.random() * 1300); }
+    // Starts each die at the hand in the photo: (x0, y0) is that spot measured from where the die lands.
+    const HAND = [0.96, 0.95];                                 // fingertips, as a share of the photo's width and height
+    function throwDice() {
+      const box = $('cr-throw');
+      box.classList.remove('throwing');
+      if (calm) return;
+      const guy = $('cr-guy').firstElementChild.getBoundingClientRect();
+      box.querySelectorAll('.die-fly').forEach((f, d) => {
+        const r = f.getBoundingClientRect();
+        f.style.setProperty('--x0', `${guy.left + guy.width * HAND[0] + d * 8 - r.left - r.width / 2}px`);
+        f.style.setProperty('--y0', `${guy.top + guy.height * HAND[1] - d * 7 - r.top - r.height / 2}px`);
+      });
+      void box.offsetWidth; box.classList.add('throwing');
+    }
+    function sndDice() { const a = audio(); if (!a) return; const t = a.currentTime; 
+      for (let i = 0; i < 4; i++) noise(a, t + 0.02 + i * 0.06, 0.025, 0.45, 1900 + Math.random() * 900);       // rattling in the hand
+      [0.9, 0.94, 1.02, 1.07, 1.17].forEach((s, i) => noise(a, t + s, 0.04, 0.95 - i * 0.13, 800 + Math.random() * 900));   // hitting the table
+    }
 
     // What a roll means. Pure, so the rules live in one place.
     function judge(sum, point) {
@@ -1910,7 +1943,7 @@ import Base from '@shared/layouts/Base.astro';
       g.dice = dice; g.point = j.point; g.hold = hold; g.stage = j.result === 'hold' ? 'hold' : 'pay';
       g.holdEnd = j.result === 'hold' ? Date.now() + ROLL_MS + j.secs * 1000 : 0;
       g.log.push(entry); saveG();
-      rolling = true; render(); showDice(true); sndDice();
+      rolling = true; render(); throwDice(); showDice(true); sndDice();
       rollT = setTimeout(() => { rolling = false; guard(); render(true); }, ROLL_MS);
       if (typeof gtag === 'function') gtag('event', 'craps_roll', { result: j.result });
     }
@@ -1992,7 +2025,7 @@ import Base from '@shared/layouts/Base.astro';
       const puck = $('cr-puck'); puck.classList.toggle('on', !!shown);
       puck.innerHTML = shown ? `<small>POINT</small>${shown}` : 'OFF';
       const view = $('view-craps'); view.classList.remove('burn-hit');
-      if (!rolling) showDice(false);
+      if (!rolling) $('cr-throw').classList.remove('throwing');
       if (screen === 'ready') {
         if (g.point) holdHead('cr-ready-head', 'Everybody hold: ', holdOf());
         else $('cr-ready-head').textContent = g.log.length ? `Shooter ${g.shooter}, first roll` : 'New shooter coming out';
