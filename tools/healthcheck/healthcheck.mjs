@@ -407,6 +407,19 @@ async function checkCasino(page) {
     await page.waitForSelector('#gt-screen-deal:not([hidden])', { timeout: 8000 });
     return `bet ${bet}, result "${task}"`;
   });
+  await check(S, 'Craps: set the table, roll, get a result', page, async () => {
+    await page.evaluate(() => { location.hash = '#craps'; });
+    await page.waitForSelector('#cr-settings:not([hidden])', { timeout: 8000 });
+    await page.click('#cr-defaults');
+    await page.click('#cr-roll');
+    await page.waitForSelector('#cr-screen-pay:not([hidden])', { timeout: 8000 });
+    const task = short(await page.textContent('#cr-task'), 40);
+    if (!/^\d+ \S/.test(task)) throw new Error(`unexpected result "${task}"`);
+    await page.waitForTimeout(500);   // the table ignores taps right after a roll
+    await page.click('#cr-done');
+    await page.waitForSelector('#cr-screen-ready:not([hidden])', { timeout: 8000 });
+    return `rolled "${task}"`;
+  });
   const missingArt = (await mapLimit(CASINO_ART, 6, async (f) => (await fileExists(`${BASE}/${f}`)) ? null : f.split('/').pop())).filter(Boolean);
   add(S, 'Card face art (J/Q/K × 4 suits, Joker, Whammy)', missingArt.length ? 'fail' : 'pass',
     missingArt.length ? `missing: ${list(missingArt)}` : `${CASINO_ART.length}/${CASINO_ART.length}`);

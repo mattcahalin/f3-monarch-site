@@ -208,6 +208,75 @@
     })(),
   };
 
+  // ---------- isometric holds (Craps) ----------
+  // Get into position, hold it, breathe a little, and hold on.
+  function holdDef(start, pose, opts) {
+    const breathe = Object.assign({}, pose, { hip: [pose.hip[0], pose.hip[1] + (opts && opts.view === 'front' ? 0.2 : 0.8)] });
+    return Object.assign({ view: 'side', frames: [F(start, 700, 350), F(pose, 800, 900, 'hold it'), F(breathe, 700, 500, 'hold it'), F(pose, 700, 700, 'hold it')] }, opts);
+  }
+  Object.assign(EX, (() => {
+    const on = (base, o) => Object.assign({}, base, o);
+    const S = stand({ ab: [1, 1], lb: [1, 1] });
+    const HIPS = [[86, 55], [84, 55]];                                   // hands resting on the hips
+    const quad = { hip: [65, 78], t: -19, hands: P.up.hands, feet: [[43, 99], [45, 99]] };
+    const low = plank(26, 84), reach = plank(20, 78), half = plank(26, 83);
+    const prone = { hip: [70, 97], t: 0, hands: [[131, 97], [130, 98]], feet: [[26.5, 97], [27, 98]] };
+    const knees = [[104, G], [102, G]];                                  // on your back, feet flat
+    const backDown = lie({ hip: [76, 97], hands: [[80, 98], [79, 98]], feet: knees });
+    const bridge = { hip: [78, 80], t: 148, ht: 32, hands: [[84.4, 98], [83.4, 98]], feet: knees };
+    const sit = { hip: [76, 97], t: -120, hands: [[52, 99], [50, 99]], feet: knees };
+    const sideFeet = [[24.4, 94], [26.9, 98]];
+    const wallUp = pushup(G, 54, G, 91).up;
+    return {
+      plank: holdDef(quad, P.up),
+      'forearm-plank': holdDef(on(quad, { hands: [[low.sh[0] + 16, G], [low.sh[0] + 18, G]], hip: [65, 80], t: -8 }),
+        { hip: low.hip, t: low.t, hands: [[low.sh[0] + 16, G], [low.sh[0] + 18, G]], feet: P.up.feet }),
+      'side-plank': holdDef({ hip: [69, 88], t: -40, hands: [[74, 76], [95, 99.5]], feet: sideFeet, ab: [1, 1], lb: [1, 1] },
+        { hip: [64, 75], t: -30, hands: [[86, 20.4], [95, 99.7]], feet: sideFeet, ab: [1, 1], lb: [1, 1] }, { view: 'front', caption: 'feet stacked, chest open to the side' }),
+      'reverse-plank': holdDef({ hip: [84, 97], t: -132, hands: [[52, G], [50, G]], feet: [[120, G], [118, G]] },
+        { hip: [80.3, 81], t: -154.4, hands: [[52, G], [50, G]], feet: [[120, G], [118, G]] }, { caption: 'chest to the sky' }),
+      'merkin-hold': holdDef(P.up, { hip: half.hip, t: half.t, hands: P.up.hands, feet: P.up.feet }, { caption: 'elbows at 90 degrees' }),
+      'one-leg-plank': holdDef(P.up, on(P.up, { feet: [[22.5, 77], P.up.feet[1]] })),
+      'one-arm-plank': holdDef(P.up, on(P.up, { hands: [[72, 75], P.up.hands[1]] }), { caption: 'one hand on your back' }),
+      'long-plank': holdDef(P.up, { hip: reach.hip, t: reach.t, hands: [[reach.sh[0] + 22, G], [reach.sh[0] + 24, G]], feet: [[20, G], [18, G]] }, { caption: 'hands well out in front' }),
+      'bear-hold': holdDef(quad, { hip: [64, 73], t: -9, hands: [[94, G], [96, G]], feet: [[44, G], [46, G]] }, { caption: 'knees just off the ground' }),
+      'bird-dog': holdDef(quad, on(quad, { hands: [[124, 61], quad.hands[1]], feet: [quad.feet[0], [22, 74]] }), { caption: 'opposite arm and leg' }),
+      'down-dog': holdDef(P.up, { hip: [70, 61], t: 52, hands: [[104, G], [107, G]], feet: [[48, G], [46, G]], ht: 15 }),
+      'crab-hold': holdDef({ hip: [68, 97], t: -132, hands: [[43, G], [41, G]], feet: [[96, G], [94, G]] },
+        { hip: [72, 80], t: -160, hands: [[43, G], [41, G]], feet: [[96, G], [94, G]] }, { caption: 'chest up, hips high' }),
+
+      'hollow-hold': holdDef(lie({}), { hip: [78, 96], t: -162, hands: [[19, 78], [20, 80]], feet: [at([78, 96], -15, 43.5), at([78, 96], -13, 43.5)] }, { caption: 'low back stays on the ground' }),
+      'boat-hold': holdDef(sit, { hip: [76, 97], t: -125, hands: [[88, 77], [86, 78]], feet: [at([76, 97], -38, 43.5), at([76, 97], -36, 43.5)] }),
+      'six-inches': holdDef(lie({}), lie({ feet: [at([78, 96], -10, 43.5), at([78, 96], -8, 43.5)] }), { caption: 'heels six inches up' }),
+      superman: holdDef(prone, { hip: [70, 96], t: -14, hands: [[129, 79], [128, 81]], feet: [[27, 87], [27.5, 89]] }, { caption: 'arms and legs off the ground' }),
+      'crunch-hold': holdDef(lie({ hands: [[56, 88], [58, 88]], feet: [[100, 74], [99, 75]] }), lie({ t: -152, hands: [[64, 74], [66, 74]], feet: [[100, 74], [99, 75]] })),
+      'dead-bug': holdDef(lie({ hands: [[48, 64.5], [50, 64.5]], feet: [[100, 74], [99, 75]] }), lie({ hands: [[17, 93], [50, 64.5]], feet: [[100, 74], at([78, 96], -8, 43.5)] }), { caption: 'opposite arm and leg out' }),
+
+      'wall-sit': holdDef({ hip: [58, 60], t: -90, hands: [[60, 79], [58, 79]], feet: [[76, G], [74, G]] },
+        { hip: [58, 78], t: -90, hands: [[74, 74], [72, 75]], feet: [[80, G], [78, G]] }, { props: [box(42, 14, 10, G - 14)], caption: 'thighs flat, back on the wall' }),
+      'sumo-hold': holdDef(fstand({ feet: [[60, G], [100, G]], hip: [80, 60], hands: [[78, 46], [82, 46]], ab: [-1, 1] }),
+        fstand({ feet: [[54, G], [106, G]], hip: [80, 77], hands: [[78, 63], [82, 63]], lb: [1, -1], ab: [-1, 1] }), { view: 'front', caption: 'wide feet, toes out' }),
+      'catcher-hold': holdDef(S, { hip: [66, 88], t: -58, hands: [[106, 74], [104, 75]], feet: STAND.feet }, { caption: 'all the way down' }),
+      'lunge-hold': holdDef(on(S, { hands: HIPS }), { hip: [80, 76], t: -89, hands: [[86, 75], [84, 75]], feet: [[102, G], [58, 99]] }, { caption: 'back knee just off the ground' }),
+      flamingo: holdDef(on(S, { hands: HIPS }), on(S, { hands: HIPS, feet: [[99, 79], [79, G]] })),
+      airplane: holdDef(S, { hip: [76, 56.2], t: -5, hands: [[136, 48.5], [135, 51]], feet: [[32.5, 53], [79, G]] }, { caption: 'one leg, body flat like a T' }),
+      'calf-hold': holdDef(on(S, { hip: [80, 54.2], hands: HIPS, feet: [[80, 98], [77, 98]] }), { hip: [80, 47], t: -90, hands: [[86, 46], [84, 46]], feet: [[82, 90.5], [79, 90.5]] }, { toes: [[88, G], [85, G]], caption: 'heels high' }),
+      'glute-bridge': holdDef(backDown, bridge, { caption: 'squeeze at the top' }),
+      'one-leg-bridge': holdDef(backDown, on(bridge, { feet: [at([78, 80], -28, 43.5), knees[1]] })),
+
+      't-hold': holdDef(fstand({}), fstand({ hands: [[39.1, 26], [120.9, 26]] }), { view: 'front', caption: 'arms straight, shoulder height' }),
+      'front-hold': holdDef(S, on(S, { hands: [[111.9, 27], [111.8, 29]] }), { caption: 'arms straight, shoulder height' }),
+      'overhead-hold': holdDef(fstand({}), fstand({ hands: [[71, -5.9], [89, -5.9]], ab: [-1, 1] }), { view: 'front', caption: 'arms locked, by your ears' }),
+      'prayer-press': holdDef(fstand({}), fstand({ hands: [[79, 42], [81, 42]], ab: [-1, 1] }), { view: 'front', caption: 'push your palms together, hard' }),
+
+      bttw: holdDef(wallUp, { hip: [58.9, 38.5], t: 84, hands: [[62, G], [64, G]], feet: [[53.2, -5], [54, -5]] }, { props: [box(38, -16, 10, G + 16)], caption: 'walk your feet up the wall' }),
+      'dead-hang': holdDef(fstand({ hands: [[71, -5.5], [89, -5.5]], ab: [-1, 1] }), fstand({ hip: [80, 49.2], hands: [[71, -12.7], [89, -12.7]], feet: [[75, 93], [85, 93]], ab: [-1, 1] }),
+        { view: 'front', props: [box(48, -18, 64, 3)], caption: 'feet off the ground' }),
+      'chin-hold': holdDef(fstand({ hands: [[66, 3], [94, 3]], ab: [-1, 1] }), fstand({ hip: [80, 39], hands: [[66, 3], [94, 3]], feet: [[75, 82.8], [85, 82.8]], ab: [-1, 1] }),
+        { view: 'front', props: [box(44, -1.5, 72, 3)], caption: 'chin over the bar' }),
+    };
+  })());
+
   // ---------- solving a pose into joint positions ----------
   function ik(A, T, l1, l2, s) {
     const dx = T[0] - A[0], dy = T[1] - A[1];
@@ -289,6 +358,7 @@
       bar: el('polyline', { fill: 'none', stroke: NAVY, 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg),
       hipBar: el('line', { stroke: NAVY, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, svg),
       nearLeg: limb(NAVY), nearArm: limb(NAVY),
+      shoes: (def.toes || []).map((_, i) => el('line', { stroke: i ? FAR : NAVY, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, svg)),   // only when the ankle matters
       head: el('circle', { r: L.head, fill: NAVY }, svg),
       label: el('text', { x: 156, y: -6, 'text-anchor': 'end', 'font-size': 10, 'font-weight': 700, fill: '#d96c3b', 'font-family': 'Inter, system-ui, sans-serif' }, svg),
     };
@@ -307,11 +377,12 @@
     return parts;
   }
 
-  function draw(parts, s, view) {
+  function draw(parts, s, view, toes) {
     const near = 0, far = 1;
     poly(parts.nearArm, s.arms[near]); poly(parts.farArm, s.arms[far]);
     poly(parts.nearLeg, s.legs[near]); poly(parts.farLeg, s.legs[far]);
     line(parts.torso, s.hip, s.neck);
+    parts.shoes.forEach((n, i) => line(n, s.legs[i][2], toes[i]));
     if (view === 'front') { poly(parts.bar, [s.sh[0], s.sh[1]]); line(parts.hipBar, s.hp[0], s.hp[1]); }
     parts.head.setAttribute('cx', s.head[0].toFixed(1)); parts.head.setAttribute('cy', s.head[1].toFixed(1));
   }
@@ -339,7 +410,7 @@
     function tick(now) {
       if (stopped) return;
       const { pose, label } = at(now - t0);
-      draw(parts, solve(pose, def.view), def.view);
+      draw(parts, solve(pose, def.view), def.view, def.toes);
       if (parts.label.textContent !== label) parts.label.textContent = label;
       if (!still) raf = requestAnimationFrame(tick);
     }
@@ -353,7 +424,7 @@
     const svg = el('svg', { viewBox: '0 -18 160 132', class: 'ex-anim' });
     container.appendChild(svg);
     const parts = build(svg, def);
-    draw(parts, solve(f.p, def.view), def.view);
+    draw(parts, solve(f.p, def.view), def.view, def.toes);
     parts.label.textContent = f.label || '';
     return svg;
   }

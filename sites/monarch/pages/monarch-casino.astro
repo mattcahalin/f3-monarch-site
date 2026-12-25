@@ -4,12 +4,12 @@ import Base from '@shared/layouts/Base.astro';
 <Base active="library">
 <Fragment slot="head">
 <title>Monarch Casino | F3 Monarch STL</title>
-<meta name="description" content="Monarch Casino: beatdown games where every bet is paid in reps. Play Burpee Poker or Guts: pass the phone, take your cards, and the PAX pay up.">
+<meta name="description" content="Monarch Casino: beatdown games where every bet is paid in reps. Play Burpee Poker, Guts or Craps: pass the phone, take your chances, and the PAX pay up.">
 <link rel="canonical" href="https://f3-monarchstl.com/monarch-casino.html">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Monarch Casino | F3 Monarch STL">
-<meta property="og:description" content="Monarch Casino: beatdown games where every bet is paid in reps. Play Burpee Poker or Guts: pass the phone, take your cards, and the PAX pay up.">
+<meta property="og:description" content="Monarch Casino: beatdown games where every bet is paid in reps. Play Burpee Poker, Guts or Craps: pass the phone, take your chances, and the PAX pay up.">
 <meta property="og:url" content="https://f3-monarchstl.com/monarch-casino.html">
 <meta property="og:image" content="https://f3-monarchstl.com/images/apps/monarch-casino.svg">
 <meta property="og:site_name" content="F3 Monarch STL">
@@ -126,8 +126,8 @@ import Base from '@shared/layouts/Base.astro';
 
   /* ---------- Guts ---------- */
   #gt-stage { scroll-margin-top: 64px; }
-  .gt-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(5,10,16,0.7); display: flex; align-items: flex-end; justify-content: center; }
-  @media (min-width: 640px) { .gt-overlay { align-items: center; } }
+  .table-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(5,10,16,0.7); display: flex; align-items: flex-end; justify-content: center; }
+  @media (min-width: 640px) { .table-overlay { align-items: center; } }
   .gt-row { display: grid; grid-template-columns: repeat(3, minmax(0, 130px)); justify-content: center; gap: 10px; margin-top: 16px; perspective: 1200px; }
   .gt-slot { position: relative; aspect-ratio: 5 / 7; border-radius: 10px; }
   .gt-slot:empty { border: 2px dashed rgba(243,217,139,0.45); }
@@ -148,11 +148,51 @@ import Base from '@shared/layouts/Base.astro';
   .gt-call small { display: block; margin-top: 6px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; text-transform: none; }
   .gt-out { background: linear-gradient(#24507d, #1a3a5c); color: #fff; box-shadow: 0 6px 0 #0d1b2a; }
   .gt-who { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; text-transform: uppercase; }
-  .gt-big { min-height: 64px; }
-  .gt-mid { min-height: 56px; }
-  #view-guts .pill { min-height: 48px; min-width: 48px; padding: 10px 16px; justify-content: center; font-size: 15px; }
-  #view-guts :is(button, a), .gt-overlay :is(button, label) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .big-btn { min-height: 64px; }
+  .mid-btn { min-height: 56px; }
+  :is(#view-guts, #view-craps) .pill { min-height: 48px; min-width: 48px; padding: 10px 16px; justify-content: center; font-size: 15px; }
+  :is(#view-guts, #view-craps) :is(button, a), .table-overlay :is(button, label) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   #view-guts.burn-hit .felt { animation: whammy 0.9s ease-out; }
+
+  /* ---------- Craps ---------- */
+  #cr-stage { scroll-margin-top: 64px; }
+  .cr-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; font-size: 14px; color: #d8ecdf; }
+  .cr-puck { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 68px; height: 68px; border-radius: 50%;
+    background: #111; color: #fff; border: 4px solid #444; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 20px; line-height: 1; }
+  .cr-puck.on { background: #fff; color: #111; border-color: var(--gold); box-shadow: 0 0 18px rgba(243,217,139,0.6); font-size: 28px; }
+  .cr-puck small { font-size: 11px; letter-spacing: 0.08em; margin-bottom: 2px; }
+  .cr-dice { --die: 92px; display: flex; justify-content: center; gap: 40px; margin: 20px 0 26px; perspective: 900px; }
+  .die-tilt { width: var(--die); height: var(--die); transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(14deg); }
+  .die { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+  .die.rolling { transition: transform 1s cubic-bezier(.15,.7,.3,1); }
+  .die-face { position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(135deg, #e2203c, #a80d24); border: 1px solid #7a0618;
+    display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 13px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .die-face i { width: 17px; height: 17px; border-radius: 50%; background: #fff; place-self: center; }
+  .cr-body { min-height: 236px; }
+  .cr-head { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; text-transform: uppercase; margin-top: 18px; }
+  .task .cr-head { margin-top: 0; }
+  .cr-clock { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 84px; line-height: 1.05; color: #fff; }
+  /* Hold how-to: a bubble in the game, a panel in the settings (same look as Burpee Timebomb's) */
+  .ex-link { color: inherit; font: inherit; text-transform: inherit; background: none; border: 0; padding: 6px 4px; cursor: pointer;
+    text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  .ex-link::after { content: '?'; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-left: 8px; border-radius: 50%;
+    background: var(--gold-lt); color: #2a1d00; font-size: 17px; line-height: 1; vertical-align: 3px; text-decoration: none; }
+  .ex-link:focus-visible { outline: 2px solid var(--gold-lt); outline-offset: 2px; border-radius: 6px; }
+  #how-tip { position: absolute; z-index: 70; width: min(320px, calc(100vw - 24px)); background: var(--off-white); color: var(--navy);
+    border-radius: 12px; border-top: 4px solid var(--gold); box-shadow: 0 12px 32px rgba(0,0,0,0.35); padding: 14px 16px; text-align: left; }
+  #how-tip::before { content: ''; position: absolute; left: var(--arrow-x, 50%); width: 14px; height: 14px; background: var(--off-white); transform: translateX(-50%) rotate(45deg); }
+  #how-tip[data-side="below"]::before { top: -9px; background: var(--gold); }
+  #how-tip[data-side="above"]::before { bottom: -7px; }
+  #how-tip h4 { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; padding-right: 40px; }
+  #how-tip p { font-size: 15px; line-height: 1.5; margin-top: 6px; color: var(--navy-mid); }
+  #how-tip-close { position: absolute; top: 2px; right: 2px; width: 48px; height: 48px; font-size: 26px; line-height: 1; color: var(--navy-mid); }
+  .how-anim .ex-anim { display: block; width: 100%; height: 136px; margin-top: 8px; background: #fff; border: 1px solid #d6e6f2; border-radius: 8px; }
+  #cr-hold-how p { font-size: 14px; line-height: 1.5; margin-top: 6px; color: var(--blue-ice); }
+
+  .num-badge { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid var(--gold); color: #111; display: flex; align-items: center;
+    justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 16px; }
+  .mini.dice { font-size: 17px; background: #c8102e; color: #fff; border-color: #7a0618; }
+  #view-craps.burn-hit .felt { animation: whammy 0.9s ease-out; }
 
   /* Hand history */
   .log li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(26,58,92,0.12); }
@@ -215,7 +255,7 @@ import Base from '@shared/layouts/Base.astro';
   @media (prefers-reduced-motion: reduce) {
     .marquee::before, .marquee::after, .task-main, .task-sub { animation: none !important; }
     .flip.show { transition-duration: 0.01s; }
-    #view-burpee-poker.whammy-hit .felt, #view-guts.burn-hit .felt { animation: none; }
+    #view-burpee-poker.whammy-hit .felt, #view-guts.burn-hit .felt, #view-craps.burn-hit .felt { animation: none; }
   }
 </style>
 </Fragment>
@@ -434,7 +474,7 @@ import Base from '@shared/layouts/Base.astro';
       <div id="gt-screen-deal">
         <p class="font-display font-bold text-3xl uppercase mt-6 gold">Got the guts?</p>
         <p class="mt-1" id="gt-deal-note" style="color:#d8ecdf;"></p>
-        <button type="button" id="gt-deal" class="gt-big btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-6 px-6 py-4 rounded-xl">Deal Me In</button>
+        <button type="button" id="gt-deal" class="big-btn btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-6 px-6 py-4 rounded-xl">Deal Me In</button>
       </div>
 
       <!-- Bet, then call it -->
@@ -460,7 +500,7 @@ import Base from '@shared/layouts/Base.astro';
           <p class="task-main mt-1" id="gt-task"></p>
           <p class="task-sub mt-2 text-lg" id="gt-sub"></p>
         </div>
-        <button type="button" id="gt-done" class="gt-big btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-6 px-6 py-4 rounded-xl">Done &middot; Pass the Phone</button>
+        <button type="button" id="gt-done" class="big-btn btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-6 px-6 py-4 rounded-xl">Done &middot; Pass the Phone</button>
         <div><button type="button" id="gt-undo" class="glove-link mt-4 font-semibold" style="color:#d8ecdf;">Misdeal? Undo this hand</button></div>
       </div>
     </div>
@@ -473,8 +513,8 @@ import Base from '@shared/layouts/Base.astro';
       <ol class="log mt-3" id="gt-log"></ol>
       <p id="gt-log-empty" class="mt-3 text-sm" style="color:#1a3a5c;">No hands played yet.</p>
       <div class="mt-5 grid grid-cols-2 gap-2" id="gt-log-actions" hidden>
-        <button type="button" id="gt-copy" class="gt-mid font-bold px-4 py-3 rounded-lg" style="background:#1a3a5c; color:#e8f4f8;">Copy for Backblast</button>
-        <button type="button" id="gt-newgame" class="gt-mid font-bold px-4 py-3 rounded-lg" style="background:#ffffff; color:#1a3a5c; border:1px solid #a8c8e8;">New Game</button>
+        <button type="button" id="gt-copy" class="mid-btn font-bold px-4 py-3 rounded-lg" style="background:#1a3a5c; color:#e8f4f8;">Copy for Backblast</button>
+        <button type="button" id="gt-newgame" class="mid-btn font-bold px-4 py-3 rounded-lg" style="background:#ffffff; color:#1a3a5c; border:1px solid #a8c8e8;">New Game</button>
       </div>
       <p id="gt-copy-status" class="mt-2 text-sm" style="color:#1a3a5c;" aria-live="polite"></p>
 
@@ -493,19 +533,19 @@ import Base from '@shared/layouts/Base.astro';
 </div>
 
 <!-- GUTS: game opened with hands already played -->
-<div id="gt-resume" class="gt-overlay" hidden>
+<div id="gt-resume" class="table-overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gt-resume-title">
     <h2 id="gt-resume-title" class="font-display font-bold text-2xl" style="color:#fff;">Game in progress</h2>
     <p class="mt-2" style="color:#a8c8e8;" id="gt-resume-text"></p>
     <div class="mt-6 grid gap-3">
-      <button type="button" id="gt-resume-continue" class="gt-mid btn-ghost font-bold px-4 py-3 rounded-xl">Continue This Game</button>
-      <button type="button" id="gt-resume-new" class="gt-mid btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">New Game &middot; Set the Table</button>
+      <button type="button" id="gt-resume-continue" class="mid-btn btn-ghost font-bold px-4 py-3 rounded-xl">Continue This Game</button>
+      <button type="button" id="gt-resume-new" class="mid-btn btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">New Game &middot; Set the Table</button>
     </div>
   </div>
 </div>
 
 <!-- GUTS: settings -->
-<div id="gt-settings" class="gt-overlay" hidden>
+<div id="gt-settings" class="table-overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gt-settings-title">
     <h2 id="gt-settings-title" class="font-display font-bold text-2xl" style="color:#fff;">Set the Table</h2>
 
@@ -537,14 +577,165 @@ import Base from '@shared/layouts/Base.astro';
     </div>
 
     <div class="sheet-actions">
-      <button type="button" id="gt-defaults" class="gt-mid btn-ghost font-bold px-4 py-3 rounded-xl">Use Defaults</button>
-      <button type="button" id="gt-save" class="gt-mid btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">Ready to Play</button>
+      <button type="button" id="gt-defaults" class="mid-btn btn-ghost font-bold px-4 py-3 rounded-xl">Use Defaults</button>
+      <button type="button" id="gt-save" class="mid-btn btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">Ready to Play</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CRAPS ============ -->
+<div id="view-craps" class="view" hidden>
+  <section class="felt felt-rail">
+    <div class="max-w-xl mx-auto px-4 pt-4 pb-8 text-center" id="cr-stage">
+      <div class="flex items-center justify-between gap-2">
+        <a href="#lobby" class="pill">&larr; Lobby</a>
+        <h1 class="font-display font-bold text-2xl uppercase tracking-wide" style="color:#fff;">Craps</h1>
+        <button type="button" id="cr-open-settings" class="pill" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gear"/></svg>
+          <span class="hidden sm:inline">Settings</span>
+        </button>
+      </div>
+      <p id="cr-locked" class="note mt-3 text-left" role="status" hidden>The point is on. Settings open up once it's made or somebody sevens out.</p>
+
+      <div class="cr-top mt-4">
+        <span class="stat">Shooter <b id="cr-shooter">1</b></span>
+        <span class="cr-puck" id="cr-puck"></span>
+        <span class="stat">Rolls <b id="cr-rolls">0</b></span>
+      </div>
+      <div class="cr-dice" id="cr-dice" role="img" aria-label="Dice">
+        <div class="die-tilt"><div class="die" id="cr-die-0"></div></div>
+        <div class="die-tilt"><div class="die" id="cr-die-1"></div></div>
+      </div>
+
+      <div class="cr-body">
+        <p id="cr-screen-rolling" class="font-display font-bold text-3xl uppercase mt-6 gold" hidden>Come on, dice!</p>
+
+        <!-- Shooter's turn to roll -->
+        <div id="cr-screen-ready">
+          <p class="cr-head gold" id="cr-ready-head"></p>
+          <p class="mt-1 text-lg" id="cr-ready-note" style="color:#d8ecdf;"></p>
+          <button type="button" id="cr-roll" class="big-btn btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-5 px-6 py-4 rounded-xl">Roll the Dice</button>
+        </div>
+
+        <!-- Neither the point nor a 7: hold -->
+        <div id="cr-screen-hold" hidden>
+          <p class="cr-head gold" id="cr-hold-head"></p>
+          <p class="cr-clock" id="cr-clock" role="timer"></p>
+          <p class="mt-1 text-lg" id="cr-hold-note" style="color:#d8ecdf;"></p>
+          <button type="button" id="cr-skip" class="glove-link mt-4 font-semibold" style="color:#d8ecdf;">Skip the clock</button>
+        </div>
+
+        <!-- Somebody pays -->
+        <div id="cr-screen-pay" hidden>
+          <div class="task" style="margin-top:14px;" aria-live="assertive">
+            <p class="task-sub cr-head" id="cr-who"></p>
+            <p class="task-main mt-1" id="cr-task"></p>
+            <p class="task-sub mt-2 text-lg" id="cr-sub"></p>
+          </div>
+          <button type="button" id="cr-done" class="big-btn btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-5 px-6 py-4 rounded-xl"></button>
+        </div>
+        <button type="button" id="cr-undo" class="glove-link mt-4 font-semibold" style="color:#d8ecdf;" hidden>Bad roll? Undo it</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#e8f4f8;">
+    <div class="max-w-xl mx-auto px-4 py-10">
+      <h2 class="font-display font-bold text-2xl" style="color:#0d1b2a;">Roll History</h2>
+      <div id="cr-totals" class="mt-3"></div>
+      <ol class="log mt-3" id="cr-log"></ol>
+      <p id="cr-log-empty" class="mt-3 text-sm" style="color:#1a3a5c;">No rolls yet.</p>
+      <div class="mt-5 grid grid-cols-2 gap-2" id="cr-log-actions" hidden>
+        <button type="button" id="cr-copy" class="mid-btn font-bold px-4 py-3 rounded-lg" style="background:#1a3a5c; color:#e8f4f8;">Copy for Backblast</button>
+        <button type="button" id="cr-newgame" class="mid-btn font-bold px-4 py-3 rounded-lg" style="background:#ffffff; color:#1a3a5c; border:1px solid #a8c8e8;">New Game</button>
+      </div>
+      <p id="cr-copy-status" class="mt-2 text-sm" style="color:#1a3a5c;" aria-live="polite"></p>
+
+      <h2 class="font-display font-bold text-2xl mt-10" style="color:#0d1b2a;">How to Play</h2>
+      <ol class="mt-3 space-y-2 list-decimal pl-5" style="color:#1a3a5c;">
+        <li>The Q <b>sets the table</b>, then hands the phone to the first shooter.</li>
+        <li><b>First roll, 7 or 11:</b> a natural. Everybody but the shooter pays, and the shooter rolls again.</li>
+        <li><b>First roll, 2, 3 or 12:</b> craps. The shooter pays alone, then rolls again.</li>
+        <li><b>First roll, anything else:</b> that number is the point, and everybody does its exercise.</li>
+        <li>With the point on, everybody <b>holds</b> while the shooter tries to roll it again. Tap the hold's name to see how it's done. Any other number adds time to the clock before the next roll.</li>
+        <li><b>Make the point:</b> everybody but the shooter pays, and the shooter keeps the dice.</li>
+        <li><b>Seven out:</b> a 7 before the point burns the whole group. Pass the phone to the next shooter.</li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<!-- CRAPS: game opened with rolls already made -->
+<div id="cr-resume" class="table-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cr-resume-title">
+    <h2 id="cr-resume-title" class="font-display font-bold text-2xl" style="color:#fff;">Game in progress</h2>
+    <p class="mt-2" style="color:#a8c8e8;" id="cr-resume-text"></p>
+    <div class="mt-6 grid gap-3">
+      <button type="button" id="cr-resume-continue" class="mid-btn btn-ghost font-bold px-4 py-3 rounded-xl">Continue This Game</button>
+      <button type="button" id="cr-resume-new" class="mid-btn btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">New Game &middot; Set the Table</button>
+    </div>
+  </div>
+</div>
+
+<!-- CRAPS: how to do a hold -->
+<div id="how-tip" role="dialog" aria-labelledby="how-tip-title" hidden>
+  <button type="button" id="how-tip-close" aria-label="Close">&times;</button>
+  <h4 id="how-tip-title"></h4>
+  <div class="how-anim" id="how-tip-anim"></div>
+  <p id="how-tip-body"></p>
+</div>
+
+<!-- CRAPS: settings -->
+<div id="cr-settings" class="table-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cr-settings-title">
+    <h2 id="cr-settings-title" class="font-display font-bold text-2xl" style="color:#fff;">Set the Table</h2>
+
+    <h3>Points &rarr; exercise</h3>
+    <div class="mt-2 grid gap-2" id="cr-point-fields"></div>
+
+    <h3>Natural (7 or 11)</h3>
+    <p class="hint">Everybody but the shooter.</p>
+    <div class="mt-2" id="cr-nat-field"></div>
+    <div class="mt-3 flex items-center gap-3">
+      <div class="stepper"><button type="button" id="cr-per-minus" aria-label="Fewer reps">&minus;</button><output id="cr-per">1</output><button type="button" id="cr-per-plus" aria-label="More reps">+</button></div>
+      <span class="hint" id="cr-per-hint"></span>
+    </div>
+
+    <h3>Hold while the point is on</h3>
+    <select class="field mt-2" id="cr-hold-ex" aria-label="Hold"></select>
+    <input class="field mt-2 custom-ex" id="cr-custom-hold" maxlength="40" placeholder="Type the hold" aria-label="Custom hold" autocomplete="off" hidden>
+    <div id="cr-hold-how"><div class="how-anim" id="cr-hold-anim"></div><p id="cr-hold-text"></p></div>
+    <div class="mt-3 flex items-center gap-3">
+      <div class="stepper"><button type="button" id="cr-secs-minus" aria-label="Less time">&minus;</button><output id="cr-secs">2</output><button type="button" id="cr-secs-plus" aria-label="More time">+</button></div>
+      <span class="hint" id="cr-secs-hint"></span>
+    </div>
+
+    <h3>Craps (2, 3 or 12)</h3>
+    <p class="hint">The shooter alone.</p>
+    <div class="mt-2" id="cr-craps-field"></div>
+    <label class="text-sm block mt-2">Reps<input type="number" inputmode="numeric" min="1" max="200" class="field mt-1" id="cr-craps-reps"></label>
+
+    <h3>Seven out</h3>
+    <p class="hint">Everybody, then the phone moves on.</p>
+    <div class="mt-2" id="cr-seven-field"></div>
+    <label class="text-sm block mt-2">Reps<input type="number" inputmode="numeric" min="1" max="200" class="field mt-1" id="cr-seven-reps"></label>
+
+    <h3>Effects</h3>
+    <div class="mt-2 grid gap-2">
+      <label class="opt"><input type="checkbox" id="cr-sound"><span>Dice sounds</span></label>
+      <label class="opt"><input type="checkbox" id="cr-speak"><span>Call each roll out loud</span></label>
+    </div>
+
+    <div class="sheet-actions">
+      <button type="button" id="cr-defaults" class="mid-btn btn-ghost font-bold px-4 py-3 rounded-xl">Use Defaults</button>
+      <button type="button" id="cr-save" class="mid-btn btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">Ready to Roll</button>
     </div>
   </div>
 </div>
 
 <!-- FOOTER -->
 <Fragment slot="after-footer">
+<script is:inline src="js/exercise-anim.js?v=4043e601"></script>
 <script is:inline>
 (function () {
   'use strict';
@@ -567,9 +758,11 @@ import Base from '@shared/layouts/Base.astro';
       <rect x="4" y="20" width="30" height="44" rx="4" fill="#fffdf7" stroke="#d4af37" stroke-width="1.5"/><rect x="50" y="20" width="30" height="44" rx="4" fill="#fffdf7" stroke="#d4af37" stroke-width="1.5"/>
       <g font-family="Oswald, sans-serif" font-weight="700" font-size="22" text-anchor="middle"><text x="19" y="50" fill="#c8102e">5</text><text x="65" y="50" fill="#111">J</text></g>
       <rect x="27" y="12" width="30" height="44" rx="4" fill="#1a3a5c" stroke="#fff" stroke-width="2.5"/><text x="42" y="43" font-family="Oswald, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#f3d98b">?</text></svg>`,
-    dice: `<svg viewBox="0 0 84 84" aria-hidden="true" opacity="0.55"><rect x="12" y="22" width="34" height="34" rx="7" fill="none" stroke="#a8c8e8" stroke-width="3" transform="rotate(-12 29 39)"/>
-      <rect x="40" y="30" width="34" height="34" rx="7" fill="none" stroke="#a8c8e8" stroke-width="3" transform="rotate(14 57 47)"/>
-      <g fill="#a8c8e8"><circle cx="22" cy="32" r="3"/><circle cx="30" cy="40" r="3"/><circle cx="37" cy="47" r="3"/><circle cx="50" cy="40" r="3"/><circle cx="64" cy="54" r="3"/></g></svg>`,
+    dice: `<svg viewBox="0 0 84 84" aria-hidden="true">
+      <g transform="rotate(-12 28 50)"><rect x="6" y="28" width="42" height="42" rx="8" fill="#c8102e" stroke="#fff" stroke-width="2.5"/>
+        <g fill="#fff"><circle cx="17" cy="39" r="4"/><circle cx="37" cy="39" r="4"/><circle cx="27" cy="49" r="4"/><circle cx="17" cy="59" r="4"/><circle cx="37" cy="59" r="4"/></g></g>
+      <g transform="rotate(14 58 34)"><rect x="40" y="12" width="38" height="38" rx="7" fill="#c8102e" stroke="#fff" stroke-width="2.5"/>
+        <g fill="#fff"><circle cx="50" cy="22" r="4"/><circle cx="68" cy="40" r="4"/></g></g></svg>`,
     wheel: `<svg viewBox="0 0 84 84" aria-hidden="true" opacity="0.55"><circle cx="42" cy="42" r="32" fill="none" stroke="#a8c8e8" stroke-width="3"/>
       <circle cx="42" cy="42" r="20" fill="none" stroke="#a8c8e8" stroke-width="2"/><circle cx="42" cy="42" r="5" fill="#a8c8e8"/>
       <g stroke="#a8c8e8" stroke-width="2"><path d="M42 10V22M42 62V74M10 42H22M62 42H74M19 19L28 28M56 56L65 65M65 19L56 28M28 56L19 65"/></g></svg>`,
@@ -579,8 +772,9 @@ import Base from '@shared/layouts/Base.astro';
       desc: 'Pass the phone and cut the deck. The suit picks the exercise, the card picks the reps, and the whole PAX pays.' },
     { id: 'guts', name: 'Guts', art: 'guts', open: true,
       desc: 'Two cards up. Bet your reps and call it: inside or outside? Right, the group pays. Wrong, you pay. Match a card and you double burn.' },
-    { id: 'soon-1', name: 'Coming Soon', art: 'dice', open: false, desc: 'A new table is being built.' },
-    { id: 'soon-2', name: 'Coming Soon', art: 'wheel', open: false, desc: 'A new table is being built.' },
+    { id: 'craps', name: 'Craps', art: 'dice', open: true,
+      desc: 'Roll a point and the whole PAX pays it, then holds a plank while the shooter chases it. Seven out and everybody burns.' },
+    { id: 'soon-1', name: 'Coming Soon', art: 'wheel', open: false, desc: 'A new table is being built.' },
   ];
 
   function renderLobby() {
@@ -756,7 +950,7 @@ import Base from '@shared/layouts/Base.astro';
     .forEach((n) => { new Image().src = `images/casino/${n}.jpg`; });   // warm the cache so the first flip isn't blank   // warm the cache so the first flip isn't blank
 
   /* ---- sound + voice ---- */
-  const fx = () => (currentView === 'guts' ? GUTS.settings : S);   // each table has its own sound and voice switches
+  const fx = () => (TABLES[currentView] ? TABLES[currentView].settings : S);   // each table has its own sound and voice switches
   let ac = null;
   // An audio context even when card sounds are off, for the recorded clips.
   function unlockAudio() {
@@ -1118,13 +1312,10 @@ import Base from '@shared/layouts/Base.astro';
     }
   }
 
-  // One suit's exercise picker, plus the box for a custom one. Used by every table.
-  function suitRow(prefix, s) {
-    const row = el('label', 'suit-row');
-    const badge = el('span', 'suit-badge' + (RED[s] ? ' red' : '')); badge.innerHTML = svgUse('suit-' + s);
-    badge.title = SUIT_NAME[s];
-    const inp = el('select', 'field'); inp.id = prefix + '-suit-' + s;
-    inp.setAttribute('aria-label', SUIT_NAME[s] + ' exercise');
+  // An exercise list, plus the box for a custom one. Used by every table.
+  function exercisePicker(id, customId, label) {
+    const inp = el('select', 'field'); inp.id = id;
+    inp.setAttribute('aria-label', label + ' exercise');
     SUIT_EXERCISES.forEach(([group, list]) => {
       const og = el('optgroup'); og.label = group;
       list.forEach((x) => { const o = el('option', null, x); o.value = x; og.append(o); });
@@ -1132,9 +1323,17 @@ import Base from '@shared/layouts/Base.astro';
     });
     const pc = el('option', null, PLAYERS_CHOICE); pc.value = PLAYERS_CHOICE; inp.append(pc);
     const cu = el('option', null, CUSTOM_LABEL); cu.value = CUSTOM; inp.append(cu);
-    const box = el('input', 'field mt-2 custom-ex'); box.id = prefix + '-custom-' + s; box.maxLength = MAX_CUSTOM; box.autocomplete = 'off';
-    box.placeholder = 'Type the ' + SUIT_NAME[s] + ' exercise'; box.setAttribute('aria-label', 'Custom ' + SUIT_NAME[s] + ' exercise'); box.hidden = true;
+    const box = el('input', 'field mt-2 custom-ex'); box.id = customId; box.maxLength = MAX_CUSTOM; box.autocomplete = 'off';
+    box.placeholder = 'Type the ' + label + ' exercise'; box.setAttribute('aria-label', 'Custom ' + label + ' exercise'); box.hidden = true;
     const col = el('div'); col.append(inp, box);
+    return { inp, box, col };
+  }
+  // The same, beside a suit badge.
+  function suitRow(prefix, s) {
+    const row = el('label', 'suit-row');
+    const badge = el('span', 'suit-badge' + (RED[s] ? ' red' : '')); badge.innerHTML = svgUse('suit-' + s);
+    badge.title = SUIT_NAME[s];
+    const { inp, box, col } = exercisePicker(prefix + '-suit-' + s, prefix + '-custom-' + s, SUIT_NAME[s]);
     row.append(badge, col); return { row, inp, box };
   }
   SUITS.forEach((s) => {
@@ -1544,12 +1743,395 @@ import Base from '@shared/layouts/Base.astro';
     };
   })();
 
+  /* ================= Craps =================
+     Come-out roll: 7/11 = everybody but the shooter pays; 2/3/12 = the shooter pays; anything else is the point and everybody pays it.
+     Point on: everybody holds. The point again = everybody but the shooter pays; 7 = everybody pays and the phone moves on;
+     any other number puts time on the hold clock before the next roll. */
+  const CRAPS = (() => {
+    const POINTS = [4, 5, 6, 8, 9, 10];
+    // [name, demo in js/exercise-anim.js, how to]. Anything held one side at a time says so.
+    const HOLDS = [
+      ['Planks', [
+        ['Plank', 'plank', 'Hands under your shoulders, arms straight, body in one line from head to heels. Squeeze your gut and glutes, and don\'t let your hips sag.'],
+        ['Forearm Plank', 'forearm-plank', 'Same straight line as a plank, but down on your forearms with your elbows under your shoulders.'],
+        ['Side Plank', 'side-plank', 'Turn sideways on one straight arm with your feet stacked. Lift your hips and reach the top arm to the sky. Switch sides on the next hold.'],
+        ['Reverse Plank', 'reverse-plank', 'Face the sky with your hands under your shoulders and legs straight. Push your hips up until your body is one line.'],
+        ['Merkin Hold', 'merkin-hold', 'Lower halfway into a merkin and stop with your elbows at 90 degrees. Stay there.'],
+        ['One-Leg Plank', 'one-leg-plank', 'Hold a plank and lift one foot to hip height. Keep your hips level. Switch legs on the next hold.'],
+        ['One-Arm Plank', 'one-arm-plank', 'Hold a plank with your feet wide and put one hand on your lower back. Don\'t let your body twist. Switch arms on the next hold.'],
+        ['Long Plank', 'long-plank', 'Start in a plank and walk your hands well out past your shoulders. Keep your gut tight so your back doesn\'t sag.'],
+        ['Bear Hold', 'bear-hold', 'On hands and toes with your knees bent under your hips, hovering an inch or two off the ground. Keep your back flat.'],
+        ['Bird Dog', 'bird-dog', 'On hands and knees, reach one arm forward and the opposite leg straight back. Keep your hips square. Switch sides on the next hold.'],
+        ['Down Dog', 'down-dog', 'From a plank, push your hips up and back into an upside-down V. Arms straight, heels reaching for the ground.'],
+        ['Crab Hold', 'crab-hold', 'Face the sky on your hands and feet with your knees bent. Push your hips up level with your knees.'],
+      ]],
+      ['Core', [
+        ['Hollow Hold', 'hollow-hold', 'On your back, press your low back into the ground. Lift your shoulders and legs, with your arms reaching past your head.'],
+        ['Boat Hold', 'boat-hold', 'Balance on your backside with your chest up and legs raised into a V. Reach your arms toward your shins.'],
+        ['Six Inches', 'six-inches', 'On your back with your legs straight, hold your heels six inches off the ground. Press your low back down.'],
+        ['Superman', 'superman', 'On your stomach, lift your arms, chest and legs off the ground and hold them there. Look at the ground, not up.'],
+        ['Crunch Hold', 'crunch-hold', 'Knees up at 90 degrees and fingertips behind your ears. Crunch up until your shoulders leave the ground, and stay there.'],
+        ['Dead Bug', 'dead-bug', 'On your back, arms up and knees over your hips. Stretch one arm overhead and the opposite leg out low. Switch sides on the next hold.'],
+      ]],
+      ['Legs', [
+        ['Al Gore', 'al-gore', 'Sit back into a squat with your thighs close to level, chest up and arms straight out in front.'],
+        ['Sumo Squat Hold', 'sumo-hold', 'Feet wide with your toes turned out. Drop into a squat, keep your chest tall and push your knees out over your toes.'],
+        ['Catcher Hold', 'catcher-hold', 'Squat all the way down like a catcher, heels on the ground if you can. Keep your chest up.'],
+        ['Lunge Hold', 'lunge-hold', 'Drop into a lunge with both knees at 90 degrees and the back knee just off the ground. Switch legs on the next hold.'],
+        ['Flamingo', 'flamingo', 'Stand on one leg and lift the other knee to hip height. Hands on your hips, stand tall. Switch legs on the next hold.'],
+        ['Airplane', 'airplane', 'Balance on one leg and tip forward until your body is flat, with your arms ahead and the other leg straight back. Switch legs on the next hold.'],
+        ['Calf Raise Hold', 'calf-hold', 'Push up onto the balls of your feet as high as you can, and keep your heels up.'],
+        ['Glute Bridge', 'glute-bridge', 'On your back with your feet flat, push your hips up until your knees, hips and shoulders line up. Squeeze your glutes.'],
+        ['One-Leg Bridge', 'one-leg-bridge', 'Hold a glute bridge and straighten one leg out. Keep your hips level. Switch legs on the next hold.'],
+      ]],
+      ['Arms and shoulders', [
+        ['T Hold', 't-hold', 'Stand with your arms straight out to the sides at shoulder height. It gets heavy fast. Don\'t let them drop.'],
+        ['Front Hold', 'front-hold', 'Stand with your arms straight out in front at shoulder height, thumbs up.'],
+        ['Overhead Hold', 'overhead-hold', 'Reach both arms straight overhead with your elbows locked. Keep your ribs down.'],
+        ['Prayer Press', 'prayer-press', 'Put your palms together in front of your chest with your elbows out, and push them against each other as hard as you can.'],
+      ]],
+      ['Needs a wall or bar', [
+        ['Wall Sit', 'wall-sit', 'Back flat on a wall, slide down until your knees are at 90 degrees. Hands off your knees if you want it harder.'],
+        ['Balls to the Wall', 'bttw', 'Start in a plank with your feet at a wall. Walk your feet up and your hands in until you\'re nearly upright. Come down the same way, slowly.'],
+        ['Dead Hang', 'dead-hang', 'Hang from a bar with straight arms and your feet off the ground. Grip hard and keep your shoulders active.'],
+        ['Chin-Up Hold', 'chin-hold', 'Get your chin over the bar, with a jump if you need it, and stay up there.'],
+      ]],
+    ];
+    const HOW = new Map(HOLDS.flatMap(([, list]) => list).map(([name, term, how]) => [name, { name, term, how }]));
+    const DEF = {
+      ex: { 4: 'Burpees', 5: 'BBSUs', 6: 'Merkins', 8: 'Air Squats', 9: 'Flutter Kicks', 10: 'Side Straddle Hops', nat: 'Bonnie Blairs', craps: 'Burpees', seven: 'Burpees' },
+      custom: {}, per: 1, holdEx: 'Plank', secs: 2, crapsReps: 10, sevenReps: 10, sound: true, speak: true,
+    };
+    const KEYS = Object.keys(DEF.ex);
+    const SKEY = 'monarch-casino-craps-settings', GKEY = 'monarch-casino-craps-game';
+    const aN = (n) => (n === 8 ? 'an 8' : 'a ' + n);
+    const MAX_PER = 5, MAX_REPS = 200, ROLL_MS = 1050;
+    const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const num = (v, max, d) => { const n = parseInt(v, 10); return n >= 1 ? Math.min(max, n) : d; };
+
+    const st = clone(DEF);
+    (function load() {
+      const s = read(SKEY);
+      if (!s || typeof s !== 'object') return;
+      KEYS.forEach((k) => { const v = s.ex && s.ex[k]; if (SUIT_CHOICES.includes(v) || v === CUSTOM) st.ex[k] = v; });
+      Object.assign(st.custom, s.custom);
+      st.per = num(s.per, MAX_PER, DEF.per); st.secs = num(s.secs, MAX_PER, DEF.secs);
+      st.crapsReps = num(s.crapsReps, MAX_REPS, DEF.crapsReps); st.sevenReps = num(s.sevenReps, MAX_REPS, DEF.sevenReps);
+      if (HOW.has(s.holdEx) || s.holdEx === CUSTOM) st.holdEx = s.holdEx;
+      st.sound = s.sound !== false; st.speak = s.speak !== false;
+    })();
+    const save = () => write(SKEY, st);
+    const exOf = (k) => (st.ex[k] === CUSTOM ? customText(k, st) || DEF.ex[k] : st.ex[k]);
+    const holdOf = () => (st.holdEx === CUSTOM ? customText('hold', st) || DEF.holdEx : st.holdEx);
+
+    // stage: 'ready' to roll, 'hold' on the clock, or 'pay'. prev is what Undo goes back to.
+    const fresh = () => ({ point: 0, shooter: 1, stage: 'ready', holdEnd: 0, dice: [5, 2], prev: null, log: [] });
+    let g = read(GKEY);
+    if (!g || !Array.isArray(g.log) || !Array.isArray(g.dice)) g = fresh();
+    const saveG = () => write(GKEY, g);
+    const last = () => g.log[g.log.length - 1];
+
+    let rolling = false, rollT = 0, clockT = 0, busyUntil = 0;
+    const ready = () => !rolling && Date.now() >= busyUntil;   // stops a double tap from hitting the next screen's button
+    const guard = () => { busyUntil = Date.now() + 400; };
+    const hush = () => { clearTimeout(revealT); stopClip(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
+
+    /* dice */
+    const PIP_CELLS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+    const FACE_AT = { 1: 'rotateY(0deg)', 2: 'rotateY(90deg)', 3: 'rotateX(90deg)', 4: 'rotateX(-90deg)', 5: 'rotateY(-90deg)', 6: 'rotateY(180deg)' };
+    const SHOW = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };   // turn that brings each face to the front
+    const turns = [0, 0];
+    [0, 1].forEach((d) => {
+      Object.keys(FACE_AT).forEach((n) => {
+        const f = el('div', 'die-face'); f.style.transform = `${FACE_AT[n]} translateZ(calc(var(--die) / 2))`;
+        PIP_CELLS[n].forEach((c) => { const i = el('i'); i.style.gridArea = `${Math.ceil(c / 3)} / ${((c - 1) % 3) + 1}`; f.append(i); });
+        $('cr-die-' + d).append(f);
+      });
+    });
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function showDice(spin) {
+      g.dice.forEach((n, d) => {
+        const die = $('cr-die-' + d);
+        die.classList.toggle('rolling', !!spin && !calm);
+        if (spin) turns[d] += 2 + d;
+        const [x, y] = SHOW[n];
+        die.style.transform = `rotateX(${x + 360 * turns[d]}deg) rotateY(${y + 360 * turns[d]}deg)`;
+      });
+      $('cr-dice').setAttribute('aria-label', spin ? 'Rolling' : `Dice show ${g.dice[0]} and ${g.dice[1]}`);
+    }
+    function sndDice() { const a = audio(); if (!a) return; const t = a.currentTime; for (let i = 0; i < 11; i++) noise(a, t + (i / 11) ** 1.5 * 0.9, 0.035, 0.9 - i * 0.05, 900 + Math.random() * 1300); }
+
+    // What a roll means. Pure, so the rules live in one place.
+    function judge(sum, point) {
+      if (!point) {
+        if (sum === 7 || sum === 11) return { result: 'natural', key: 'nat', reps: sum * st.per, payer: 'others', point: 0 };
+        if (sum === 2 || sum === 3 || sum === 12) return { result: 'craps', key: 'craps', reps: st.crapsReps, payer: 'shooter', point: 0 };
+        return { result: 'point', key: sum, reps: sum * st.per, payer: 'all', point: sum };
+      }
+      if (sum === point) return { result: 'made', key: sum, reps: sum * st.per, payer: 'others', point: 0 };
+      if (sum === 7) return { result: 'seven', key: 'seven', reps: st.sevenReps, payer: 'all', point: 0 };
+      return { result: 'hold', secs: sum * st.secs, payer: 'all', point };
+    }
+    const HEAD = { natural: 'Natural! Everybody but the shooter', craps: 'Craps! The shooter pays alone', made: 'Point made! Everybody but the shooter', seven: 'Seven out! Everybody pays' };
+    const NEXT = { natural: 'Done · Roll Again', craps: 'Done · Roll Again', point: 'Done · Start the Hold', made: 'Done · Keep the Dice', seven: 'Done · Pass the Phone' };
+
+    function roll() {
+      if (g.stage !== 'ready' || !ready()) return;
+      hush(); audio() || unlockAudio(); primeSpeech();
+      const dice = [0, 0].map(() => 1 + Math.floor(Math.random() * 6)), sum = dice[0] + dice[1];
+      const j = judge(sum, g.point), ex = j.key ? exOf(j.key) : holdOf(), choice = ex === PLAYERS_CHOICE;
+      const entry = { dice, sum, result: j.result, payer: j.payer, shooter: g.shooter, ex };
+      if (j.result === 'hold') Object.assign(entry, { secs: j.secs, say: `${sum}. Hold for ${j.secs} seconds.` });
+      else {
+        const head = j.result === 'point' ? `The point is ${sum}. Everybody pays` : HEAD[j.result];
+        Object.assign(entry, { reps: j.reps, who: head, main: `${j.reps} ${choice ? 'reps' : ex}`,
+          sub: choice ? "Player's Choice: the shooter picks the exercise" : '',
+          say: `${sum}. ${head.replace('!', '.')}. ${j.reps} ${choice ? "reps, player's choice" : spoken(ex)}.` });
+      }
+      g.prev = { point: g.point, dice: g.dice };
+      g.dice = dice; g.point = j.point; g.stage = j.result === 'hold' ? 'hold' : 'pay';
+      g.holdEnd = j.result === 'hold' ? Date.now() + ROLL_MS + j.secs * 1000 : 0;
+      g.log.push(entry); saveG();
+      rolling = true; render(); showDice(true); sndDice();
+      rollT = setTimeout(() => { rolling = false; guard(); render(true); }, ROLL_MS);
+      if (typeof gtag === 'function') gtag('event', 'craps_roll', { result: j.result });
+    }
+    function done() {
+      if (g.stage !== 'pay' || !ready()) return;
+      guard(); hush();
+      if (last().result === 'seven') g.shooter += 1;
+      g.stage = 'ready'; g.prev = null; saveG(); render();
+      if (g.point) say(`Everybody hold. ${spoken(holdOf())}. Shooter needs ${aN(g.point)}.`);
+    }
+    function endHold() {
+      if (g.stage !== 'hold') return;
+      guard(); g.stage = 'ready'; g.holdEnd = 0; g.prev = null; saveG(); render();
+    }
+    function undo() {
+      if (!g.prev || !ready()) return;
+      guard(); hush(); g.log.pop();
+      Object.assign(g, { point: g.prev.point, dice: g.prev.dice, stage: 'ready', holdEnd: 0, prev: null });
+      saveG(); render();
+    }
+    function tick() {
+      const left = Math.max(0, Math.ceil((g.holdEnd - Date.now()) / 1000));
+      $('cr-clock').textContent = left;
+      if (left > 0) return;
+      endHold(); sndTone('square', 880, 880, 0.25, 0.12); say(`Roll. Still holding.`);
+    }
+
+    // Tap a hold's name for how to do it.
+    const tip = $('how-tip');
+    let tipFor = null, stopTip = null;
+    function closeHow() {
+      if (tip.hidden) return;
+      tip.hidden = true;
+      if (stopTip) { stopTip(); stopTip = null; }
+      $('how-tip-anim').replaceChildren();
+      if (tipFor) tipFor.setAttribute('aria-expanded', 'false');
+      tipFor = null;
+    }
+    function openHow(btn, h) {
+      if (tipFor === btn) { closeHow(); return; }
+      closeHow();
+      $('how-tip-title').textContent = h.name; $('how-tip-body').textContent = h.how;
+      if (window.ExerciseAnim) stopTip = ExerciseAnim.mount($('how-tip-anim'), h.term);
+      tipFor = btn; btn.setAttribute('aria-expanded', 'true'); tip.hidden = false;
+      const r = btn.getBoundingClientRect(), w = tip.offsetWidth, ht = tip.offsetHeight, gap = 12;
+      const above = r.top - gap - ht >= 8, below = !above;      // over the dice if it fits, so the clock stays in view
+      const top = above ? r.top - gap - ht : Math.max(8, Math.min(r.bottom + gap, window.innerHeight - ht - 8));
+      const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), document.documentElement.clientWidth - w - 12);
+      tip.dataset.side = below ? 'below' : 'above';
+      tip.style.left = `${left + window.scrollX}px`;
+      tip.style.top = `${top + window.scrollY}px`;
+      tip.style.setProperty('--arrow-x', `${Math.min(Math.max(16, r.left + r.width / 2 - left), w - 16)}px`);
+      $('how-tip-close').focus({ preventScroll: true });
+      if (typeof gtag === 'function') gtag('event', 'craps_hold_demo', { term: h.term });
+    }
+    document.addEventListener('click', (e) => { if (!tip.contains(e.target) && !(tipFor && tipFor.contains(e.target))) closeHow(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tipFor) { const b = tipFor; closeHow(); b.focus(); } });
+    window.addEventListener('resize', closeHow);
+    $('how-tip-close').addEventListener('click', closeHow);
+    // Text with the hold's name on the end, tappable unless it's a custom one.
+    function holdHead(id, text, name) {
+      const h = HOW.get(name);
+      if (!h) { $(id).textContent = text + name; return; }
+      const b = el('button', 'ex-link', name); b.type = 'button';
+      b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', () => openHow(b, h));
+      $(id).replaceChildren(text, b);
+    }
+
+    function render(animate) {
+      closeHow();
+      const l = last(), shown = rolling ? g.prev.point : g.point;     // the puck waits for the dice to land
+      clearInterval(clockT);
+      const screen = rolling ? 'rolling' : g.stage;
+      ['rolling', 'ready', 'hold', 'pay'].forEach((s) => { $('cr-screen-' + s).hidden = s !== screen; });
+      $('cr-undo').hidden = rolling || !g.prev;
+      if (!g.point) $('cr-locked').hidden = true;
+      $('cr-shooter').textContent = g.shooter; $('cr-rolls').textContent = g.log.length;
+      const puck = $('cr-puck'); puck.classList.toggle('on', !!shown);
+      puck.innerHTML = shown ? `<small>POINT</small>${shown}` : 'OFF';
+      const view = $('view-craps'); view.classList.remove('burn-hit');
+      if (!rolling) showDice(false);
+      if (screen === 'ready') {
+        if (g.point) holdHead('cr-ready-head', 'Everybody hold: ', holdOf());
+        else $('cr-ready-head').textContent = g.log.length ? `Shooter ${g.shooter}, first roll` : 'New shooter coming out';
+        $('cr-ready-note').textContent = g.point ? `Shooter needs ${aN(g.point)} before a 7.` : '7 or 11 and the shooter rests. 2, 3 or 12 and the shooter pays.';
+        $('cr-roll').textContent = g.point ? `Roll for the ${g.point}` : 'Roll the Dice';
+      }
+      if (screen === 'hold') {
+        holdHead('cr-hold-head', `${l.sum}! Keep holding: `, l.ex);
+        $('cr-hold-note').textContent = `Shooter still needs ${aN(g.point)}.`;
+        clockT = setInterval(tick, 200); tick();
+      }
+      if (screen === 'pay') {
+        $('cr-who').textContent = l.who; $('cr-task').textContent = l.main; $('cr-sub').textContent = l.sub; $('cr-sub').hidden = !l.sub;
+        $('cr-done').textContent = NEXT[l.result];
+        ['cr-who', 'cr-task', 'cr-sub'].forEach((x) => { $(x).style.animation = animate ? '' : 'none'; $(x).style.animationDelay = '0s'; });
+      }
+      if (animate) {
+        if (l.result === 'seven' || l.result === 'craps') { void view.offsetWidth; view.classList.add('burn-hit'); sndTone('sawtooth', 220, 70, 0.5, 0.15); }
+        if (l.result === 'natural' || l.result === 'made') sndJoker();
+        revealT = setTimeout(() => say(l.say), l.result === 'hold' || l.result === 'point' ? 100 : 500);
+      }
+      if (!rolling) renderLog();
+    }
+
+    const PAYER = { all: 'Everybody', others: 'Everybody but the shooter', shooter: 'Shooters on their own' };
+    const RESULT = { natural: 'natural, shooter rests', craps: 'craps, shooter pays', point: 'sets the point', made: 'point made, shooter rests', seven: 'seven out', hold: 'no decision' };
+    // [heading, [text pairs]] for each group that has paid something. Hold time is in seconds.
+    function totals() {
+      const out = Object.keys(PAYER).map((p) => {
+        const m = new Map();
+        g.log.forEach((l) => { if (l.payer === p && l.reps) m.set(l.ex, (m.get(l.ex) || 0) + l.reps); });
+        return [PAYER[p], [...m].sort((x, y) => y[1] - x[1]).map(([ex, n]) => [String(n), ex])];
+      });
+      const h = new Map();
+      g.log.forEach((l) => { if (l.secs) h.set(l.ex, (h.get(l.ex) || 0) + l.secs); });
+      out.push(['Time on the clock', [...h].map(([ex, n]) => [`${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`, ex])]);
+      return out.filter(([, rows]) => rows.length);
+    }
+    function renderLog() {
+      const list = $('cr-log'), tw = $('cr-totals');
+      list.innerHTML = ''; tw.innerHTML = '';
+      $('cr-log-empty').hidden = g.log.length > 0; $('cr-log-actions').hidden = !g.log.length;
+      totals().forEach(([label, rows]) => {
+        const p = el('p', 'text-sm font-bold mt-2', label); p.style.color = '#1a3a5c';
+        const chips = el('div', 'mt-1 flex flex-wrap gap-2');
+        rows.forEach(([n, ex]) => { const c = el('span', 'total-chip'); c.append(el('b', null, n), ' ' + ex); chips.append(c); });
+        tw.append(p, chips);
+      });
+      g.log.slice().reverse().forEach((l) => {
+        const li = el('li'), txt = el('div');
+        txt.append(el('p', 'font-bold', l.secs ? `${l.secs} seconds, ${l.ex}` : l.main));
+        const sub = el('p', 'text-sm', `Shooter ${l.shooter}: ${RESULT[l.result]}`); sub.style.color = '#1a3a5c';
+        txt.append(sub); li.append(el('span', 'mini dice', String(l.sum)), txt); list.append(li);
+      });
+    }
+
+    /* settings */
+    const rows = {};
+    KEYS.forEach((k) => {
+      const label = { nat: 'Natural', craps: 'Craps', seven: 'Seven out' }[k] || 'Point ' + k;
+      const r = rows[k] = exercisePicker('cr-ex-' + k, 'cr-custom-' + k, label);
+      const sync = () => { r.box.hidden = r.inp.value !== CUSTOM; };
+      r.inp.addEventListener('change', () => { st.ex[k] = r.inp.value; save(); sync(); if (!r.box.hidden && !r.box.value) r.box.focus(); });
+      r.box.addEventListener('input', () => { st.custom[k] = r.box.value.slice(0, MAX_CUSTOM); save(); });
+      r.fill = () => { r.inp.value = st.ex[k]; r.box.value = st.custom[k] || ''; sync(); };
+      if (POINTS.includes(+k)) {
+        const row = el('label', 'suit-row'); row.append(el('span', 'num-badge suit-badge', k), r.col); $('cr-point-fields').append(row);
+      } else $(`cr-${k}-field`).append(r.col);
+    });
+    HOLDS.forEach(([group, list]) => {
+      const og = el('optgroup'); og.label = group;
+      list.forEach(([name]) => { const o = el('option', null, name); o.value = name; og.append(o); });
+      $('cr-hold-ex').append(og);
+    });
+    { const o = el('option', null, CUSTOM_LABEL); o.value = CUSTOM; $('cr-hold-ex').append(o); }
+    let stopPreview = null;
+    function preview(on) {
+      if (stopPreview) { stopPreview(); stopPreview = null; }
+      $('cr-hold-anim').replaceChildren();
+      const h = on && HOW.get(st.holdEx);
+      $('cr-hold-how').hidden = !h;
+      if (!h) return;
+      $('cr-hold-text').textContent = h.how;
+      if (window.ExerciseAnim) stopPreview = ExerciseAnim.mount($('cr-hold-anim'), h.term);
+    }
+    const holdBox = $('cr-custom-hold');
+    function fill() {
+      KEYS.forEach((k) => rows[k].fill());
+      $('cr-hold-ex').value = st.holdEx; holdBox.value = st.custom.hold || ''; holdBox.hidden = st.holdEx !== CUSTOM;
+      $('cr-craps-reps').value = st.crapsReps; $('cr-seven-reps').value = st.sevenReps;
+      ['per', 'secs'].forEach((k) => {
+        $('cr-' + k).textContent = '×' + st[k];
+        $(`cr-${k}-minus`).disabled = st[k] <= 1; $(`cr-${k}-plus`).disabled = st[k] >= MAX_PER;
+      });
+      $('cr-per-hint').textContent = `Reps for points and naturals. An 8 is ${8 * st.per} reps.`;
+      $('cr-secs-hint').textContent = `Seconds on the clock. An 8 is ${8 * st.secs} seconds.`;
+      $('cr-sound').checked = st.sound; $('cr-speak').checked = st.speak;
+    }
+    ['per', 'secs'].forEach((k) => [['minus', -1], ['plus', 1]].forEach(([b, d]) => {
+      $(`cr-${k}-${b}`).addEventListener('click', () => { st[k] = Math.max(1, Math.min(MAX_PER, st[k] + d)); save(); fill(); });
+    }));
+    [['cr-craps-reps', 'crapsReps'], ['cr-seven-reps', 'sevenReps']].forEach(([id, k]) => {
+      $(id).addEventListener('change', (e) => { st[k] = num(e.target.value, MAX_REPS, st[k]); save(); fill(); });
+    });
+    $('cr-hold-ex').addEventListener('change', (e) => { st.holdEx = e.target.value; save(); fill(); preview(true); if (!holdBox.hidden && !holdBox.value) holdBox.focus(); });
+    holdBox.addEventListener('input', () => { st.custom.hold = holdBox.value.slice(0, MAX_CUSTOM); save(); });
+    $('cr-sound').addEventListener('change', (e) => { st.sound = e.target.checked; save(); });
+    $('cr-speak').addEventListener('change', (e) => { st.speak = e.target.checked; save(); if (!st.speak) hush(); });
+
+    const show = (id, on) => { $(id).hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; };
+    function openSettings() {
+      if (rolling) return;
+      if (g.point) { $('cr-locked').hidden = false; return; }
+      fill(); preview(true); show('cr-settings', true); $('cr-settings').querySelector('.sheet').scrollTop = 0;
+      $('cr-save').focus({ preventScroll: true });
+    }
+    function closeSettings() { show('cr-settings', false); preview(false); render(); }
+    function newGame() { clearTimeout(rollT); rolling = false; hush(); g = fresh(); saveG(); render(); openSettings(); }
+
+    $('cr-open-settings').addEventListener('click', openSettings);
+    $('cr-save').addEventListener('click', closeSettings);
+    $('cr-defaults').addEventListener('click', () => { Object.assign(st, clone(DEF)); save(); closeSettings(); });
+    $('cr-roll').addEventListener('click', roll);
+    $('cr-done').addEventListener('click', done);
+    $('cr-skip').addEventListener('click', () => { if (ready()) { hush(); endHold(); } });
+    $('cr-undo').addEventListener('click', undo);
+    $('cr-newgame').addEventListener('click', () => { if (confirm('Start a new game? This clears the roll history.')) newGame(); });
+    $('cr-resume-continue').addEventListener('click', () => { show('cr-resume', false); render(); });
+    $('cr-resume-new').addEventListener('click', () => { show('cr-resume', false); newGame(); });
+    $('cr-copy').addEventListener('click', () => {
+      const lines = ['Monarch Casino: Craps', `${g.log.length} roll${g.log.length === 1 ? '' : 's'}, ${g.shooter} shooter${g.shooter === 1 ? '' : 's'}`];
+      totals().forEach(([label, list]) => { lines.push('', label + ':'); list.forEach(([n, ex]) => lines.push(`${n} ${ex}`)); });
+      lines.push('', 'f3-monarchstl.com/monarch-casino.html');
+      copyText(lines.join('\n'), $('cr-copy-status'));
+    });
+
+    return {
+      settings: st,
+      enter() {
+        render();
+        if (!g.log.length) { openSettings(); return; }
+        clearInterval(clockT);                                  // no countdown behind the prompt; Continue starts it again
+        $('cr-resume-text').textContent = `Shooter ${g.shooter}, ${g.log.length} roll${g.log.length === 1 ? '' : 's'} so far${g.point ? `, and the point is ${g.point}` : ''}. Pick up where you left off, or start a new game and set the table.`;
+        show('cr-resume', true); $('cr-resume-continue').focus({ preventScroll: true });
+      },
+      leave() { clearTimeout(rollT); rolling = false; clearInterval(clockT); hush(); closeHow(); preview(false); show('cr-settings', false); show('cr-resume', false); $('cr-locked').hidden = true; },
+    };
+  })();
+
   /* ================= Router ================= */
+  const TABLES = { guts: GUTS, craps: CRAPS };   // Burpee Poker is handled on its own below
   let currentView = 'lobby';
   function route() {
     const id = location.hash.replace('#', '');
     const game = GAMES.find((g) => g.open && g.id === id);
-    if (currentView === 'guts') GUTS.leave();
+    if (TABLES[currentView]) TABLES[currentView].leave();
     currentView = game ? game.id : 'lobby';
     document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'view-' + currentView; });
     if (!$('bp-settings').hidden) closeSettings();
@@ -1561,10 +2143,10 @@ import Base from '@shared/layouts/Base.astro';
       openGamePrompt();
       if (S.speak) fetch(CARDS_CLIP).catch(() => {});   // download it early so the first card isn't kept waiting
       lockScreen();
-    } else if (currentView === 'guts') {
-      document.title = 'Guts | Monarch Casino | F3 Monarch STL';
-      GUTS.enter();
-      if (GUTS.settings.speak) fetch(CARDS_CLIP).catch(() => {});
+    } else if (TABLES[currentView]) {
+      document.title = game.name + ' | Monarch Casino | F3 Monarch STL';
+      TABLES[currentView].enter();
+      if (currentView === 'guts' && GUTS.settings.speak) fetch(CARDS_CLIP).catch(() => {});
       lockScreen();
     } else {
       document.title = 'Monarch Casino | F3 Monarch STL';
@@ -1580,7 +2162,7 @@ import Base from '@shared/layouts/Base.astro';
   // tiny scroll and drops the click. If a touch on a game control ends close
   // to where it started (and on or near the control) but no click arrives, click it.
   (function gloveTaps() {
-    const SEL = '#view-burpee-poker button, #view-burpee-poker a.pill, #bp-settings button, #bp-settings label.opt, #bp-resume button, #view-guts button, #view-guts a.pill, .gt-overlay button, .gt-overlay label.opt';
+    const SEL = '#view-burpee-poker button, #view-burpee-poker a.pill, #bp-settings button, #bp-settings label.opt, #bp-resume button, #view-guts button, #view-guts a.pill, #view-craps button, #view-craps a.pill, #how-tip-close, .table-overlay button, .table-overlay label.opt';
     const SLOP = 40, PAD = 24, WAIT = 250;   // WAIT: give slow phones time to send their own click first
     let t = null, clicked = false;
     document.addEventListener('touchstart', (e) => {
