@@ -388,6 +388,25 @@ async function checkCasino(page) {
     if (after !== before - 1) throw new Error(`deck went from ${before} to ${after} cards`);
     return `drew "${task}"`;
   });
+  await check(S, 'Guts: set the table, bet, call it, finish the hand', page, async () => {
+    await page.evaluate(() => { location.hash = '#guts'; });
+    await page.waitForSelector('#gt-settings:not([hidden])', { timeout: 8000 });
+    await page.click('#gt-defaults');
+    await page.click('#gt-deal');
+    await page.waitForSelector('#gt-screen-bet:not([hidden])', { timeout: 8000 });
+    await page.click('#gt-plus');
+    const bet = Number(await page.textContent('#gt-bet'));
+    if (bet !== 11) throw new Error(`bet shows ${bet}, expected 11`);
+    await page.waitForTimeout(500);   // the table ignores taps right after a deal
+    await page.click('#gt-inside');
+    await page.waitForSelector('#gt-screen-result:not([hidden])', { timeout: 8000 });
+    const task = short(await page.textContent('#gt-task'), 40);
+    if (!/^(11|22) \S/.test(task)) throw new Error(`unexpected result "${task}"`);
+    await page.waitForTimeout(800);
+    await page.click('#gt-done');
+    await page.waitForSelector('#gt-screen-deal:not([hidden])', { timeout: 8000 });
+    return `bet ${bet}, result "${task}"`;
+  });
   const missingArt = (await mapLimit(CASINO_ART, 6, async (f) => (await fileExists(`${BASE}/${f}`)) ? null : f.split('/').pop())).filter(Boolean);
   add(S, 'Card face art (J/Q/K × 4 suits, Joker, Whammy)', missingArt.length ? 'fail' : 'pass',
     missingArt.length ? `missing: ${list(missingArt)}` : `${CASINO_ART.length}/${CASINO_ART.length}`);

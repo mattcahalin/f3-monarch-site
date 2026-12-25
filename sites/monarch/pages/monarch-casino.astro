@@ -4,12 +4,12 @@ import Base from '@shared/layouts/Base.astro';
 <Base active="library">
 <Fragment slot="head">
 <title>Monarch Casino | F3 Monarch STL</title>
-<meta name="description" content="Monarch Casino: beatdown games where every bet is paid in reps. Start with Burpee Poker: pass the phone, cut the deck, and the PAX do what the card says.">
+<meta name="description" content="Monarch Casino: beatdown games where every bet is paid in reps. Play Burpee Poker or Guts: pass the phone, take your cards, and the PAX pay up.">
 <link rel="canonical" href="https://f3-monarchstl.com/monarch-casino.html">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Monarch Casino | F3 Monarch STL">
-<meta property="og:description" content="Monarch Casino: beatdown games where every bet is paid in reps. Start with Burpee Poker: pass the phone, cut the deck, and the PAX do what the card says.">
+<meta property="og:description" content="Monarch Casino: beatdown games where every bet is paid in reps. Play Burpee Poker or Guts: pass the phone, take your cards, and the PAX pay up.">
 <meta property="og:url" content="https://f3-monarchstl.com/monarch-casino.html">
 <meta property="og:image" content="https://f3-monarchstl.com/images/apps/monarch-casino.svg">
 <meta property="og:site_name" content="F3 Monarch STL">
@@ -124,6 +124,36 @@ import Base from '@shared/layouts/Base.astro';
   #view-burpee-poker.whammy-hit .felt { animation: whammy 0.9s ease-out; }
   @keyframes whammy { 0%, 30%, 60% { background: #7a0618; } 15%, 45% { background: #c8102e; } }
 
+  /* ---------- Guts ---------- */
+  #gt-stage { scroll-margin-top: 64px; }
+  .gt-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(5,10,16,0.7); display: flex; align-items: flex-end; justify-content: center; }
+  @media (min-width: 640px) { .gt-overlay { align-items: center; } }
+  .gt-row { display: grid; grid-template-columns: repeat(3, minmax(0, 130px)); justify-content: center; gap: 10px; margin-top: 16px; perspective: 1200px; }
+  .gt-slot { position: relative; aspect-ratio: 5 / 7; border-radius: 10px; }
+  .gt-slot:empty { border: 2px dashed rgba(243,217,139,0.45); }
+  .gt-slot .pcard, .gt-slot .flip .face { border-radius: 10px; }
+  .gt-slot .pcard { box-shadow: 0 6px 14px rgba(0,0,0,0.4); }
+  .gt-slot .pcard .idx { font-size: 24px; width: 26px; }
+  .gt-slot .pcard .idx svg { width: 16px; height: 16px; }
+  .gt-slot .pcard .idx.tl { top: 6px; left: 4px; }
+  .gt-slot .pcard .idx.br { bottom: 6px; right: 4px; }
+  .gt-slot .pcard .pips { inset: 18% 34%; }
+  .gt-row.burn .gt-match { box-shadow: 0 0 0 4px #ff5a5a; }
+  .gt-bet { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .gt-bet button { width: 68px; height: 68px; border-radius: 14px; font-size: 34px; font-weight: 700; line-height: 1; color: var(--gold-lt);
+    background: rgba(0,0,0,0.3); border: 1px solid rgba(243,217,139,0.5); }
+  .gt-bet button:disabled { opacity: 0.35; }
+  .gt-bet output { min-width: 104px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 60px; line-height: 1; color: #fff; }
+  .gt-call { min-height: 84px; padding: 10px 8px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
+  .gt-call small { display: block; margin-top: 6px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; text-transform: none; }
+  .gt-out { background: linear-gradient(#24507d, #1a3a5c); color: #fff; box-shadow: 0 6px 0 #0d1b2a; }
+  .gt-who { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; text-transform: uppercase; }
+  .gt-big { min-height: 64px; }
+  .gt-mid { min-height: 56px; }
+  #view-guts .pill { min-height: 48px; min-width: 48px; padding: 10px 16px; justify-content: center; font-size: 15px; }
+  #view-guts :is(button, a), .gt-overlay :is(button, label) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  #view-guts.burn-hit .felt { animation: whammy 0.9s ease-out; }
+
   /* Hand history */
   .log li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(26,58,92,0.12); }
   .log li:last-child { border-bottom: 0; }
@@ -185,7 +215,7 @@ import Base from '@shared/layouts/Base.astro';
   @media (prefers-reduced-motion: reduce) {
     .marquee::before, .marquee::after, .task-main, .task-sub { animation: none !important; }
     .flip.show { transition-duration: 0.01s; }
-    #view-burpee-poker.whammy-hit .felt { animation: none; }
+    #view-burpee-poker.whammy-hit .felt, #view-guts.burn-hit .felt { animation: none; }
   }
 </style>
 </Fragment>
@@ -200,6 +230,7 @@ import Base from '@shared/layouts/Base.astro';
   <symbol id="suit-D" viewBox="0 0 100 100"><path fill="currentColor" d="M50 2 L 86 50 L 50 98 L 14 50 Z"/></symbol>
   <symbol id="suit-S" viewBox="0 0 100 100"><path fill="currentColor" d="M50 3 C 78 28, 96 42, 96 60 C 96 74, 85 82, 73 82 C 63 82, 56 77, 53 71 C 54 81, 58 89, 67 97 L 33 97 C 42 89, 46 81, 47 71 C 44 77, 37 82, 27 82 C 15 82, 4 74, 4 60 C 4 42, 22 28, 50 3 Z"/></symbol>
   <symbol id="suit-C" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="27" r="21"/><circle cx="26" cy="58" r="21"/><circle cx="74" cy="58" r="21"/><circle cx="50" cy="52" r="12"/><path d="M47 55 C 46 76, 41 88, 32 97 L 68 97 C 59 88, 54 76, 53 55 Z"/></g></symbol>
+  <symbol id="icon-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></symbol>
   <symbol id="icon-star" viewBox="0 0 100 100"><path fill="currentColor" d="M50 4 L62 36 L96 38 L69 59 L79 93 L50 73 L21 93 L31 59 L4 38 L38 36 Z"/></symbol>
   <symbol id="icon-bolt" viewBox="0 0 100 100"><path fill="#ffd27a" stroke="#7a0618" stroke-width="4" stroke-linejoin="round" d="M60 4 L22 56 L46 56 L36 96 L80 40 L54 40 Z"/></symbol>
 </svg>
@@ -231,7 +262,7 @@ import Base from '@shared/layouts/Base.astro';
         <a href="#lobby" class="pill">&larr; Lobby</a>
         <h1 class="font-display font-bold text-2xl uppercase tracking-wide" style="color:#fff;">Burpee Poker</h1>
         <button type="button" id="bp-open-settings" class="pill" aria-label="Settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gear"/></svg>
           <span class="hidden sm:inline" id="bp-gear-label">Settings</span>
           <svg id="bp-lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </button>
@@ -369,6 +400,149 @@ import Base from '@shared/layouts/Base.astro';
   </div>
 </div>
 
+<!-- ============ GUTS ============ -->
+<div id="view-guts" class="view" hidden>
+  <section class="felt felt-rail">
+    <div class="max-w-xl mx-auto px-4 pt-4 pb-8 text-center" id="gt-stage">
+      <div class="flex items-center justify-between gap-2">
+        <a href="#lobby" class="pill">&larr; Lobby</a>
+        <h1 class="font-display font-bold text-2xl uppercase tracking-wide" style="color:#fff;">Guts</h1>
+        <button type="button" id="gt-open-settings" class="pill" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gear"/></svg>
+          <span class="hidden sm:inline">Settings</span>
+        </button>
+      </div>
+      <div class="mt-4 flex justify-center gap-6 text-sm" id="gt-stats" style="color:#d8ecdf;">
+        <span class="stat">In deck <b id="gt-left">0</b></span>
+        <span class="stat">Hands <b id="gt-hands">0</b></span>
+        <span class="stat">Bets <b id="gt-range"></b></span>
+      </div>
+      <p id="gt-locked" class="note mt-3 text-left" role="status" hidden>Finish this hand first. Settings open up between hands.</p>
+
+      <div class="gt-row" id="gt-row">
+        <div class="gt-slot" id="gt-lo"></div>
+        <div class="gt-slot">
+          <div class="flip" id="gt-flip">
+            <div class="face front" id="gt-card"></div>
+            <div class="face back card-back"><img src="images/monarch%20logo%20transparent.png" alt=""></div>
+          </div>
+        </div>
+        <div class="gt-slot" id="gt-hi"></div>
+      </div>
+
+      <!-- Between hands -->
+      <div id="gt-screen-deal">
+        <p class="font-display font-bold text-3xl uppercase mt-6 gold">Got the guts?</p>
+        <p class="mt-1" id="gt-deal-note" style="color:#d8ecdf;"></p>
+        <button type="button" id="gt-deal" class="gt-big btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-6 px-6 py-4 rounded-xl">Deal Me In</button>
+      </div>
+
+      <!-- Bet, then call it -->
+      <div id="gt-screen-bet" hidden>
+        <p class="font-display font-bold text-xl uppercase mt-3 gold">Your bet</p>
+        <div class="gt-bet mt-1">
+          <button type="button" id="gt-minus" aria-label="Bet one less">&minus;</button>
+          <output id="gt-bet" aria-live="polite">10</output>
+          <button type="button" id="gt-plus" aria-label="Bet one more">+</button>
+        </div>
+        <div class="mt-3 flex justify-center gap-3" id="gt-quick"></div>
+        <p class="font-display font-bold text-xl uppercase mt-3 gold">Where does the next card land?</p>
+        <div class="mt-2 grid grid-cols-2 gap-3" id="gt-calls">
+          <button type="button" id="gt-inside" class="gt-call btn-gold rounded-xl">Inside<small id="gt-inside-range"></small></button>
+          <button type="button" id="gt-outside" class="gt-call gt-out rounded-xl">Outside<small id="gt-outside-range"></small></button>
+        </div>
+      </div>
+
+      <!-- Who pays -->
+      <div id="gt-screen-result" hidden>
+        <div class="task" aria-live="assertive">
+          <p class="task-sub gt-who" id="gt-who"></p>
+          <p class="task-main mt-1" id="gt-task"></p>
+          <p class="task-sub mt-2 text-lg" id="gt-sub"></p>
+        </div>
+        <button type="button" id="gt-done" class="gt-big btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-6 px-6 py-4 rounded-xl">Done &middot; Pass the Phone</button>
+        <div><button type="button" id="gt-undo" class="glove-link mt-4 font-semibold" style="color:#d8ecdf;">Misdeal? Undo this hand</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#e8f4f8;">
+    <div class="max-w-xl mx-auto px-4 py-10">
+      <h2 class="font-display font-bold text-2xl" style="color:#0d1b2a;">Hand History</h2>
+      <div id="gt-totals" class="mt-3"></div>
+      <ol class="log mt-3" id="gt-log"></ol>
+      <p id="gt-log-empty" class="mt-3 text-sm" style="color:#1a3a5c;">No hands played yet.</p>
+      <div class="mt-5 grid grid-cols-2 gap-2" id="gt-log-actions" hidden>
+        <button type="button" id="gt-copy" class="gt-mid font-bold px-4 py-3 rounded-lg" style="background:#1a3a5c; color:#e8f4f8;">Copy for Backblast</button>
+        <button type="button" id="gt-newgame" class="gt-mid font-bold px-4 py-3 rounded-lg" style="background:#ffffff; color:#1a3a5c; border:1px solid #a8c8e8;">New Game</button>
+      </div>
+      <p id="gt-copy-status" class="mt-2 text-sm" style="color:#1a3a5c;" aria-live="polite"></p>
+
+      <h2 class="font-display font-bold text-2xl mt-10" style="color:#0d1b2a;">How to Play</h2>
+      <ol class="mt-3 space-y-2 list-decimal pl-5" style="color:#1a3a5c;">
+        <li>The Q <b>sets the table</b>: an exercise for each suit, the smallest and largest bet, and how many Whammies are in the deck (none to start).</li>
+        <li>Circle up around one phone. The first PAX taps <b>Deal Me In</b> and gets two cards face up.</li>
+        <li>Bet your reps, then call it: will the next card land <b>inside</b> the two cards or <b>outside</b> them? Aces are high.</li>
+        <li>The next card's suit picks the exercise. <b>Right call:</b> the whole group does the bet. <b>Wrong call:</b> you do it alone.</li>
+        <li><b>Double burn:</b> if the next card matches either of your two cards, you do double the bet, whatever you called.</li>
+        <li><b>Whammy:</b> if one shows up in any spot, the bet is off and the whole group does the travel.</li>
+        <li>Pass the phone. You'll never be dealt a pair, two neighbors like 7 and 8, or a 2 and an Ace, because those leave nothing to guess.</li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<!-- GUTS: game opened with hands already played -->
+<div id="gt-resume" class="gt-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gt-resume-title">
+    <h2 id="gt-resume-title" class="font-display font-bold text-2xl" style="color:#fff;">Game in progress</h2>
+    <p class="mt-2" style="color:#a8c8e8;" id="gt-resume-text"></p>
+    <div class="mt-6 grid gap-3">
+      <button type="button" id="gt-resume-continue" class="gt-mid btn-ghost font-bold px-4 py-3 rounded-xl">Continue This Game</button>
+      <button type="button" id="gt-resume-new" class="gt-mid btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">New Game &middot; Set the Table</button>
+    </div>
+  </div>
+</div>
+
+<!-- GUTS: settings -->
+<div id="gt-settings" class="gt-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gt-settings-title">
+    <h2 id="gt-settings-title" class="font-display font-bold text-2xl" style="color:#fff;">Set the Table</h2>
+
+    <h3>Suits &rarr; exercise</h3>
+    <div class="mt-2 grid gap-2" id="gt-suit-fields"></div>
+
+    <h3>Bet limits</h3>
+    <p class="hint">Reps a player can bet on one hand. A double burn can go past the maximum.</p>
+    <div class="mt-2 grid grid-cols-2 gap-2">
+      <label class="text-sm">Minimum bet<input type="number" inputmode="numeric" min="1" max="200" class="field mt-1" id="gt-min"></label>
+      <label class="text-sm">Maximum bet<input type="number" inputmode="numeric" min="1" max="200" class="field mt-1" id="gt-max"></label>
+    </div>
+
+    <h3>Whammies</h3>
+    <p class="hint">Any Whammy that shows up, side or middle, sends the whole group on a travel. No bet is paid.</p>
+    <div class="mt-2 flex items-center gap-3">
+      <div class="stepper"><button type="button" id="gt-wh-minus" aria-label="Fewer whammies">&minus;</button><output id="gt-wh-count">0</output><button type="button" id="gt-wh-plus" aria-label="More whammies">+</button></div>
+      <span class="hint">Whammy cards in the deck. Changing this reshuffles.</span>
+    </div>
+    <div class="extra-opts" id="gt-whammy-opts">
+      <label class="text-sm block mt-2">Travel<select class="field mt-1" id="gt-whammy-ex"></select></label>
+      <input class="field mt-2 custom-ex" id="gt-custom-whammy" maxlength="40" placeholder="Type the Whammy travel" aria-label="Custom Whammy travel" autocomplete="off" hidden>
+    </div>
+
+    <h3>Effects</h3>
+    <div class="mt-2 grid gap-2">
+      <label class="opt"><input type="checkbox" id="gt-sound"><span>Card sounds</span></label>
+      <label class="opt"><input type="checkbox" id="gt-speak"><span>Read each hand out loud</span></label>
+    </div>
+
+    <div class="sheet-actions">
+      <button type="button" id="gt-defaults" class="gt-mid btn-ghost font-bold px-4 py-3 rounded-xl">Use Defaults</button>
+      <button type="button" id="gt-save" class="gt-mid btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">Ready to Play</button>
+    </div>
+  </div>
+</div>
+
 <!-- FOOTER -->
 <Fragment slot="after-footer">
 <script is:inline>
@@ -389,6 +563,10 @@ import Base from '@shared/layouts/Base.astro';
         <text x="33" y="27" font-family="Oswald, sans-serif" font-weight="700" font-size="13" fill="#111">A</text>
         <svg x="36" y="28" width="24" height="24" viewBox="0 0 100 100"><use href="#suit-S" color="#111"/></svg></g>
       <circle cx="66" cy="66" r="13" fill="#c8102e" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="66" cy="66" r="7" fill="#fff"/></svg>`,
+    guts: `<svg viewBox="0 0 84 84" aria-hidden="true">
+      <rect x="4" y="20" width="30" height="44" rx="4" fill="#fffdf7" stroke="#d4af37" stroke-width="1.5"/><rect x="50" y="20" width="30" height="44" rx="4" fill="#fffdf7" stroke="#d4af37" stroke-width="1.5"/>
+      <g font-family="Oswald, sans-serif" font-weight="700" font-size="22" text-anchor="middle"><text x="19" y="50" fill="#c8102e">5</text><text x="65" y="50" fill="#111">J</text></g>
+      <rect x="27" y="12" width="30" height="44" rx="4" fill="#1a3a5c" stroke="#fff" stroke-width="2.5"/><text x="42" y="43" font-family="Oswald, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#f3d98b">?</text></svg>`,
     dice: `<svg viewBox="0 0 84 84" aria-hidden="true" opacity="0.55"><rect x="12" y="22" width="34" height="34" rx="7" fill="none" stroke="#a8c8e8" stroke-width="3" transform="rotate(-12 29 39)"/>
       <rect x="40" y="30" width="34" height="34" rx="7" fill="none" stroke="#a8c8e8" stroke-width="3" transform="rotate(14 57 47)"/>
       <g fill="#a8c8e8"><circle cx="22" cy="32" r="3"/><circle cx="30" cy="40" r="3"/><circle cx="37" cy="47" r="3"/><circle cx="50" cy="40" r="3"/><circle cx="64" cy="54" r="3"/></g></svg>`,
@@ -399,6 +577,8 @@ import Base from '@shared/layouts/Base.astro';
   const GAMES = [
     { id: 'burpee-poker', name: 'Burpee Poker', art: 'poker', open: true,
       desc: 'Pass the phone and cut the deck. The suit picks the exercise, the card picks the reps, and the whole PAX pays.' },
+    { id: 'guts', name: 'Guts', art: 'guts', open: true,
+      desc: 'Two cards up. Bet your reps and call it: inside or outside? Right, the group pays. Wrong, you pay. Match a card and you double burn.' },
     { id: 'soon-1', name: 'Coming Soon', art: 'dice', open: false, desc: 'A new table is being built.' },
     { id: 'soon-2', name: 'Coming Soon', art: 'wheel', open: false, desc: 'A new table is being built.' },
   ];
@@ -440,7 +620,7 @@ import Base from '@shared/layouts/Base.astro';
   const CUSTOM = '__custom__';
   const CUSTOM_LABEL = 'Custom (type your own)…';
   const MAX_CUSTOM = 40;
-  const customText = (key) => String((S.custom && S.custom[key]) || '').trim().slice(0, MAX_CUSTOM);
+  const customText = (key, st = S) => String((st.custom && st.custom[key]) || '').trim().slice(0, MAX_CUSTOM);
   // Suit choices: the non-travel exercises in the PAX Library glossary (sections 4-7), plus Player's Choice.
   const SUIT_EXERCISES = [
     ['Upper Body', ['Carolina Dry Docks', 'Derkins', 'Diamond Merkins', 'Hand-Release Merkins', 'Incline Merkins', 'Merkins', 'Peter Parkers', 'Ranger Merkins', 'Werkins']],
@@ -457,14 +637,14 @@ import Base from '@shared/layouts/Base.astro';
   const travel = (v, d) => (TRAVEL_CHOICES.includes(v) || v === CUSTOM ? v : d);
   // Random picks an actual travel each time a card is drawn (never Player's Choice).
   // Custom uses the typed-in exercise, or the default if the box was left empty.
-  const drawTravel = (v, d, key) => {
+  const drawTravel = (v, d, key, st = S) => {
     const t = travel(v, d);
-    if (t === CUSTOM) return customText(key) || d;
+    if (t === CUSTOM) return customText(key, st) || d;
     return t === RANDOM ? TRAVELS[Math.floor(Math.random() * TRAVELS.length)] : t;
   };
   const SUIT_CHOICES = SUIT_EXERCISES.flatMap(([, list]) => list).concat(PLAYERS_CHOICE);
-  const suitPick = (s) => (SUIT_CHOICES.includes(S.suits[s]) || S.suits[s] === CUSTOM ? S.suits[s] : DEFAULTS.suits[s]);
-  const suitEx = (s) => (suitPick(s) === CUSTOM ? customText(s) || DEFAULTS.suits[s] : suitPick(s));
+  const suitPick = (s, st = S) => (SUIT_CHOICES.includes(st.suits[s]) || st.suits[s] === CUSTOM ? st.suits[s] : DEFAULTS.suits[s]);
+  const suitEx = (s, st = S) => (suitPick(s, st) === CUSTOM ? customText(s, st) || DEFAULTS.suits[s] : suitPick(s, st));
   const SET_KEY = 'monarch-casino-burpee-poker-settings';
   const GAME_KEY = 'monarch-casino-burpee-poker-game';
 
@@ -576,17 +756,18 @@ import Base from '@shared/layouts/Base.astro';
     .forEach((n) => { new Image().src = `images/casino/${n}.jpg`; });   // warm the cache so the first flip isn't blank   // warm the cache so the first flip isn't blank
 
   /* ---- sound + voice ---- */
+  const fx = () => (currentView === 'guts' ? GUTS.settings : S);   // each table has its own sound and voice switches
   let ac = null;
   // An audio context even when card sounds are off, for the recorded clips.
   function unlockAudio() {
-    if (!S.speak) return null;
+    if (!fx().speak) return null;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     try { ac = ac || new AC(); if (ac.state === 'suspended') ac.resume(); } catch (e) { return null; }
     return ac;
   }
   function audio() {
-    if (!S.sound) return null;
+    if (!fx().sound) return null;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     try { ac = ac || new AC(); if (ac.state === 'suspended') ac.resume(); } catch (e) { return null; }
@@ -627,7 +808,7 @@ import Base from '@shared/layouts/Base.astro';
   const clipBufs = {}, clipLoading = {};
   function loadClips(a) {
     if (!a) return;
-    [WHAMMY_CLIP].concat(S.speak ? [CARDS_CLIP] : [], S.speak && jokerN() ? JOKER_CLIPS : []).forEach((url) => {
+    [WHAMMY_CLIP].concat(fx().speak ? [CARDS_CLIP] : [], fx().speak && jokerN() ? JOKER_CLIPS : []).forEach((url) => {
       if (clipBufs[url] || clipLoading[url]) return;
       clipLoading[url] = fetch(url).then((r) => r.arrayBuffer())
         .then((data) => new Promise((ok, bad) => a.decodeAudioData(data, ok, bad)))
@@ -664,7 +845,7 @@ import Base from '@shared/layouts/Base.astro';
     const pr = el.play(); if (pr) pr.catch(() => finish(false));
   }
   function sndWhammy() {
-    if (!S.sound && !S.speak) return;
+    if (!fx().sound && !fx().speak) return;
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
     playClip(WHAMMY_CLIP);
   }
@@ -678,14 +859,14 @@ import Base from '@shared/layouts/Base.astro';
     return (lastJokerClip = jokerBag.pop());
   }
   function sayJoker(text) {
-    if (!S.speak) return;
+    if (!fx().speak) return;
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
     playClip(nextJokerClip(), (played) => say(played ? text : 'Joker! ' + text));
   }
   // Names the card with its recorded clip, then reads the exercise. If the clips are still loading it waits up to
   // 1.5 seconds, then has the voice read the whole thing.
   function sayCard(l, tries = 0) {
-    if (!S.speak) return;
+    if (!fx().speak) return;
     if (!clipBufs[CARDS_CLIP] && clipLoading[CARDS_CLIP] && tries < 15) { revealT = setTimeout(() => sayCard(l, tries + 1), 100); return; }
     const [suit, rank] = l.id.split(':');
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
@@ -694,14 +875,14 @@ import Base from '@shared/layouts/Base.astro';
   // iPhones only allow delayed speech once something has been spoken from a tap, so speak silence on the first draw.
   let speechPrimed = false;
   function primeSpeech() {
-    if (speechPrimed || !S.speak || !window.speechSynthesis) return;
+    if (speechPrimed || !fx().speak || !window.speechSynthesis) return;
     speechPrimed = true;
     try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
   }
   function sndJoker() { [660, 880, 1320].forEach((f, i) => setTimeout(() => sndTone('triangle', f, f, 0.18, 0.2), i * 90)); }
   function say(text) {
     const sp = window.speechSynthesis;
-    if (!S.speak || !sp) return;
+    if (!fx().speak || !sp) return;
     try { sp.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 1; sp.speak(u); } catch (e) {}
   }
 
@@ -711,7 +892,7 @@ import Base from '@shared/layouts/Base.astro';
     try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) {}
   }
   function unlockScreen() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && currentView === 'burpee-poker') lockScreen(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && currentView !== 'lobby') lockScreen(); });
 
   /* ---- the fan (cut the deck) ---- */
   const fan = $('bp-fan');
@@ -924,22 +1105,25 @@ import Base from '@shared/layouts/Base.astro';
     [...counts].forEach(([ex, n]) => lines.push(`${ex} x${n}`));
     lines.push('', 'f3-monarchstl.com/monarch-casino.html');
     const text = lines.join('\n');
-    const status = $('bp-copy-status');
+    copyText(text, $('bp-copy-status'));
+  });
+
+  /* ---- settings ---- */
+  async function copyText(text, status) {
     try { await navigator.clipboard.writeText(text); status.textContent = 'Copied. Paste it into your backblast.'; }
     catch (e) {
       const ta = el('textarea'); ta.value = text; document.body.append(ta); ta.select();
       try { document.execCommand('copy'); status.textContent = 'Copied. Paste it into your backblast.'; } catch (e2) { status.textContent = 'Copy failed. Long-press to copy:\n' + text; }
       ta.remove();
     }
-  });
+  }
 
-  /* ---- settings ---- */
-  const suitWrap = $('bp-suit-fields');
-  SUITS.forEach((s) => {
+  // One suit's exercise picker, plus the box for a custom one. Used by every table.
+  function suitRow(prefix, s) {
     const row = el('label', 'suit-row');
     const badge = el('span', 'suit-badge' + (RED[s] ? ' red' : '')); badge.innerHTML = svgUse('suit-' + s);
     badge.title = SUIT_NAME[s];
-    const inp = el('select', 'field'); inp.id = 'bp-suit-' + s;
+    const inp = el('select', 'field'); inp.id = prefix + '-suit-' + s;
     inp.setAttribute('aria-label', SUIT_NAME[s] + ' exercise');
     SUIT_EXERCISES.forEach(([group, list]) => {
       const og = el('optgroup'); og.label = group;
@@ -948,11 +1132,15 @@ import Base from '@shared/layouts/Base.astro';
     });
     const pc = el('option', null, PLAYERS_CHOICE); pc.value = PLAYERS_CHOICE; inp.append(pc);
     const cu = el('option', null, CUSTOM_LABEL); cu.value = CUSTOM; inp.append(cu);
-    inp.addEventListener('change', () => { S.suits[s] = inp.value; saveSettings(); syncCustom(); });
-    const box = el('input', 'field mt-2 custom-ex'); box.id = 'bp-custom-' + s; box.maxLength = MAX_CUSTOM; box.autocomplete = 'off';
+    const box = el('input', 'field mt-2 custom-ex'); box.id = prefix + '-custom-' + s; box.maxLength = MAX_CUSTOM; box.autocomplete = 'off';
     box.placeholder = 'Type the ' + SUIT_NAME[s] + ' exercise'; box.setAttribute('aria-label', 'Custom ' + SUIT_NAME[s] + ' exercise'); box.hidden = true;
     const col = el('div'); col.append(inp, box);
-    row.append(badge, col); suitWrap.append(row);
+    row.append(badge, col); return { row, inp, box };
+  }
+  SUITS.forEach((s) => {
+    const { row, inp } = suitRow('bp', s);
+    inp.addEventListener('change', () => { S.suits[s] = inp.value; saveSettings(); syncCustom(); });
+    $('bp-suit-fields').append(row);
   });
   // Custom exercise boxes: shown only while their picker is set to Custom.
   const CUSTOM_FIELDS = [['S', 'bp-suit-S'], ['H', 'bp-suit-H'], ['D', 'bp-suit-D'], ['C', 'bp-suit-C'], ['joker', 'bp-joker-ex'], ['whammy', 'bp-whammy-ex']];
@@ -1069,11 +1257,299 @@ import Base from '@shared/layouts/Base.astro';
   $('bp-settings').addEventListener('click', (e) => { if (e.target.id === 'bp-settings' && sheetMode === 'edit') closeSettings(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('bp-settings').hidden && sheetMode === 'edit') closeSettings(); });
 
+  /* ================= Guts (In-Between) =================
+     Two cards up, bet, call inside or outside. The third card's suit picks the exercise.
+     Right: the group pays the bet. Wrong: the player pays it. Matching either card: the player pays double.
+     A Whammy in any of the three spots ends the hand: no bet is paid and the whole group travels. */
+  const GUTS = (() => {
+    const DEF = { suits: DEFAULTS.suits, custom: { S: '', H: '', D: '', C: '', whammy: '' }, min: 10, max: 20,
+      whammies: 0, whammyEx: DEFAULTS.whammyEx, sound: true, speak: true };
+    const SKEY = 'monarch-casino-guts-settings', GKEY = 'monarch-casino-guts-game';
+    const BET_CAP = 200;
+    const LOW_TO_HIGH = RANKS.slice(1).concat('A');          // aces are high
+    const rankOf = (id) => id.split(':')[1];
+    const val = (id) => LOW_TO_HIGH.indexOf(rankOf(id));
+    const rankSay = (id) => RANK_NAME[rankOf(id)] || rankOf(id);
+    const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const betNum = (v, d) => { const n = parseInt(v, 10); return n >= 1 ? Math.min(BET_CAP, n) : d; };
+
+    const st = clone(DEF);
+    (function load() {
+      const s = read(SKEY);
+      if (!s || typeof s !== 'object') return;
+      Object.assign(st.suits, s.suits); Object.assign(st.custom, s.custom);
+      st.min = betNum(s.min, DEF.min); st.max = Math.max(st.min, betNum(s.max, DEF.max));
+      const w = parseInt(s.whammies, 10); if (w >= 0 && w <= MAX_EXTRA) st.whammies = w;
+      st.whammyEx = travel(s.whammyEx, DEF.whammyEx);
+      st.sound = s.sound !== false; st.speak = s.speak !== false;
+    })();
+    const save = () => write(SKEY, st);
+
+    const isWh = (id) => !!id && id.startsWith('WH:');
+    const whammyIds = () => Array.from({ length: st.whammies }, (_, i) => 'WH:' + (i + 1));
+    const fullDeck = () => shuffle(SUITS.flatMap((s) => RANKS.map((r) => s + ':' + r)).concat(whammyIds()));
+    const fresh = () => ({ deck: fullDeck(), wh: st.whammies, hand: null, log: [] });
+    let g = read(GKEY);
+    if (!g || !Array.isArray(g.deck) || !Array.isArray(g.log)) g = fresh();
+    const saveG = () => write(GKEY, g);
+    // A new Whammy count means a new deck.
+    const syncDeck = () => { if ((g.wh || 0) !== st.whammies) { g.deck = fullDeck(); g.wh = st.whammies; saveG(); } };
+    const isOver = (h) => !!h && !!(h.card || h.over);        // over without a middle card: a side card was a Whammy
+
+    // Both calls have to be possible: something between the cards, and something beyond them. Whammies are always dealt.
+    const playable = (a, b) => { if (isWh(a) || isWh(b)) return true; const d = Math.abs(val(a) - val(b)); return d > 1 && d < LOW_TO_HIGH.length - 1; };
+    function takeTwo() {
+      if (g.deck.length < 3) return null;
+      const a = g.deck[g.deck.length - 1];
+      for (let i = g.deck.length - 2; i >= 0; i--) {
+        if (playable(a, g.deck[i])) { const b = g.deck.splice(i, 1)[0]; g.deck.pop();
+          shuffle(g.deck);                                    // or the cards just skipped would be next, and double burns too common
+          return [a, b];
+        }
+      }
+      return null;
+    }
+
+    let busyUntil = 0;                                        // stops a double tap from hitting the next screen's button
+    const ready = () => Date.now() >= busyUntil;
+    const hold = (ms) => { busyUntil = Date.now() + ms; };
+    const hush = () => { clearTimeout(revealT); stopClip(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
+    const toTop = () => $('gt-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Cards at the top, unless the phone is so short that the call buttons would be cut off.
+    const toCalls = () => {
+      const top = $('gt-stage').getBoundingClientRect().top - 64, low = $('gt-calls').getBoundingClientRect().bottom + 16 - window.innerHeight;
+      window.scrollBy({ top: Math.max(top, low), behavior: 'smooth' });
+    };
+
+    function deal() {
+      if (g.hand || !ready()) return;
+      hold(400); hush();
+      loadClips(audio() || unlockAudio()); primeSpeech();
+      syncDeck();
+      let two = takeTwo();
+      if (!two) { g.deck = fullDeck(); two = takeTwo(); sndShuffle(); } else sndFlip();
+      const wham = two.find(isWh);
+      if (!wham) two.sort((a, b) => val(a) - val(b));
+      g.hand = { lo: two[0], hi: two[1], bet: st.min };
+      if (wham) { hold(700); whammy(wham); return; }
+      saveG(); render(); toCalls();
+      revealT = setTimeout(() => say(`${rankSay(two[0])} and ${rankSay(two[1])}. Inside or outside?`), 350);
+    }
+
+    function whammy(id) {
+      const ex = drawTravel(st.whammyEx, DEF.whammyEx, 'whammy', st);
+      g.hand.over = true;
+      g.log.push({ lo: g.hand.lo, hi: g.hand.hi, id, result: 'whammy', ex, who: 'Whammy! Everybody travels', main: ex,
+        sub: ex === PLAYERS_CHOICE ? 'The bet is off. You pick the travel.' : 'The bet is off.' });
+      saveG(); render(true);
+      if (typeof gtag === 'function') gtag('event', 'guts_hand', { result: 'whammy' });
+    }
+
+    function call(pick) {
+      const h = g.hand;
+      if (!h || isOver(h) || !ready()) return;
+      hold(700); hush();
+      loadClips(audio() || unlockAudio()); primeSpeech();
+      h.pick = pick; h.card = g.deck.pop();
+      if (isWh(h.card)) { whammy(h.card); return; }
+      const v = val(h.card), lo = val(h.lo), hi = val(h.hi);
+      const result = v === lo || v === hi ? 'burn' : (v > lo && v < hi) === (pick === 'inside') ? 'win' : 'lose';
+      const ex = suitEx(h.card.split(':')[0], st), choice = ex === PLAYERS_CHOICE;
+      const reps = result === 'burn' ? h.bet * 2 : h.bet;
+      const who = { win: 'Right call! Everybody pays', lose: 'Wrong call! You pay', burn: 'Double burn! You pay double' }[result];
+      const cardName = `${rankSay(h.card)} of ${SUIT_NAME[h.card.split(':')[0]]}`;
+      const spokenWho = { win: 'Right call. Everybody does', lose: 'Wrong call. You do', burn: 'Double burn! You do' }[result];
+      const line = `${spokenWho} ${reps} ${choice ? "reps, player's choice" : spoken(ex)}.`;
+      g.log.push({ lo: h.lo, hi: h.hi, id: h.card, pick, bet: h.bet, result, ex, reps, who,
+        main: `${reps} ${choice ? 'reps' : ex}`, sub: cardName + (choice ? " · Player's Choice: you pick the exercise" : ''),
+        call: line, say: `${cardName}. ${line}` });
+      saveG(); render(true);
+      if (typeof gtag === 'function') gtag('event', 'guts_hand', { result });
+    }
+
+    function done() {
+      if (!isOver(g.hand) || !ready()) return;
+      hold(400); hush(); g.hand = null; saveG(); render(); toTop();
+    }
+    function undo() {
+      const h = g.hand;
+      if (!isOver(h) || !ready()) return;
+      hold(400); hush(); g.log.pop();
+      // The deck may have been rebuilt since the deal, so don't add a card twice or bring back a removed Whammy.
+      const back = [h.lo, h.hi, h.card].filter((c) => c && !g.deck.includes(c) && (!isWh(c) || whammyIds().includes(c)));
+      g.deck = shuffle(g.deck.concat(back));
+      g.hand = null; saveG(); render();
+    }
+    function setBet(n) {
+      if (!g.hand || isOver(g.hand)) return;
+      g.hand.bet = Math.max(st.min, Math.min(st.max, n)); saveG(); renderBet();
+    }
+
+    const span = (a, b) => (a === b ? LOW_TO_HIGH[a] : `${LOW_TO_HIGH[a]} to ${LOW_TO_HIGH[b]}`);
+    function renderBet() {
+      const b = g.hand.bet;
+      $('gt-bet').textContent = b;
+      $('gt-minus').disabled = b <= st.min; $('gt-plus').disabled = b >= st.max;
+      const q = $('gt-quick'); q.innerHTML = '';
+      [...new Set([st.min, Math.round((st.min + st.max) / 2), st.max])].forEach((n) => {
+        const btn = el('button', 'pill', String(n)); btn.type = 'button';
+        btn.setAttribute('aria-label', `Bet ${n}`);
+        btn.addEventListener('click', () => setBet(n));
+        q.append(btn);
+      });
+    }
+    function render(animate) {
+      const h = g.hand, over = isOver(h), last = over ? g.log[g.log.length - 1] : null;
+      $('gt-left').textContent = g.deck.length; $('gt-hands').textContent = g.log.length;
+      $('gt-range').textContent = st.min === st.max ? st.min : `${st.min}–${st.max}`;
+      if (!h || over) $('gt-locked').hidden = true;
+      $('gt-stats').hidden = !!h && !over;                    // room for the call buttons on a phone
+      $('gt-screen-deal').hidden = !!h; $('gt-screen-bet').hidden = !h || over; $('gt-screen-result').hidden = !over;
+      $('gt-lo').innerHTML = h ? cardFace(h.lo) : ''; $('gt-hi').innerHTML = h ? cardFace(h.hi) : '';
+      ['lo', 'hi'].forEach((k) => $('gt-' + k).classList.toggle('gt-match', over && last.result === 'burn' && val(h[k]) === val(h.card)));
+      $('gt-row').classList.toggle('burn', over && last.result === 'burn');
+      const flip = $('gt-flip'), view = $('view-guts');
+      flip.classList.remove('show'); view.classList.remove('burn-hit');
+      $('gt-card').innerHTML = over && h.card ? cardFace(h.card) : '';
+      $('gt-deal-note').textContent = g.log.length ? 'Next man up. Take your two cards.' : 'Two cards up. Bet your reps. Inside or outside?';
+      if (h && !over) {
+        const lo = val(h.lo), hi = val(h.hi), top = LOW_TO_HIGH.length - 1;
+        $('gt-inside-range').textContent = span(lo + 1, hi - 1);
+        $('gt-outside-range').textContent = [lo > 0 && span(0, lo - 1), hi < top && span(hi + 1, top)].filter(Boolean).join(', ');
+        renderBet();
+      }
+      if (over) {
+        $('gt-who').textContent = last.who; $('gt-task').textContent = last.main; $('gt-sub').textContent = last.sub;
+        ['gt-who', 'gt-task', 'gt-sub'].forEach((x) => { $(x).style.animation = animate ? '' : 'none'; });
+        if (animate) {
+          void flip.offsetWidth;                              // restart the flip
+          if (h.card) requestAnimationFrame(() => flip.classList.add('show'));
+          sndFlip();
+          if (last.result === 'burn' || last.result === 'whammy') { void view.offsetWidth; view.classList.add('burn-hit'); }
+          if (last.result === 'whammy') revealT = setTimeout(sndWhammy, 250);
+          else {
+            if (last.result === 'win') setTimeout(sndJoker, 350); else setTimeout(() => sndTone('sawtooth', 220, 70, 0.5, 0.15), 350);
+            revealT = setTimeout(() => sayCard(last), 850);
+          }
+          toTop();
+        } else flip.classList.toggle('show', !!h.card);
+      }
+      renderLog();
+    }
+
+    const WHAM_LABEL = 'Whammies (whole group)';
+    function totals() {
+      const t = { group: new Map(), solo: new Map(), wham: new Map() };
+      g.log.forEach((l) => {
+        if (l.result === 'whammy') { t.wham.set(l.ex, (t.wham.get(l.ex) || 0) + 1); return; }
+        const m = l.result === 'win' ? t.group : t.solo; m.set(l.ex, (m.get(l.ex) || 0) + l.reps);
+      });
+      const sorted = (m) => [...m].sort((x, y) => y[1] - x[1]);
+      return [['The group', sorted(t.group)], ['Players on their own', sorted(t.solo)], [WHAM_LABEL, sorted(t.wham)]].filter(([, rows]) => rows.length);
+    }
+    const RESULT = { win: 'group paid', lose: 'player paid', burn: 'double burn' };
+    function renderLog() {
+      const list = $('gt-log'), tw = $('gt-totals');
+      list.innerHTML = ''; tw.innerHTML = '';
+      $('gt-log-empty').hidden = g.log.length > 0; $('gt-log-actions').hidden = !g.log.length;
+      totals().forEach(([label, rows]) => {
+        const p = el('p', 'text-sm font-bold mt-2', label); p.style.color = '#1a3a5c';
+        const chips = el('div', 'mt-1 flex flex-wrap gap-2');
+        rows.forEach(([ex, n]) => { const c = el('span', 'total-chip'); if (label === WHAM_LABEL) c.append(ex + ' ', el('b', null, '×' + n)); else c.append(el('b', null, String(n)), ' ' + ex); chips.append(c); });
+        tw.append(p, chips);
+      });
+      g.log.slice().reverse().forEach((l) => {
+        const li = el('li'), txt = el('div');
+        txt.append(el('p', 'font-bold', l.main));
+        const sub = el('p', 'text-sm', l.result === 'whammy' ? 'Whammy: whole group' : `${rankOf(l.lo)} and ${rankOf(l.hi)}, called ${l.pick}: ${RESULT[l.result]}`); sub.style.color = '#1a3a5c';
+        txt.append(sub); li.append(miniCard(l.id), txt); list.append(li);
+      });
+    }
+
+    /* settings */
+    const rows = {};
+    SUITS.forEach((s) => {
+      const r = rows[s] = suitRow('gt', s);
+      const sync = () => { r.box.hidden = r.inp.value !== CUSTOM; };
+      r.inp.addEventListener('change', () => { st.suits[s] = r.inp.value; save(); sync(); if (!r.box.hidden && !r.box.value) r.box.focus(); });
+      r.box.addEventListener('input', () => { st.custom[s] = r.box.value.slice(0, MAX_CUSTOM); save(); });
+      r.fill = () => { r.inp.value = suitPick(s, st); r.box.value = st.custom[s] || ''; sync(); };
+      $('gt-suit-fields').append(r.row);
+    });
+    TRAVEL_CHOICES.forEach((x) => { const o = el('option', null, x); o.value = x; $('gt-whammy-ex').append(o); });
+    { const o = el('option', null, CUSTOM_LABEL); o.value = CUSTOM; $('gt-whammy-ex').append(o); }
+    const whBox = $('gt-custom-whammy');
+    function fillWhammies() {
+      $('gt-wh-count').textContent = st.whammies;
+      $('gt-wh-minus').disabled = st.whammies <= 0; $('gt-wh-plus').disabled = st.whammies >= MAX_EXTRA;
+      $('gt-whammy-opts').classList.toggle('off', !st.whammies);
+      $('gt-whammy-ex').value = st.whammyEx; whBox.value = st.custom.whammy || ''; whBox.hidden = st.whammyEx !== CUSTOM;
+    }
+    const setWhammies = (n) => { st.whammies = Math.max(0, Math.min(MAX_EXTRA, n)); save(); fillWhammies(); };
+    $('gt-wh-minus').addEventListener('click', () => setWhammies(st.whammies - 1));
+    $('gt-wh-plus').addEventListener('click', () => setWhammies(st.whammies + 1));
+    $('gt-whammy-ex').addEventListener('change', (e) => { st.whammyEx = e.target.value; save(); fillWhammies(); if (!whBox.hidden && !whBox.value) whBox.focus(); });
+    whBox.addEventListener('input', () => { st.custom.whammy = whBox.value.slice(0, MAX_CUSTOM); save(); });
+    function fill() {
+      SUITS.forEach((s) => rows[s].fill()); fillWhammies();
+      $('gt-min').value = st.min; $('gt-max').value = st.max;
+      $('gt-sound').checked = st.sound; $('gt-speak').checked = st.speak;
+    }
+    // If the limits cross, the one just changed wins and the other moves to match.
+    $('gt-min').addEventListener('change', (e) => { st.min = betNum(e.target.value, st.min); st.max = Math.max(st.max, st.min); save(); fill(); });
+    $('gt-max').addEventListener('change', (e) => { st.max = betNum(e.target.value, st.max); st.min = Math.min(st.min, st.max); save(); fill(); });
+    $('gt-sound').addEventListener('change', (e) => { st.sound = e.target.checked; save(); });
+    $('gt-speak').addEventListener('change', (e) => { st.speak = e.target.checked; save(); if (!st.speak) hush(); });
+
+    const show = (id, on) => { $(id).hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; };
+    function openSettings() {
+      if (g.hand && !isOver(g.hand)) { $('gt-locked').hidden = false; return; }
+      fill(); show('gt-settings', true); $('gt-settings').querySelector('.sheet').scrollTop = 0;
+      $('gt-save').focus({ preventScroll: true });
+    }
+    function closeSettings() { show('gt-settings', false); syncDeck(); render(); }
+    function newGame() { hush(); g = fresh(); saveG(); render(); openSettings(); }
+
+    $('gt-open-settings').addEventListener('click', openSettings);
+    $('gt-save').addEventListener('click', closeSettings);
+    $('gt-defaults').addEventListener('click', () => { Object.assign(st, clone(DEF)); save(); closeSettings(); });
+    $('gt-deal').addEventListener('click', deal);
+    $('gt-inside').addEventListener('click', () => call('inside'));
+    $('gt-outside').addEventListener('click', () => call('outside'));
+    $('gt-minus').addEventListener('click', () => g.hand && setBet(g.hand.bet - 1));
+    $('gt-plus').addEventListener('click', () => g.hand && setBet(g.hand.bet + 1));
+    $('gt-done').addEventListener('click', done);
+    $('gt-undo').addEventListener('click', undo);
+    $('gt-newgame').addEventListener('click', () => { if (confirm('Start a new game? This clears the hand history and reshuffles the deck.')) newGame(); });
+    $('gt-resume-continue').addEventListener('click', () => show('gt-resume', false));
+    $('gt-resume-new').addEventListener('click', () => { show('gt-resume', false); newGame(); });
+    $('gt-copy').addEventListener('click', () => {
+      const lines = ['Monarch Casino: Guts', `${g.log.length} hand${g.log.length === 1 ? '' : 's'} played`];
+      totals().forEach(([label, list]) => { lines.push('', label + ':'); list.forEach(([ex, n]) => lines.push(label === WHAM_LABEL ? `${ex} x${n}` : `${n} ${ex}`)); });
+      lines.push('', 'f3-monarchstl.com/monarch-casino.html');
+      copyText(lines.join('\n'), $('gt-copy-status'));
+    });
+
+    return {
+      settings: st,
+      enter() {
+        render();
+        if (!g.log.length && !g.hand) { openSettings(); return; }
+        $('gt-resume-text').textContent = `${g.log.length} hand${g.log.length === 1 ? '' : 's'} played. Pick up where you left off, or start a new game and set the table.`;
+        show('gt-resume', true); $('gt-resume-continue').focus({ preventScroll: true });
+      },
+      leave() { hush(); show('gt-settings', false); show('gt-resume', false); $('gt-locked').hidden = true; },
+    };
+  })();
+
   /* ================= Router ================= */
   let currentView = 'lobby';
   function route() {
     const id = location.hash.replace('#', '');
     const game = GAMES.find((g) => g.open && g.id === id);
+    if (currentView === 'guts') GUTS.leave();
     currentView = game ? game.id : 'lobby';
     document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'view-' + currentView; });
     if (!$('bp-settings').hidden) closeSettings();
@@ -1084,6 +1560,11 @@ import Base from '@shared/layouts/Base.astro';
       if (G.current) showReveal(false); else showDeck();
       openGamePrompt();
       if (S.speak) fetch(CARDS_CLIP).catch(() => {});   // download it early so the first card isn't kept waiting
+      lockScreen();
+    } else if (currentView === 'guts') {
+      document.title = 'Guts | Monarch Casino | F3 Monarch STL';
+      GUTS.enter();
+      if (GUTS.settings.speak) fetch(CARDS_CLIP).catch(() => {});
       lockScreen();
     } else {
       document.title = 'Monarch Casino | F3 Monarch STL';
@@ -1096,10 +1577,10 @@ import Base from '@shared/layouts/Base.astro';
   window.addEventListener('hashchange', route);
 
   // Glove taps: a gloved fingertip wobbles, so the browser often reads the tap as a
-  // tiny scroll and drops the click. If a touch on a Burpee Poker control ends close
+  // tiny scroll and drops the click. If a touch on a game control ends close
   // to where it started (and on or near the control) but no click arrives, click it.
   (function gloveTaps() {
-    const SEL = '#view-burpee-poker button, #view-burpee-poker a.pill, #bp-settings button, #bp-settings label.opt, #bp-resume button';
+    const SEL = '#view-burpee-poker button, #view-burpee-poker a.pill, #bp-settings button, #bp-settings label.opt, #bp-resume button, #view-guts button, #view-guts a.pill, .gt-overlay button, .gt-overlay label.opt';
     const SLOP = 40, PAD = 24, WAIT = 250;   // WAIT: give slow phones time to send their own click first
     let t = null, clicked = false;
     document.addEventListener('touchstart', (e) => {
