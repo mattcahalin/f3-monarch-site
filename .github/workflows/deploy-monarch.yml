@@ -12,6 +12,8 @@ on:
       - 'sites/spirit/**'   # Spirit-only changes don't touch Monarch
       - 'tools/**'
       - 'README.md'           # (not **.md: backblasts.md is site data)
+  schedule:                  # refreshes the Yeti leaderboard (about 7:20 and 10:20 AM, 1:20 and 7:20 PM in winter)
+    - cron: '20 1,13,16,19 * * *'
   workflow_dispatch:         # "Run workflow" button on the Actions tab
 
 permissions:
@@ -37,6 +39,9 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      - name: Get the Yeti standings
+        run: npm run yeti
 
       - name: Build Monarch
         run: npm run build:monarch

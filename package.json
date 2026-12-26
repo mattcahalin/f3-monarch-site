@@ -6,6 +6,7 @@
     "dev": "npm run dev:monarch",
     "dev:monarch": "cross-env REGION=monarch astro dev",
     "dev:spirit": "cross-env REGION=spirit astro dev --port 4322",
+    "yeti": "node tools/yeti/fetch-standings.mjs",
     "build": "npm run build:monarch && npm run build:spirit",
     "build:monarch": "cross-env REGION=monarch astro build",
     "build:spirit": "cross-env REGION=spirit astro build",

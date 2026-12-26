@@ -226,6 +226,15 @@ async function checkHome(page) {
     return await page.$eval('#bulletin h2, #bulletin h3', (h) => h.textContent.trim().slice(0, 40)).catch(() => 'ok');
   });
 
+  await check(S, 'Yeti leaderboard shows current standings', page, async () => {
+    if (!(await page.locator('#yeti-board').count())) return 'not shown (off season)';
+    await page.waitForFunction(() => document.querySelectorAll('.yb-row').length >= 3, null, { timeout: 10000 });
+    const { updated } = await (await page.request.get(`${BASE}/data/yeti-standings.json`)).json();
+    const days = (Date.now() - Date.parse(updated)) / 864e5;
+    if (days > 3) return { status: 'warn', detail: `standings are ${Math.round(days)} days old` };
+    return `${await page.locator('.yb-row').count()} PAX`;
+  });
+
   await check(S, 'AO schedule flyer loads', page, async () => {
     const res = await page.request.get(await page.$eval('#ao-flyer', (a) => a.href));
     if (!res.ok()) throw new Error(`flyer returned ${res.status()}`);

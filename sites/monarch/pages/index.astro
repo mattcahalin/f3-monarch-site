@@ -1,6 +1,7 @@
 ---
 import Base from '@shared/layouts/Base.astro';
 import AoMapModal from '@shared/components/f3/AoMapModal.astro';
+import YetiBoard from '../components/YetiBoard.astro';
 import AoSchedule from '@shared/components/f3/AoSchedule.astro';
 import { AOS, DAYS, DAY_NAMES, TYPES, mapUrl, timesText } from '../data/aos.mjs';
 // What the map and distance finder scripts need from the AO list
@@ -175,6 +176,8 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
     </div>
   </div>
 </section>
+
+<YetiBoard />
 
 <!-- AO / SCHEDULE -->
 <section id="aos" class="border-b" style="background:#e8f4f8; border-color:#a8c8e8;">

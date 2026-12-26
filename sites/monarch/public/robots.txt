@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /data/yeti-standings.json
 
 Sitemap: https://f3-monarchstl.com/sitemap.xml
