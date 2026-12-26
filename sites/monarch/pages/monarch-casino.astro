@@ -834,12 +834,12 @@ import Base from '@shared/layouts/Base.astro';
   const CUSTOM_LABEL = 'Custom (type your own)…';
   const MAX_CUSTOM = 40;
   const customText = (key, st = S) => String((st.custom && st.custom[key]) || '').trim().slice(0, MAX_CUSTOM);
-  // Suit choices: the non-travel exercises in the PAX Library glossary (sections 4-7), plus Player's Choice.
+  // Suit choices: the non-travel exercises in the PAX Library glossary (sections 4-7), plus Blockees and Player's Choice.
   const SUIT_EXERCISES = [
     ['Upper Body', ['Carolina Dry Docks', 'Derkins', 'Diamond Merkins', 'Hand-Release Merkins', 'Incline Merkins', 'Merkins', 'Peter Parkers', 'Ranger Merkins', 'Werkins']],
     ['Core', ['American Hammers', 'BBSUs', 'Flutter Kicks', 'Freddy Mercurys', 'Hello Dollys', 'LBCs', 'Plankorama', 'Protractors', 'Rosalitas']],
     ['Lower Body', ['Air Squats', 'Al Gores', 'Bobby Hurleys', 'Bonnie Blairs', 'Hillbillies', 'Imperial Stormtroopers', 'Monkey Humpers']],
-    ['Full Body', ['Burpees', 'Groiners', 'Side Straddle Hops', 'Smurf Jacks']],
+    ['Full Body', ['Blockees', 'Burpees', 'Groiners', 'Side Straddle Hops', 'Smurf Jacks']],
   ];
   // Joker / Whammy choices: the travels already on the site (PAX Library glossary + Burpee Timebomb), plus Run a Lap, Player's Choice and Random.
   const TRAVELS = ['Bear Crawl', 'Crab Walk', 'Gorilla Walk', 'Lunge Walk', 'Murder Bunnies', 'Farmer Carry', 'Rifle Carry', 'Burpee Broad Jumps',
@@ -1819,7 +1819,7 @@ import Base from '@shared/layouts/Base.astro';
     ];
     const HOW = new Map(HOLDS.flatMap(([, list]) => list).map(([name, term, how]) => [name, { name, term, how }]));
     const DEF = {
-      ex: { 4: 'Burpees', 5: 'BBSUs', 6: 'Merkins', 8: 'Air Squats', 9: 'Flutter Kicks', 10: 'Side Straddle Hops', nat: 'Bonnie Blairs', craps: 'Burpees', seven: 'Burpees' },
+      ex: { 4: 'Blockees', 5: 'BBSUs', 6: 'Merkins', 8: 'Bobby Hurleys', 9: 'Bonnie Blairs', 10: PLAYERS_CHOICE, nat: 'Burpees', craps: 'Burpees', seven: 'Burpees' },
       custom: {}, per: 1, holdEx: 'Plank', secs: 2, crapsReps: 10, sevenReps: 10, sound: true, speak: true,
     };
     const KEYS = Object.keys(DEF.ex);
@@ -1843,9 +1843,9 @@ import Base from '@shared/layouts/Base.astro';
     })();
     const save = () => write(SKEY, st);
     // Random draws a new one each time it comes up, never the same one twice in a row. Player's Choice is left out,
-    // and so are the holds that need a wall or a bar.
+    // and so are Blockees (they need a coupon) and the holds that need a wall or a bar.
     const pick = (list, not) => { const l = list.filter((x) => x !== not); return l[Math.floor(Math.random() * l.length)]; };
-    const ANY_EXERCISE = SUIT_EXERCISES.flatMap(([, list]) => list);
+    const ANY_EXERCISE = SUIT_EXERCISES.flatMap(([, list]) => list).filter((x) => x !== 'Blockees');
     const ANY_HOLD = HOLDS.filter(([group]) => group !== GEAR).flatMap(([, list]) => list.map(([name]) => name));
     const exOf = (k) => {
       if (st.ex[k] === RANDOM) return pick(ANY_EXERCISE, (g.log.filter((l) => l.reps).pop() || {}).ex);
