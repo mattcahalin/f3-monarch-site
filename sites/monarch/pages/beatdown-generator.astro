@@ -34,9 +34,9 @@ import Base from '@shared/layouts/Base.astro';
   .bd-body ul { list-style: disc; padding-left: 1.25rem; }
   .bd-body ol { list-style: decimal; padding-left: 1.25rem; }
   .bd-body li + li { margin-top: 0.15rem; }
-  .bd-body a { color: var(--blue-mid); text-decoration: underline; }
+  .bd-body a { color: var(--muted); text-decoration: underline; }
   .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--off-white); color: var(--navy-mid); border: 1px solid var(--blue-ice); }
-  .from { font-size: 12px; color: var(--blue-mid); }
+  .from { font-size: 12px; color: var(--muted); }
   .spinner { width: 22px; height: 22px; border-radius: 999px; border: 3px solid var(--blue-ice); border-top-color: var(--navy-mid); animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   #result { animation: rise 0.25s ease; scroll-margin-top: 90px; }
@@ -133,14 +133,14 @@ import Base from '@shared/layouts/Base.astro';
         ${mins ? `<span class="chip">~${mins} min</span>` : ''}
       </div>
       ${part.from ? `<p class="from mt-1">from &ldquo;${title(part.from)}&rdquo;${part.q ? ` &middot; Q: ${esc(part.q)}` : ''}</p>` : ''}
-      <div class="bd-body mt-2">${body || '<p style="color:#5b8db8;">Not recorded in this beatdown.</p>'}</div>
+      <div class="bd-body mt-2">${body || '<p style="color:#3d6a94;">Not recorded in this beatdown.</p>'}</div>
     </div>`;
   }
 
   function render(w) {
     const m = w.minutes;
     let html = `<article id="result" class="rounded-lg p-6 md:p-8 shadow-sm" style="background:#ffffff; border:1px solid #a8c8e8;">
-      <p class="text-xs font-bold uppercase tracking-wide" style="color:#5b8db8;">${esc(MODES[w.mode])}${w.format ? ' &middot; ' + esc(w.format) : ''}</p>
+      <p class="text-xs font-bold uppercase tracking-wide" style="color:#3d6a94;">${esc(MODES[w.mode])}${w.format ? ' &middot; ' + esc(w.format) : ''}</p>
       <h2 class="font-display font-black text-2xl md:text-3xl mt-1 ${w.q ? 'mb-1' : 'mb-4'}" style="color:#0d1b2a;">${title(w.title)}</h2>
       ${w.q ? `<p class="mb-4 font-semibold" style="color:#1a3a5c;">Q: ${esc(w.q)}</p>` : ''}`;
     if (m) {
@@ -162,7 +162,7 @@ import Base from '@shared/layouts/Base.astro';
         <button type="button" id="copy" class="font-semibold px-5 py-2 rounded btn-ghost">Copy for Slack</button>
         <button type="button" id="share" class="font-semibold px-5 py-2 rounded btn-ghost">Copy Link</button>
         <button type="button" id="pdf" class="font-semibold px-5 py-2 rounded btn-ghost">Download PDF</button>
-        <span id="copied" class="self-center text-sm font-semibold" style="color:#5b8db8;"></span>
+        <span id="copied" class="self-center text-sm font-semibold" style="color:#3d6a94;"></span>
       </div></article>`;
     $('#out').innerHTML = html;
     $('#again').onclick = () => go();

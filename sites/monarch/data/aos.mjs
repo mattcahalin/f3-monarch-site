@@ -1,6 +1,6 @@
 // Monarch AO schedule: the one place to edit when an AO, time or location changes.
 // The home page's schedule, map pins, distance finder and contact-form list are all built from it.
-// Source: the region schedule flyer (public/images/monarch-schedule-qr-4.jpg). Same format as sites/spirit/data/aos.mjs.
+// Source: the region schedule flyer (public/images/monarch-schedule-qr-5.jpg). Same format as sites/spirit/data/aos.mjs.
 //
 // coords: [lat, lng] for the map pin, directions and drive times.
 // map: the illustrated AO map the "Explore AO" links open (leave out to hide the link).
@@ -38,7 +38,7 @@ export const AOS = [
     map: map('the-way'), days: { Mon: at('5:30–6:15'), Wed: at('5:30–6:15'), Fri: at('5:15–6:00') } },
   { name: 'Diamond Dawn', emoji: '💎', location: 'Wildwood Middle School (Wildwood)', coords: [38.5839, -90.6611], type: 'blackdiamond',
     map: map('diamond-dawn'), days: { Wed: at('5:00–6:00') } },
-  { name: 'Iron Ladle', emoji: '🍲', location: 'Selvidge Middle School', coords: [38.5861, -90.5578], type: 'bootcamp',
+  { name: 'Iron Ladle', emoji: '🍲', location: 'Selvidge Middle School (Ballwin)', coords: [38.5861, -90.5578], type: 'bootcamp',
     map: map('iron-ladle'), days: { Mon: at('5:15–6:00'), Fri: at('5:15–6:00') } },
 ];
 

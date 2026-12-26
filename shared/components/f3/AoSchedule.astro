@@ -30,8 +30,8 @@ const badgeStyle = (t) => (t.color ? `--badge:${t.color};` : undefined);
             </td>
             <td class="px-3 py-3 align-top">
               <a href={mapUrl(ao)} target="_blank" rel="noopener" class="ao-map-link">{ao.location}</a>
-              {ao.map && <a class="ao-explore block mt-1" href={ao.map} data-ao-map={ao.name} aria-label={`Explore AO: ${ao.name}`}>Explore AO</a>}
-              {ao.cal && <button type="button" class="ao-explore block mt-1" data-cal={ao.cal} aria-label={`Add ${ao.name} to your calendar`}>Add to calendar</button>}
+              {ao.map && <a class="ao-explore !block mt-1" href={ao.map} data-ao-map={ao.name} aria-label={`Explore AO: ${ao.name}`}>Explore AO</a>}
+              {ao.cal && <button type="button" class="ao-explore !block mt-1" data-cal={ao.cal} aria-label={`Add ${ao.name} to your calendar`}>Add to calendar</button>}
             </td>
             {days.map((d) => (
               <td class="px-2 py-3 text-center align-top whitespace-nowrap">

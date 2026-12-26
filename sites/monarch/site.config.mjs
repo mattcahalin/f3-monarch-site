@@ -14,6 +14,7 @@ export default {
     dark: '#0d1b2a',        // footer, darkest backgrounds
     primary: '#1a3a5c',     // header bar, headings
     accent: '#5b8db8',      // header underline, buttons
+    onAccent: '#0d1b2a',    // text on accent-coloured buttons (light text is too hard to read there)
     accentLight: '#a8c8e8', // nav links
     muted: '#3d6a94',       // small text on light backgrounds
     light: '#e8f4f8',       // text on dark, card backgrounds

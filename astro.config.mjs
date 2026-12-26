@@ -7,6 +7,7 @@
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
+import tailwind from 'tailwindcss';
 import cacheTags from './shared/integrations/cache-tags.mjs';
 
 const REGION = process.env.REGION || 'monarch';
@@ -26,6 +27,8 @@ export default defineConfig({
   compressHTML: false,
   integrations: [cacheTags()],
   vite: {
+    // Tailwind: builds shared/styles/tailwind.css from the class names used in this region's files.
+    css: { postcss: { plugins: [tailwind({ content: ['./shared/**/*.{astro,js,mjs}', `${siteDir}/{pages,components,data}/**/*.{astro,js,mjs}`, `${siteDir}/public/js/**/*.js`, `${siteDir}/site.config.mjs`] })] } },
     resolve: {
       alias: {
         '@shared': abs('./shared'),

@@ -619,7 +619,7 @@ async function main() {
         homeExtras = await o.page.evaluate(async () => {
           await document.fonts.ready;
           return {
-            tailwind: typeof window.tailwind !== 'undefined' && getComputedStyle(document.body).margin === '0px',
+            styles: getComputedStyle(document.body).margin === '0px' && getComputedStyle(document.querySelector('.max-w-6xl')).maxWidth === '1152px',
             fonts: ['Oswald', 'Inter'].every((f) => [...document.fonts].some((ff) => ff.family.replace(/["']/g, '') === f && ff.status === 'loaded')),
             analytics: typeof window.gtag === 'function' && !!window.google_tag_manager,
             nav: [...document.querySelectorAll('header a[href]')].map((a) => a.href.split('#')[0]),
@@ -681,7 +681,7 @@ async function main() {
   });
 
   if (homeExtras) {
-    add('site', 'Tailwind styles load', homeExtras.tailwind ? 'pass' : 'fail', homeExtras.tailwind ? 'ok' : 'cdn.tailwindcss.com did not load: pages are unstyled');
+    add('site', 'Page styles load', homeExtras.styles ? 'pass' : 'fail', homeExtras.styles ? 'ok' : 'Tailwind styles are missing from the page: pages are unstyled');
     add('site', 'Google Fonts and Analytics load', homeExtras.fonts && homeExtras.analytics ? 'pass' : 'warn',
       [homeExtras.fonts ? '' : 'fonts missing', homeExtras.analytics ? '' : 'analytics not loading'].filter(Boolean).join(', ') || 'ok');
   }

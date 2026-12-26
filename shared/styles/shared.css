@@ -18,7 +18,7 @@
 
   .dropdown-item + .dropdown-item { border-top: 1px solid rgba(168,200,232,0.15); }
 
-  .btn-primary { background: var(--accent); color: var(--light); }
+  .btn-primary { background: var(--accent); color: var(--on-accent, var(--light)); }
 
   .btn-primary:hover { background: var(--accent-light); color: var(--dark); }
 

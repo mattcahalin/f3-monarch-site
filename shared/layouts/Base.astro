@@ -7,6 +7,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import site from '@site';
 import sharedCss from '../styles/shared.css?raw';
+import tailwindCss from '../styles/tailwind.css?inline';   // only the classes this region uses (astro.config.mjs)
 const { home = false, active } = Astro.props;
 const p = site.palette;
 const legacy = site.legacyColorNames ? `
@@ -20,7 +21,8 @@ const rootCss = `
     --dark:         ${p.dark};
     --primary:      ${p.primary};
     --accent:       ${p.accent};
-    --accent-light: ${p.accentLight};
+    --accent-light: ${p.accentLight};${p.onAccent ? `
+    --on-accent:    ${p.onAccent};` : ''}
     --muted:        ${p.muted || p.accent};
     --light:        ${p.light};
     --page-bg:      ${p.pageBg};
@@ -50,10 +52,10 @@ const fonts = site.fontsHref || 'https://fonts.googleapis.com/css2?family=Oswald
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href={fonts} rel="stylesheet">
-<script is:inline src="https://cdn.tailwindcss.com"></script>
 <slot name="libs" />
 <style is:inline set:html={rootCss + '\n' + sharedCss}></style>
 <slot name="style" />
+<style is:inline set:html={tailwindCss}></style>
 </head>
 <body style="background:var(--page-bg); color:var(--page-text);">
 
