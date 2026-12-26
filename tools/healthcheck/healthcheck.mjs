@@ -34,6 +34,7 @@ const SECTIONS = [
   ['site', '🌐 Site-wide'],
   ['home', '🏠 Home'],
   ['newhere', '👋 New Here'],
+  ['events', '🗓️ Events'],
   ['botd', '📅 Beatdown of the Day'],
   ['gallery', '📸 Gallery'],
   ['library', '📚 PAX Library'],
@@ -47,6 +48,7 @@ const SECTIONS = [
 const PAGES = [
   { section: 'home', name: 'Home', url: `${BASE}/` },
   { section: 'newhere', name: 'New Here', url: `${BASE}/new-here.html` },
+  { section: 'events', name: 'Events', url: `${BASE}/events.html` },
   { section: 'botd', name: 'Beatdown of the Day', url: `${BASE}/beatdown-of-the-day.html` },
   { section: 'gallery', name: 'Gallery', url: `${BASE}/gallery.html` },
   { section: 'library', name: 'PAX Library', url: `${BASE}/pax-library.html` },
@@ -356,6 +358,22 @@ async function checkNewHere(page) {
   });
 }
 
+async function checkEvents(page) {
+  await check('events', 'Events page shows only current events, with a working calendar feed', page, async () => {
+    await page.waitForSelector('html[data-events-ready]', { timeout: 10000 });
+    const r = await page.evaluate(async () => {
+      const now = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Chicago', dateStyle: 'short', timeStyle: 'short' }).format(new Date()).replace(' ', 'T');
+      const shown = [...document.querySelectorAll('[data-over]')].filter((e) => e.offsetParent);
+      const res = await fetch('calendar/events.ics', { cache: 'no-store' });
+      return { shown: shown.length, old: shown.filter((e) => e.dataset.over <= now).length, empty: !!document.getElementById('ev-none')?.offsetParent, ics: res.ok && (await res.text()).includes('BEGIN:VCALENDAR') };
+    });
+    if (r.old) throw new Error(`${r.old} past events are still showing`);
+    if (!r.ics) throw new Error('calendar/events.ics is missing');
+    if (!r.shown && !r.empty) throw new Error('no events and no message');
+    return r.shown ? `${r.shown} listed` : 'nothing scheduled: add events in events.mjs';
+  });
+}
+
 async function checkBotd(page) {
   await check('botd', "Today's beatdown loads with all three parts and a demo", page, async () => {
     await page.waitForSelector('#bd-content:not([hidden])', { timeout: 10000 });
@@ -503,7 +521,7 @@ async function checkYeti(page) {
 }
 
 const FEATURE_CHECKS = {
-  home: checkHome, newhere: checkNewHere, botd: checkBotd, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
+  home: checkHome, newhere: checkNewHere, events: checkEvents, botd: checkBotd, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
   generator: checkGenerator, timebomb: checkTimebomb, casino: checkCasino, yeti: checkYeti,
 };
 

@@ -3,6 +3,8 @@ import Base from '@shared/layouts/Base.astro';
 import AoMapModal from '@shared/components/f3/AoMapModal.astro';
 import CalendarModal from '../components/CalendarModal.astro';
 import YetiBoard from '../components/YetiBoard.astro';
+import EventsTeaser from '../components/EventsTeaser.astro';
+import CorePrinciples from '@shared/components/f3/CorePrinciples.astro';
 import AoSchedule from '@shared/components/f3/AoSchedule.astro';
 import { AOS, DAYS, DAY_NAMES, TYPES, mapUrl, timesText } from '../data/aos.mjs';
 import { calendarId } from '../data/calendar.mjs';
@@ -158,6 +160,8 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
   </div>
 </section>
 
+<CorePrinciples />
+
 <!-- MONARCH BULLETIN
      To post a new bulletin, change: the image src/alt, the headline, the blurb,
      and the link (both href="..." values, on the poster and the button). -->
@@ -180,6 +184,8 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
 </section>
 
 <YetiBoard />
+
+<EventsTeaser />
 
 <!-- AO / SCHEDULE -->
 <section id="aos" class="border-b" style="background:#e8f4f8; border-color:#a8c8e8;">

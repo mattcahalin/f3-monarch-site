@@ -4,7 +4,7 @@
 import { AOS, DAYS, TYPES, mapUrl } from './aos.mjs';
 
 const SITE = 'https://f3-monarchstl.com';
-const TZ = 'America/Chicago';
+export const TZ = 'America/Chicago';
 const CODE = { Mon: 'MO', Tue: 'TU', Wed: 'WE', Thu: 'TH', Fri: 'FR', Sat: 'SA', Sun: 'SU' };
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -88,4 +88,14 @@ export function icsText(cal, { events = cal.events, once, now = new Date() } = {
   }
   lines.push('END:VCALENDAR');
   return lines.map(fold).join('\r\n') + '\r\n';
+}
+
+// A calendar file of one-off events, used by events.mjs. name: set for the feed people subscribe to.
+export function eventFile(events, name, now = new Date()) {
+  const stamp = now.toISOString().replace(/[-:]|\.\d+/g, '');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//F3 Monarch STL//Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    ...(name ? [`X-WR-CALNAME:${esc(name)}`, `X-WR-TIMEZONE:${TZ}`, 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H'] : []), ...ZONE,
+    ...events.flatMap((e) => ['BEGIN:VEVENT', `UID:${e.uid}`, `DTSTAMP:${stamp}`, `DTSTART${e.start}`, `DTEND${e.end}`, `TRANSP:${e.busy ? 'OPAQUE' : 'TRANSPARENT'}`,
+      `SUMMARY:${esc(e.title)}`, ...(e.location ? [`LOCATION:${esc(e.location)}`] : []), `DESCRIPTION:${esc(e.details)}`, `URL:${SITE}/events.html`, 'END:VEVENT']),
+    'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
 }

@@ -1,0 +1,9 @@
+---
+// Centered section title + optional subtitle, in the style of Monarch's home page sections.
+const { title, subtitle, dark = false } = Astro.props;
+---
+<div class="text-center mb-12">
+  <h2 class="font-display font-black text-3xl md:text-4xl" style={`color:${dark ? 'var(--light)' : 'var(--dark)'};`}>{title}</h2>
+  {subtitle && <p class="mt-3 max-w-xl mx-auto" style={`color:${dark ? 'var(--accent-light)' : 'var(--muted)'};`} set:html={subtitle}></p>}
+  <slot />
+</div>
