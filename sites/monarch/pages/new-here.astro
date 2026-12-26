@@ -1,0 +1,20 @@
+---
+// The first-timer page is shared by every region; the AO list comes from ../data/aos.mjs.
+import NewHerePage from '@shared/pages/NewHerePage.astro';
+
+const kinds = [
+  ['bootcamp', 'The classic F3 workout and the best first stop. Bodyweight work, a little running, and every man goes at his own pace.'],
+  ['rucking', 'A brisk walk with a weighted backpack. Easy on the knees and great for conversation.'],
+  ['running', 'A group run. A good pick if you already run a few miles.'],
+  ['blackdiamond', 'A longer, tougher workout. Get a few Bootcamps in first.'],
+];
+---
+<NewHerePage
+  towns="Chesterfield, Wildwood and Ballwin"
+  startNote="Some start at 5:15, and each Q runs his a little differently."
+  kinds={kinds}
+  photos={{
+    top: { src: 'images/starfish/IMG_5799.JPG', alt: 'A group of men standing in a circle on a grass field at dawn' },
+    side: { src: 'images/starfish/IMG_5754.JPG', alt: 'Men working out with cinder blocks on a field before sunrise' },
+  }}
+/>

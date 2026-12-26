@@ -8,3 +8,6 @@ tools/healthcheck/out/
 node_modules/
 dist/
 .astro/
+
+# Yeti leaderboard snapshot, fetched at build time
+sites/*/public/data/yeti-standings.json

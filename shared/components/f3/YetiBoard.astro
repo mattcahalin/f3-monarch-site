@@ -1,0 +1,86 @@
+---
+// Yeti Challenge leaderboard for the home page. Data: tools/yeti/fetch-standings.mjs.
+// Shows nothing if there is no snapshot, or two weeks after the season ends.
+// Names are loaded by the browser, not written into the page, because the Yeti site asks
+// search engines not to list its standings (see also robots.txt).
+import fs from 'node:fs';
+import path from 'node:path';
+import site from '@site';
+const file = path.resolve(`sites/${process.env.REGION || 'monarch'}/public/data/yeti-standings.json`);
+let d = null;
+try { d = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* no snapshot */ }
+if (d && Date.now() > Date.parse(d.season.end) + 15 * 864e5) d = null;
+const updated = d && new Date(d.updated).toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const best = d && Math.max(...d.regions.map((r) => r.perMan), 0.1);
+---
+{d && (
+<section id="yeti-board" class="yb" style={`--yb-bg:${site.yeti.bg}; --yb-line:${site.yeti.line};`}>
+  <div class="max-w-5xl mx-auto px-4 pb-16 md:pb-20">
+    <h2 class="font-display font-bold text-3xl md:text-4xl" style="color:#F8FAFC;">Yeti Challenge leaderboard</h2>
+    <p class="mt-2" style="color:var(--accent-light);">The percentage is how close each man is to earning his Yeti. Updated {updated}. Season ends {new Date(`${d.season.end}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}.</p>
+    <div class="mt-8 grid lg:grid-cols-[1.6fr_1fr] gap-10 lg:gap-14">
+      <div>
+        <div class="yb-tabs" role="group" aria-label="Which PAX to show">
+          <button type="button" data-list="home" aria-pressed="true">{site.yeti.label}</button>
+          <button type="button" data-list="all" aria-pressed="false">All regions</button>
+        </div>
+        <ol id="yb-list" class="mt-4" style={`min-height:${d.home.length * 65}px;`} aria-live="polite"></ol>
+        <a href="https://yeti.f3-monarchstl.com/dashboard" class="inline-block mt-4 py-3 font-bold underline" style="color:#BAE6FD; text-underline-offset:4px;">See full standings and find your name</a>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg" style="color:#F8FAFC;">Region vs. region</h3>
+        <p class="mt-1 text-sm" style="color:var(--accent-light);">Workout posts per man, so bigger regions don't get a head start.</p>
+        <ul class="mt-5 space-y-5">
+          {d.regions.map((r) => (
+            <li>
+              <div class="flex justify-between items-baseline gap-3"><span class="font-bold" style="color:#F8FAFC;">{r.name}</span><span class="font-display font-bold text-xl" style="color:#BAE6FD;">{r.perMan.toFixed(1)}</span></div>
+              <div class="yb-bar mt-1"><i style={`width:${(100 * r.perMan) / best}%`}></i></div>
+              <p class="mt-1 text-sm" style="color:var(--accent-light);">{r.posts.toLocaleString('en-US')} posts by {r.pax} men</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<style is:inline>
+  .bulletin:has(+ .yb) { border-bottom: 0; }
+  .yb { position: relative; margin-top: -1px; background: var(--yb-bg); border-bottom: 1px solid var(--primary); }
+  .yb-tabs { display: inline-flex; border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; }
+  .yb-tabs button { min-height: 44px; padding: 0 20px; font-weight: 700; color: var(--soft); }
+  .yb-tabs button[aria-pressed="true"] { background: #BAE6FD; color: var(--dark); }
+  .yb button:focus-visible, .yb a:focus-visible { outline: 3px solid #7DD3FC; outline-offset: 2px; }
+  .yb-row { display: grid; grid-template-columns: 2.25rem 1fr auto; gap: 0 .75rem; align-items: center; min-height: 65px; padding: 8px 0; border-top: 1px solid var(--yb-line); }
+  .yb-row:first-child { border-top: 0; }
+  .yb-rank { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.5rem; color: #7DD3FC; }
+  .yb-name { font-weight: 700; color: #F8FAFC; overflow-wrap: anywhere; }
+  .yb-sub { font-size: .875rem; color: var(--accent-light); }
+  .yb-pct { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.25rem; color: #F8FAFC; text-align: right; }
+  .yb-bar { height: 6px; border-radius: 3px; background: var(--yb-line); overflow: hidden; }
+  .yb-bar i { display: block; height: 100%; border-radius: 3px; background: #7DD3FC; }
+</style>
+<script is:inline>
+  (function () {
+    const list = document.getElementById('yb-list'), btns = document.querySelectorAll('.yb-tabs button');
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const regionName = {};
+    function show(data, which) {
+      btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.list === which));
+      list.replaceChildren(...data[which].map((m) => {
+        const li = el('li', 'yb-row'), mid = el('div'), bar = el('div', 'yb-bar mt-1'), fill = el('i');
+        const goal = m.stage === 'yeti' ? '' : m.stage === 'beast' ? 'Yeti earned, on to Beast Mode. ' : 'Beast Mode complete. ';
+        fill.style.width = `${m.pct}%`; bar.append(fill);
+        mid.append(el('div', 'yb-name', m.name),
+          el('div', 'yb-sub', `${goal}${which === 'all' ? `${regionName[m.region] || m.region}, ` : ''}${m.posts} post${m.posts === 1 ? '' : 's'} at ${m.aos} AO${m.aos === 1 ? '' : 's'}`), bar);
+        li.append(el('span', 'yb-rank', m.rank), mid, el('span', 'yb-pct', `${m.pct}%`));
+        return li;
+      }));
+    }
+    fetch('data/yeti-standings.json?v=00000000').then((r) => { if (!r.ok) throw 0; return r.json(); }).then((data) => {
+      data.regions.forEach((r) => { regionName[r.id] = r.name; });
+      btns.forEach((b) => b.addEventListener('click', () => show(data, b.dataset.list)));
+      show(data, 'home');
+    }).catch(() => { const li = el('li', 'yb-sub', "The standings didn't load. Use the link below to see them on the Yeti site."); list.replaceChildren(li); });
+  })();
+</script>
+)}

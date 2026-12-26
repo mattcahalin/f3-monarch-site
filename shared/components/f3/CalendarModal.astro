@@ -1,0 +1,68 @@
+---
+// "Add to calendar" pop-up. Put <CalendarModal /> once on a page, then use buttons like
+//   <button type="button" data-cal="the-stable">                    every workout at that AO
+//   <button type="button" data-cal="the-stable" data-cal-day="Tue">  just the next Tuesday
+// Add data-cal-time="6:30–7:15 AM" when an AO has two sessions that day and only one is wanted.
+---
+<dialog id="cal-dlg" aria-labelledby="cal-h">
+  <div class="cal-top"><h2 id="cal-h" class="font-display font-bold text-2xl"></h2><button type="button" id="cal-close" aria-label="Close">&times;</button></div>
+  <p id="cal-when"></p>
+  <div id="cal-opts"></div>
+</dialog>
+<style is:global>
+  #cal-dlg { width: min(92vw, 440px); margin: auto; padding: 20px 24px 24px; border: 0; border-radius: 10px; color: var(--primary); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  #cal-dlg::backdrop { background: color-mix(in srgb, var(--dark) 70%, transparent); }
+  .cal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; color: var(--dark); }
+  #cal-h { padding-top: 6px; }
+  #cal-close { flex: none; width: 44px; height: 44px; margin: 0 -12px 0 0; font-size: 1.7rem; line-height: 1; }
+  #cal-when { white-space: pre-line; }
+  .cal-opt { display: block; margin-top: 12px; padding: 12px 16px; border: 1px solid var(--accent); border-radius: 8px; }
+  .cal-opt:hover { background: var(--light); border-color: var(--primary); }
+  .cal-opt b { display: block; color: var(--dark); }
+  .cal-opt span { font-size: .875rem; }
+  #cal-dlg :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+<script>
+  import { CALENDARS, googleUrl, icsText, nextDate } from '@shared/lib/calendar.mjs';
+  const $ = (id) => document.getElementById(id);
+  const dlg = $('cal-dlg');
+
+  function option(title, note, href, attrs = {}) {
+    const a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span');
+    a.className = 'cal-opt'; a.href = href; Object.assign(a, attrs);
+    b.textContent = title; s.textContent = note; a.append(b, s);
+    a.addEventListener('click', () => setTimeout(() => dlg.close(), 300));
+    return a;
+  }
+  const named = (ev) => (ev.label ? `${ev.label} ${ev.time}` : ev.time);
+  const newTab = { target: '_blank', rel: 'noopener' };
+
+  let fileUrl = null;
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-cal]');
+    if (!btn) return;
+    const cal = CALENDARS.find((c) => c.id === btn.dataset.cal), once = btn.dataset.calDay;
+    if (fileUrl) { URL.revokeObjectURL(fileUrl); fileUrl = null; }
+    $('cal-h').textContent = `Add ${cal.name} to your calendar`;
+    if (once) {
+      const evs = cal.events.filter((x) => x.days.includes(once) && (!btn.dataset.calTime || x.time === btn.dataset.calTime)), d = nextDate([once], evs[0].start);
+      const day = new Date(Date.UTC(d.slice(0, 4), d.slice(4, 6) - 1, d.slice(6))).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
+      $('cal-when').textContent = `${day}, ${evs.map(named).join(', ')}`;
+      fileUrl = URL.createObjectURL(new Blob([icsText(cal, { events: evs, once })], { type: 'text/calendar;charset=utf-8' }));
+      $('cal-opts').replaceChildren(
+        ...evs.map((ev) => option(evs.length > 1 ? `Google Calendar: ${named(ev)}` : 'Google Calendar', 'Opens Google with the workout filled in. Tap Save.', googleUrl(cal, ev, { once }), newTab)),
+        option('iPhone, Outlook or other', evs.length > 1 ? 'Opens a calendar file with this one morning.' : 'Opens a calendar file with this one workout.', fileUrl, { download: `f3-${cal.id}.ics` }));
+    } else {
+      const ics = `${location.origin}/calendar/${cal.id}.ics`;
+      $('cal-when').textContent = cal.events.map((ev) => `${ev.days.join(', ')} ${named(ev)}`).join('\n');
+      $('cal-opts').replaceChildren(
+        option('iPhone or Mac', 'Subscribes to this AO. Time changes show up on their own.', ics.replace(/^https?:/, 'webcal:')),
+        ...cal.events.map((ev) => option(cal.events.length > 1 ? `Google Calendar: ${ev.days.join(', ')}${ev.label ? ` ${ev.label}` : ''}` : 'Google Calendar',
+          cal.events.length > 1 ? `The ${ev.time} workout, every week. Tap Save.` : 'Opens Google with the weekly workout filled in. Tap Save.', googleUrl(cal, ev), newTab)),
+        option('Outlook or other', "Downloads a calendar file. It won't update if times change.", ics, { download: `f3-${cal.id}.ics` }));
+    }
+    dlg.showModal();
+  });
+  $('cal-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>

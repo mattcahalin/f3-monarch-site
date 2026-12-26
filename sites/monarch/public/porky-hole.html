@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Porky Hole | F3 Monarch STL</title>
+<meta name="description" content="Poke the hole in the fence. Boop the pig. Giggle. A one-button game from F3 Monarch STL.">
+<link rel="canonical" href="https://f3-monarchstl.com/porky-hole.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Porky Hole | F3 Monarch STL">
+<meta property="og:description" content="Poke the hole in the fence. Boop the pig. Giggle. A one-button game from F3 Monarch STL.">
+<meta property="og:url" content="https://f3-monarchstl.com/porky-hole.html">
+<meta property="og:image" content="https://f3-monarchstl.com/images/apps/porky-hole-512.png">
+<meta property="og:site_name" content="F3 Monarch STL">
+<meta name="apple-mobile-web-app-title" content="Porky Hole">
+<script>
+// Same visitor count as the rest of the site, but only on the live site
+if(location.hostname==='f3-monarchstl.com'){
+ const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id=G-EPR8J7Z71X';document.head.append(t);
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-EPR8J7Z71X');
+}
+</script>
+<link rel="icon" href="images/apps/porky-hole-180.png"><link rel="apple-touch-icon" href="images/apps/porky-hole-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#2b1b4d;color:#fff;font:18px/1.3 "Titan One","Arial Rounded MT Bold",system-ui,sans-serif;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#scene{position:fixed;inset:0;width:100%;height:100%;overflow:visible}
+header{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px}
+h1{margin:0;font-weight:400;font-size:clamp(34px,8vw,60px);line-height:1;color:#ff9fbd;text-shadow:0 4px 0 #7c1f47}
+#count{margin:6px 0 0;font-size:18px;text-shadow:0 2px 0 #1a0f33}
+#mute{width:48px;height:48px;flex:none;border:0;border-radius:50%;background:#fff;color:#2b1b4d;cursor:pointer;padding:11px}
+#mute svg{display:block;width:100%}
+#mute[aria-pressed=true] .wave{display:none}#mute[aria-pressed=false] .off{display:none}
+footer{position:relative;margin-top:auto;padding:0 16px 24px;text-align:center}
+#line{min-height:1.4em;margin:0 0 12px;font-size:clamp(17px,4.6vw,24px);text-shadow:0 2px 0 #1a0f33,0 0 10px #1a0f33}
+#poke{font:inherit;font-size:clamp(28px,8vw,38px);color:#6d1539;background:#ff9fbd;border:0;border-radius:60px;padding:18px 48px 20px;box-shadow:0 9px 0 #b23a69,0 16px 26px #0007;cursor:pointer}
+#poke:active,#poke.down{transform:translateY(7px);box-shadow:0 2px 0 #b23a69,0 6px 12px #0007}
+.back{display:inline-block;padding:6px 0 12px;color:#fff;font-size:16px;text-decoration:none;text-shadow:0 2px 0 #1a0f33}
+.back:hover{text-decoration:underline}
+button:focus-visible,.back:focus-visible{outline:4px solid #fff;outline-offset:4px}
+</style></head><body>
+<svg id="scene" viewBox="0 150 800 800" role="img" aria-label="A bearded cartoon guy beside a chain-link fence with a hole in it">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1038"/><stop offset="1" stop-color="#6b3a7d"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".25" stop-color="#ffb14a" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>
+ <clipPath id="cBack"><rect x="-900" y="-900" width="1111" height="2800"/></clipPath>
+ <clipPath id="cFront"><rect x="210" y="-900" width="1400" height="2800"/></clipPath>
+</defs>
+<rect x="-1500" y="-1200" width="3800" height="1760" fill="url(#sky)"/>
+<g id="stars" fill="#fff"></g>
+<circle cx="330" cy="250" r="44" fill="#fff0c4"/><g fill="#ead9a4"><circle cx="316" cy="238" r="9"/><circle cx="346" cy="262" r="12"/></g>
+<path d="M-1500 560V450H-60V400H190V450H330V430H560V560Z" fill="#3a2150"/>
+<g fill="#ffd98a"><rect x="60" y="425" width="34" height="42"/><rect x="104" y="425" width="34" height="42"/><rect x="-200" y="475" width="34" height="34"/></g>
+<rect x="-1500" y="540" width="3800" height="1700" fill="#4b3a5c"/>
+<path d="M-1500 540H520L-1500 760Z" fill="#3f6b45"/>
+<g id="wall"></g>
+<circle cx="742" cy="300" r="190" fill="url(#glow)"/><rect x="728" y="286" width="30" height="24" rx="8" fill="#fff3cf"/>
+
+<g id="pig">
+ <ellipse cx="60" cy="800" rx="150" ry="170" fill="#e87fa3"/>
+ <path d="M-22 540Q-52 470-20 455Q30 470 40 520ZM92 520Q104 462 146 462Q160 500 128 556Z" fill="#e87fa3" stroke="#a83e67" stroke-width="5"/>
+ <ellipse cx="58" cy="600" rx="102" ry="94" fill="#ff9fbd" stroke="#a83e67" stroke-width="5"/>
+ <g id="pigEyes"><circle cx="40" cy="562" r="15" fill="#fff"/><circle cx="104" cy="560" r="14" fill="#fff"/><circle cx="46" cy="564" r="8" fill="#33152a"/><circle cx="109" cy="562" r="8" fill="#33152a"/></g>
+ <path id="pigWink" d="M25 566Q40 548 55 566M90 564Q104 546 118 564" fill="none" stroke="#33152a" stroke-width="7" stroke-linecap="round"/>
+ <path d="M52 648Q82 680 116 648" fill="#8b2348" stroke="#a83e67" stroke-width="5"/>
+ <g id="snout"><ellipse cx="88" cy="606" rx="42" ry="32" fill="#ff7fa8" stroke="#a83e67" stroke-width="5"/><ellipse cx="75" cy="606" rx="7" ry="11" fill="#8b2348"/><ellipse cx="102" cy="606" rx="7" ry="11" fill="#8b2348"/></g>
+</g>
+<g clip-path="url(#cBack)"><use href="#arm"/></g>
+<g id="fence" fill="none" stroke-linecap="round"></g>
+
+<g id="torso">
+ <path d="M640 705Q770 690 800 800L850 1010Q770 1040 760 1010Z" fill="#f0ae88"/>
+ <path d="M455 700Q520 628 610 628Q730 630 790 690Q830 740 842 850L765 872L772 2400H470L478 850Z" fill="#24345f" stroke="#121c3a" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M540 640Q605 700 680 638" fill="none" stroke="#121c3a" stroke-width="10"/>
+ <path id="arc" d="M528 806Q640 760 764 806" fill="none"/>
+ <g font-family="Titan One,Arial Rounded MT Bold,sans-serif" text-anchor="middle"><text font-size="58" fill="#d3213f" stroke="#fff" stroke-width="5" paint-order="stroke"><textPath href="#arc" startOffset="50%">PORKY</textPath></text>
+ <rect x="560" y="806" width="172" height="36" rx="16" fill="#fff"/><text x="646" y="833" font-size="25" fill="#24345f">OFFICIAL</text>
+ <rect x="534" y="848" width="224" height="44" rx="12" fill="#d3213f"/><text x="646" y="882" font-size="34" fill="#fff">POKER</text></g>
+</g>
+<g clip-path="url(#cFront)"><g id="arm">
+ <path id="fore" fill="none" stroke="#b56a48" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+ <path id="fore2" fill="none" stroke="#f5b892" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+ <path id="sleeve" fill="none" stroke="#121c3a" stroke-width="96" stroke-linecap="butt"/>
+ <path id="sleeve2" fill="none" stroke="#24345f" stroke-width="84" stroke-linecap="butt"/>
+ <circle id="cap" r="45" fill="#24345f"/>
+ <g id="hand" stroke="#b56a48" stroke-width="5" stroke-linejoin="round">
+  <path d="M160 -29H112Q80 -34 72 -15V26Q74 46 104 44L160 29Z" fill="#f5b892" stroke="none"/>
+  <path d="M160 -29H112Q98 -32 88 -20M160 29L104 44" fill="none"/>
+  <rect x="0" y="-22" width="104" height="30" rx="15" fill="#f5b892"/>
+  <path d="M4 -8Q4 -17 16 -17V-1Q5 0 4 -8Z" fill="#ffdcc6" stroke-width="2"/>
+  <rect x="66" y="6" width="54" height="22" rx="11" fill="#f5b892"/><rect x="72" y="26" width="48" height="20" rx="10" fill="#f5b892"/>
+  <path d="M132 -4Q104 -10 88 2Q80 14 94 16Q112 12 128 16" fill="#f5b892"/>
+  <g id="p-donut" class="prop"><ellipse cx="38" cy="-6" rx="17" ry="38" fill="#ff7fa8" stroke="#a83e67"/><path d="M34 -34L40 -30M44 -20L40 -14M30 8L36 14M42 16L38 22" stroke="#fff"/><path d="M38 -21H54V7H38Z" fill="#f5b892" stroke="none"/><path d="M38 -22H56M38 8H56"/></g>
+  <g id="p-hat" class="prop"><path d="M8 -21L30 -78L52 -21Z" fill="#ffd34d" stroke="#a8761a"/><path d="M18 -45H42M13 -32H47" stroke="#e8447a"/><circle cx="30" cy="-80" r="9" fill="#e8447a" stroke="none"/></g>
+  <g id="p-eyes" class="prop"><circle cx="16" cy="-24" r="14" fill="#fff" stroke="#33152a" stroke-width="3"/><circle cx="42" cy="-24" r="14" fill="#fff" stroke="#33152a" stroke-width="3"/><g id="goog" fill="#33152a" stroke="none"><circle cx="13" cy="-21" r="7"/><circle cx="39" cy="-21" r="7"/></g><path d="M12 -2Q26 8 40 -2" fill="none" stroke="#8b2348" stroke-width="4"/></g>
+  <g id="p-mud" class="prop"><path d="M-3 -6Q-2 -26 18 -25L46 -24Q38 -8 48 8L36 11Q36 32 28 32Q22 30 24 12L14 11Q-3 10 -3 -6Z" fill="#6b4226" stroke="#432512"/></g>
+ </g>
+</g></g>
+
+<g id="head">
+ <path d="M548 560H672V640Q610 690 548 640Z" fill="#dc936c"/>
+ <ellipse cx="724" cy="425" rx="24" ry="36" fill="#f0a27b" stroke="#b56a48" stroke-width="5"/>
+ <ellipse cx="482" cy="425" rx="15" ry="30" fill="#f0a27b" stroke="#b56a48" stroke-width="5"/>
+ <path d="M488 400Q478 262 606 258Q730 262 722 400Q722 560 604 564Q488 560 488 400Z" fill="#f7bb98"/>
+ <path d="M486 424Q482 470 490 520L484 536L498 556L496 576L514 592L516 612L536 622L544 642L564 644L578 660L598 654L616 664L632 652L652 654L662 638L682 632L688 612L704 602L704 580L718 562L714 542L726 522Q732 470 724 420Q716 424 712 452Q706 486 686 496Q664 486 646 478Q624 466 606 476Q586 466 564 478Q546 488 526 498Q504 486 498 452Q494 426 486 424Z" fill="#6a4029" stroke="#3f2415" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M508 540Q520 580 546 606M700 540Q688 582 664 608M566 612Q576 632 592 640M644 612Q634 634 618 642M604 606V632M530 566Q540 590 556 602M680 566Q670 590 654 604" fill="none" stroke="#935d3a" stroke-width="6" stroke-linecap="round"/>
+ <path d="M484 412Q470 350 484 304Q490 262 520 250L522 232L544 236L552 216L574 224L590 206L608 218L632 204L644 220L670 214L678 232L700 234L704 252Q734 276 736 326Q740 372 726 414Q716 392 714 358Q712 326 694 306Q672 290 640 296Q600 306 566 290Q532 288 514 310Q498 334 497 364Q496 392 484 412Z" fill="#7a4b2e" stroke="#3f2415" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M534 274Q548 244 578 236M572 278Q590 244 622 230M614 284Q638 250 664 240M658 280Q682 266 690 254M492 336Q492 310 504 290M724 350Q724 320 714 298" fill="none" stroke="#a87048" stroke-width="6" stroke-linecap="round"/>
+ <path d="M562 330Q606 322 650 330" fill="none" stroke="#e29d78" stroke-width="4" stroke-linecap="round"/>
+ <g id="blush" fill="#ff6f6f"><ellipse cx="532" cy="440" rx="29" ry="20"/><ellipse cx="680" cy="440" rx="29" ry="20"/></g>
+ <g id="brows" fill="none" stroke="#5e3822" stroke-width="13" stroke-linecap="round"><path d="M526 368Q546 350 578 362M634 362Q664 350 686 368"/></g>
+ <g id="open"><g fill="#fff" stroke="#8a4d33" stroke-width="4"><ellipse cx="550" cy="398" rx="19" ry="14"/><ellipse cx="660" cy="398" rx="19" ry="14"/></g><g id="pupils"><circle cx="550" cy="399" r="10" fill="#6f8ea0"/><circle cx="660" cy="399" r="10" fill="#6f8ea0"/><circle cx="550" cy="399" r="6" fill="#1d1a22"/><circle cx="660" cy="399" r="6" fill="#1d1a22"/><circle cx="554" cy="394" r="3" fill="#fff"/><circle cx="664" cy="394" r="3" fill="#fff"/></g></g>
+ <g fill="none" stroke="#3f2415" stroke-width="6" stroke-linecap="round"><path id="lids" d="M528 396Q550 376 573 394M637 394Q660 376 682 396"/></g><path d="M532 420Q550 428 568 419M642 419Q660 428 678 420M516 394L506 388M517 404L505 404M694 394L704 388M693 404L705 404" fill="none" stroke="#d48a66" stroke-width="4" stroke-linecap="round"/>
+ <path id="shut" d="M526 408Q550 376 574 408M636 408Q660 376 684 408" fill="none" stroke="#38200f" stroke-width="9" stroke-linecap="round"/>
+ <path d="M596 400Q590 430 580 442Q576 458 592 458Q606 468 620 458Q636 458 630 442" fill="#f3a985" stroke="#b56a48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <g id="mouth"><path id="lips" fill="#7a1f30" stroke="#38200f" stroke-width="5" stroke-linejoin="round"/><path id="tongue" fill="#f0708a"/><path id="teeth" fill="#fff"/></g>
+ <g id="tears" fill="#8fdcff"><path d="M508 412Q486 440 498 452Q514 454 508 412ZM700 412Q722 440 710 452Q694 454 700 412Z"/></g>
+</g>
+<g id="fx" font-family="Titan One,Arial Rounded MT Bold,sans-serif" text-anchor="middle" paint-order="stroke" stroke="#2b1b4d" stroke-width="10" stroke-linejoin="round"></g>
+</svg>
+<header><div><a class="back" href="pax-library.html#app-store">&larr; App Store</a><h1>Porky Hole</h1><p id="count">0 pokes</p></div>
+<button id="mute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9v6h4l5 4V5L7 9Z" fill="currentColor"/><path class="wave" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button></header>
+<footer><p id="line" aria-live="polite">There’s a hole. You know what to do.</p><button id="poke">Poke it!</button></footer>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick=a=>a[Math.random()*a.length|0],clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>x*x*(3-2*x);
+
+// ---------- Scenery ----------
+{let s='';for(let i=0;i<90;i++)s+=`<circle cx="${(i*397)%2600-900}" cy="${(i*211)%900-500}" r="${1.5+i%3}" opacity="${.4+i%5*.12}"/>`;$('stars').innerHTML=s}
+{ // brick wall, in perspective
+ const W=(d,y)=>`${(420+980/d).toFixed(1)} ${(520+(y-520)/d).toFixed(1)}`;
+ const quad=(a,b,t,u,f)=>`<path d="M${W(a,t)}L${W(b,t)}L${W(b,u)}L${W(a,u)}Z" fill="${f}"/>`;
+ let s=quad(.4,12,-1200,1000,'#8f3f35'),m='';
+ for(let y=-1200,r=0;y<1000;y+=44,r++){m+=`M${W(.4,y)}L${W(12,y)}`;for(let d=.5+(r%2)*.06;d<5;d+=.12*d)m+=`M${W(d,y)}L${W(d,y+44)}`}
+ s+=`<path d="${m}" stroke="#70302c" stroke-width="2.5" fill="none"/>`;
+ for(const [a,b] of [[.7,1.1],[1.5,2.3],[3,4.6]])for(const t of [-1000,-420]){s+=quad(a,b,t,t+380,'#ddc9b8');s+=quad(a*1.03,b*.97,t+18,t+362,t<-500&&a<1?'#ffe09a':'#392a55')}
+ $('wall').innerHTML=s}
+{ // chain-link fence with a torn hole centred on lattice point (10,12)
+ const P=(i,j)=>{const d=.5+i*.1;return[700-720/d,520+(40+j*48.5-520)/d]};
+ const inHole=(i,j)=>(i-10)**2+(j-12)**2<2.9,f=p=>p.map(n=>n.toFixed(1)).join(' ');
+ let s='';
+ for(let i=0;i<25;i++){let d='';
+  for(let j=0;j<=20;j++){if((i+j)%2)continue;
+   for(const k of [-1,1]){if(j+k<0||j+k>20)continue;
+    const a=P(i,j),b=P(i+1,j+k),A=inHole(i,j),B=inHole(i+1,j+k);
+    if(A&&B)continue;
+    if(A||B){const o=A?b:a,q=A?a:b,l=.42,x=o[0]+(q[0]-o[0])*l,y=o[1]+(q[1]-o[1])*l;d+=`M${f(o)}Q${f([x,y])} ${f([x+(o[0]<210?-13:13),y+(k>0?-9:9)])}`}
+    else d+=`M${f(a)}L${f(b)}`}}
+  const w=8.5/(.55+i*.1);s+=`<path d="${d}" stroke="#4a4560" stroke-width="${w+2.5}"/><path d="${d}" stroke="#c9cedd" stroke-width="${w}"/>`}
+ const T=P(0,0),U=P(25,0),B=P(0,20),C=P(25,20);
+ s+=`<path d="M${f(T)}L${f(U)}" stroke="#8c91a8" stroke-width="16"/><path d="M${f(B)}L${f(C)}" stroke="#8c91a8" stroke-width="9"/>`;
+ for(const i of [3,19]){const a=P(i,-.4),b=P(i,20.4);s+=`<path d="M${f(a)}L${f(b)}" stroke="#5b5d78" stroke-width="${22/(.5+i*.1)}"/><path d="M${f(a)}L${f(b)}" stroke="#a7abc0" stroke-width="${14/(.5+i*.1)}"/>`}
+ $('fence').innerHTML=s}
+
+// ---------- Sound (all synthesised) ----------
+let ac,out,muted=false;
+function audio(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C;const c=ac.createDynamicsCompressor();out=ac.createGain();out.connect(c).connect(ac.destination)}
+ if(ac.state==='suspended')ac.resume().catch(()=>{});out.gain.value=muted?0:.9;return true}
+let nb;const noise=()=>{if(!nb){nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const n=ac.createBufferSource();n.buffer=nb;n.loop=true;return n};
+function env(t,a,h,r,v){const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+a+h);g.gain.linearRampToValueAtTime(0,t+a+h+r);g.connect(out);return g}
+function filt(type,f,q,to,gain=1){const b=ac.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;const g=ac.createGain();g.gain.value=gain;b.connect(g).connect(to);return b}
+function syllable(t,f0,vowel,len,v){
+ const g=env(t+.03,.018,len*.45,len*.5,v),h=env(t,.012,.02,.05,v*.35),n=noise(),br=noise();
+ n.connect(filt('bandpass',vowel[1],1.2,h));n.start(t);n.stop(t+.1);
+ const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f0*1.13,t);o.frequency.exponentialRampToValueAtTime(f0*.86,t+len+.06);
+ vowel.forEach((f,i)=>o.connect(filt('bandpass',f,[5,9,10][i],g,[1.5,.9,.45][i])));
+ br.connect(filt('bandpass',vowel[1],2,g,.12));for(const s of [o,br]){s.start(t);s.stop(t+len+.12)}}
+const EE=[330,2200,2900],EH=[560,1750,2500],UH=[640,1200,2450];
+function giggle(big){const t=ac.currentTime+.14,n=(big?9:4)+(Math.random()*3|0),base=215+Math.random()*70+(big?30:0),v=pick([EE,EE,EH,UH]);
+ let at=t;for(let i=0;i<n;i++){syllable(at,base*(1+.22*Math.sin(i/n*3)-.2*i/n),i%4===3?EH:v,.085+Math.random()*.02,.6*(1-.5*i/n));at+=.135+i*.004}
+ return (at-t)*1000+140}
+function oink(){let t=ac.currentTime+.17;for(let k=0;k<2;k++){const g=env(t,.02,.08,.07,.5),o=ac.createOscillator(),m=ac.createOscillator(),a=ac.createGain(),d=ac.createGain();
+ o.type='sawtooth';o.frequency.setValueAtTime(130,t);o.frequency.linearRampToValueAtTime(k?210:95,t+.16);m.type='square';m.frequency.value=38;d.gain.value=.5;a.gain.value=.5;m.connect(d).connect(a.gain);
+ const n=noise();o.connect(a);n.connect(filt('bandpass',900,2,a,.5));a.connect(filt('bandpass',750,1.5,g,1.6));for(const s of [o,m,n]){s.start(t);s.stop(t+.2)}t+=.19}}
+function boing(up){const t=ac.currentTime,o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(up?170:420,t);o.frequency.exponentialRampToValueAtTime(up?460:160,t+.13);o.connect(env(t,.005,.05,.09,.28));o.start(t);o.stop(t+.17)}
+
+// ---------- Game ----------
+const props=['donut','hat','eyes','mud'];
+const lines={oink:['Booped a pig!','The pig felt that.','Snout: located.','Something in there has a snout.'],lick:['It licked him!','Slurp. Ewww. Again!','That was a tongue.'],
+ donut:['Free doughnut!','Why was there a doughnut?'],hat:['His finger is going to a party.','Happy birthday, finger!'],eyes:['The finger can see now.','Finger has become self-aware.'],mud:['Probably mud. Let’s say mud.','That’s… mud, right?']};
+const big={10:'10 pokes! He is losing it.',25:'25 pokes! The pig knows him by name.',50:'50 pokes! He has quit his job.',100:'100 pokes! The hole has filed a complaint.',250:'250 pokes! Please go outside.',500:'500 pokes! You are the Porky champion.'};
+let count=0,last='',cur=null,prop='',ext=0,laughEnd=0,laughStart=0,hyper=false;
+const show=()=>{$('count').textContent=count.toLocaleString()+(count===1?' poke':' pokes')};
+const setProp=p=>{prop=p;for(const k of props)$('p-'+k).style.display=k===p?'':'none'};setProp('');
+function word(x,y,t,size,color,rot=0){const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.textContent=t;e.setAttribute('font-size',size);e.setAttribute('fill',color);$('fx').append(e);fx.push({e,x,y,rot,t0:performance.now(),dx:(Math.random()-.5)*50});if(fx.length>14)fx.shift().e.remove()}
+const fx=[];
+function poke(){
+ const now=performance.now();count++;show();
+ const kinds=['oink','oink','lick',...props].filter(k=>k!==last),kind=count===1?'oink':pick(kinds);last=kind;
+ const huge=!!big[count]||count%25===0;
+ cur={t0:now,from:ext,kind,hit:false,swapped:false,back:ext>.45?90:0};
+ let len=huge?1700:850;
+ if(audio()){boing(true);len=giggle(huge);if(kind==='oink'||kind==='lick')oink()}
+ laughStart=now+120;laughEnd=now+Math.max(len,700)+200;hyper=huge;
+ cur.line=big[count]||pick(lines[kind]);
+ const n=huge?6:3;for(let i=0;i<n;i++)setTimeout(()=>word(pick([470,725])+Math.random()*30-15,350+Math.random()*120,pick(['hee','hee hee','heh','tee-hee']),huge?52:36,'#fff',Math.random()*30-15),160+i*150);
+ try{localStorage.setItem('porky-hole-v1',count)}catch{}
+}
+function reach(now){ // 0 = out, 1 = in
+ if(!cur)return 0;let t=Math.max(0,now-cur.t0);
+ if(t<cur.back)return cur.from+(.3-cur.from)*t/cur.back;
+ t-=cur.back;const a=cur.back?.3:cur.from;
+ if(t<150)return a+(1-a)*ease(t/150);
+ if(!cur.hit){cur.hit=true;$('line').textContent=cur.line;
+  if(cur.kind==='oink')word(120,470,pick(['OINK!','SNORT!','BOOP!']),62,'#ff9fbd',-8);
+  else if(cur.kind==='lick')word(120,470,'SLURP!',62,'#8fdcff',8);else word(120,470,pick(['SQUISH!','POP!','OOH!']),58,'#ffd34d',-6)}
+ if(t<560)return 1-(calm?0:.13*Math.abs(Math.sin((t-150)/62)));
+ if(!cur.swapped){cur.swapped=true;setProp(props.includes(cur.kind)?cur.kind:'')}
+ if(t<800)return 1-ease((t-560)/240);
+ cur=null;return 0}
+let pigUp=0,prev=0;
+function frame(now){
+ const dt=Math.min(50,now-prev);prev=now;ext=reach(now);
+ const lol=now>laughStart&&now<laughEnd,amp=lol?clamp((laughEnd-now)/300)*(calm?.25:1):0,bob=Math.sin(now/21.5)*amp*(hyper?9:6);
+ const lean=ext*16,idle=calm?0:Math.sin(now/700)*3;
+ $('torso').setAttribute('transform',`translate(${-lean} ${bob*.4})`);
+ $('head').setAttribute('transform',`translate(${-lean*1.4} ${idle+bob-amp*6}) rotate(${-ext*4+(lol?Math.sin(now/90)*amp*3:0)} 606 640)`);
+ // arm: two bones from shoulder to wrist, elbow hanging down
+ const tx=286-ext*156,ty=594+(ext?0:idle),S=[500-lean,712+bob*.4],H=[tx+152,ty],L=132;
+ const dx=H[0]-S[0],dy=H[1]-S[1],D=Math.min(Math.hypot(dx,dy),L*2-1),h=Math.sqrt(L*L-D*D/4),n=Math.hypot(dx,dy);
+ let px=-dy/n,py=dx/n;if(py<0){px=-px;py=-py}
+ const E=[(S[0]+H[0])/2+px*h,(S[1]+H[1])/2+py*h],mid=[S[0]+(E[0]-S[0])*.62,S[1]+(E[1]-S[1])*.62];
+ const fore=`M${mid}L${E}L${H}`,sl=`M${S}L${mid}`;
+ $('fore').setAttribute('d',fore);$('fore2').setAttribute('d',fore);$('sleeve').setAttribute('d',sl);$('sleeve2').setAttribute('d',sl);
+ $('cap').setAttribute('cx',S[0]);$('cap').setAttribute('cy',S[1]);
+ $('hand').setAttribute('transform',`translate(${tx} ${ty+4}) rotate(${cur?0:idle*.8} 150 0)`);
+ $('goog').setAttribute('transform',`translate(${Math.sin(now/130)*4} ${Math.cos(now/170)*3})`);
+ // pig
+ const want=cur?1:.0;pigUp+=(want-pigUp)*(1-Math.exp(-dt/(want?32:260)));
+ const hit=cur&&cur.hit&&ext>.5;
+ $('pig').setAttribute('transform',`translate(${hit?-8*ext:0} ${(1-pigUp)*1300}) `);
+ $('snout').setAttribute('transform',hit?`translate(${88-88*.8} 0) scale(.8 1) translate(${-ext*6} 0)`:'');
+ $('pigEyes').style.display=hit?'none':'';$('pigWink').style.display=hit?'':'none';
+ // face
+ $('open').style.display=lol?'none':'';$('lids').style.display=lol?'none':'';$('shut').style.display=lol?'':'none';$('tears').style.display=lol&&hyper?'':'none';
+ $('blush').setAttribute('opacity',.3+amp*.45);
+ $('pupils').setAttribute('transform',`translate(${-6} ${3+Math.sin(now/1300)*2})`);
+ $('brows').setAttribute('transform',`translate(0 ${lol?-12:idle*.5})`);
+ const o=lol?34+Math.abs(Math.sin(now/43))*26*amp:23,w=lol?64:60,y=504;
+ $('lips').setAttribute('d',`M${606-w} ${y}Q606 ${y+14} ${606+w} ${y}Q${606+w*.8} ${y+o*1.7} 606 ${y+o*1.75}Q${606-w*.8} ${y+o*1.7} ${606-w} ${y}Z`);
+ $('teeth').setAttribute('d',`M${606-w+8} ${y+4}Q606 ${y+16} ${606+w-8} ${y+4}Q${606+w*.7} ${y+27} 606 ${y+30}Q${606-w*.7} ${y+27} ${606-w+8} ${y+4}Z`);
+ $('tongue').setAttribute('d',lol?`M572 ${y+o*1.4}Q606 ${y+o*.8} 640 ${y+o*1.4}Q606 ${y+o*1.85} 572 ${y+o*1.4}Z`:'');
+ for(let i=fx.length;i--;){const f=fx[i],k=(now-f.t0)/950;if(k>=1){f.e.remove();fx.splice(i,1);continue}
+  f.e.setAttribute('transform',`translate(${f.x+f.dx*k} ${f.y-90*k}) rotate(${f.rot}) scale(${.5+.5*clamp(k*8)})`);f.e.setAttribute('opacity',clamp((1-k)*3))}
+ requestAnimationFrame(frame)}
+
+$('poke').addEventListener('pointerdown',e=>{if(e.button)return;$('poke').classList.add('down');poke()});
+for(const x of ['pointerup','pointercancel'])addEventListener(x,()=>{$('poke').classList.remove('down');if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})});
+$('poke').addEventListener('click',e=>{if(!e.detail)poke()}); // keyboard and assistive tech
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.closest('button')){e.preventDefault();poke()}});
+$('mute').addEventListener('click',()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);if(out)out.gain.value=muted?0:.9});
+function start(d){let c=+d?.count||0;if(!c)try{c=+localStorage.getItem('porky-hole-v1')||0}catch{}count=Math.max(count,c);show()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({count}));hot?.ready?hot.ready(start):start(hot?.data);
+requestAnimationFrame(frame);
+}
+</script></body></html>

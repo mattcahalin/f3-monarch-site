@@ -1,0 +1,183 @@
+---
+// Down Range: the next workout for a visiting PAX. Times come from the region's data/aos.mjs.
+// Props: desc, image (sharing), region (short name).
+import Base from '@shared/layouts/Base.astro';
+import site from '@site';
+import PageHead from '@shared/components/PageHead.astro';
+import CalendarModal from '@shared/components/f3/CalendarModal.astro';
+import { AOS, TYPES, mapUrl } from '@region/data/aos.mjs';
+import { calendarId, parseTime } from '@shared/lib/calendar.mjs';
+
+const aos = AOS.map((a) => ({
+  id: calendarId(a), name: a.name, emoji: a.emoji || '', place: a.location, coords: a.coords, kind: TYPES[a.type].label, url: mapUrl(a),
+  days: Object.fromEntries(Object.entries(a.days).map(([d, list]) => [d, list.map((s) => ({ time: s.time, label: s.label, start: parseTime(s.time).start }))])),
+}));
+const { desc, image, region } = Astro.props;
+---
+<Base active="downrange">
+<Fragment slot="head"><PageHead title="Down Range: Visiting F3 PAX" socialTitle={`Down Range in St. Louis | ${site.name}`} desc={desc} path="down-range.html" image={image} /></Fragment>
+<Fragment slot="style">
+<style is:inline>
+  .dr-h2 { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.15; color: var(--dark); }
+  .dr-link { display: inline-block; padding: 10px 0; color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .dr-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .dr-days button { min-height: 60px; border-radius: 6px; border: 1px solid var(--primary); background: #fff; color: var(--primary); font-weight: 700; font-size: .875rem; line-height: 1.3; }
+  .dr-days button b { display: block; font-size: 1.125rem; }
+  .dr-days button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+  #dr-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 20px; background: #fff; border: 1px solid var(--accent-light); border-radius: 8px; }
+  #dr-list li + li { margin-top: 12px; }
+  .dr-t { font-weight: 700; font-size: 1.2rem; line-height: 1.3; color: var(--dark); }
+  .dr-drive { text-align: right; white-space: nowrap; }
+  .dr-drive b { display: block; font-family: 'Oswald', sans-serif; font-size: 1.5rem; line-height: 1.2; color: var(--dark); }
+  .dr-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .dr-leave { font-weight: 700; color: var(--dark); }
+  .dr-page :is(a, button, input):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</Fragment>
+<Fragment slot="before-header">
+<!-- NAV -->
+</Fragment>
+
+<div class="dr-page" style="color:var(--primary); background:var(--light);">
+<!-- PAGE HEADER -->
+<section style="background:linear-gradient(to bottom, var(--dark), var(--primary));">
+  <div class="max-w-4xl mx-auto px-4 py-12 md:py-16">
+    <h1 class="font-display font-black text-4xl md:text-5xl" style="color:var(--light);">Down Range in St. Louis?</h1>
+    <p class="mt-4 text-lg leading-relaxed max-w-2xl" style="color:var(--soft);">Post with us while you're in town. Tell us where you're staying and we'll find your closest workout and when to leave.</p>
+    <form id="dr-form" class="mt-6 max-w-2xl" autocomplete="on">
+      <label for="dr-address" class="block font-bold" style="color:var(--light);">Hotel address, town or zip code</label>
+      <input id="dr-address" name="address" type="text" required class="mt-2 w-full rounded px-4 py-3 text-base" style="background:#fff; border:1px solid var(--accent-light); color:var(--dark);">
+      <div class="mt-3 flex flex-wrap gap-3">
+        <button type="submit" class="px-6 rounded font-bold" style="min-height:48px; background:var(--light); color:var(--dark);">Find my workout</button>
+        <button type="button" id="dr-here" class="px-6 rounded font-bold" style="min-height:48px; border:1px solid var(--accent-light); color:var(--light);">Use my location</button>
+      </div>
+      <p class="mt-3 text-sm" style="color:var(--soft);">Used only to work out drive times, through the U.S. Census, OpenStreetMap and its routing service. We don't save it.</p>
+    </form>
+  </div>
+</section>
+
+<section class="max-w-4xl mx-auto px-4 py-12">
+  <h2 class="dr-h2">Pick a morning</h2>
+  <div id="dr-days" class="dr-days mt-5" role="group" aria-label="Day"></div>
+  <p id="dr-status" class="mt-6 text-lg font-bold" style="color:var(--dark);" aria-live="polite"></p>
+  <ol id="dr-list" class="mt-4"></ol>
+  <p id="dr-note" class="mt-4 text-sm"></p>
+  <p class="mt-2">All times are Central. Holidays and big events can move a workout, so check <a class="underline font-bold" href="events.html">what's coming up</a>.</p>
+</section>
+
+<section style="background:#fff; border-top:1px solid var(--accent-light);">
+  <div class="max-w-4xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-12">
+    <div>
+      <h2 class="dr-h2">When you get here</h2>
+      <ul class="mt-4 space-y-3 list-disc pl-5">
+        <li>No need to sign up. Pull in about five minutes early and say you're Down Range.</li>
+        <li>Flying light? Shoes, gloves and water are enough.</li>
+        <li>Give your home region at Name-o-Rama, so we know who to thank.</li>
+        <li>Never been to F3? You're just as welcome. <a class="underline font-bold" href="new-here.html">See how a first morning goes</a>.</li>
+      </ul>
+      <a class="dr-link mt-3" href="index.html#contact">Ask us a question</a>
+    </div>
+    <div>
+      <h2 class="dr-h2">{region} PAX hitting the road?</h2>
+      <p class="mt-4">F3 has workouts all over the country. Look up your destination on the F3 Nation map before you pack, and take your shoes.</p>
+      <a class="dr-link mt-3" href="https://map.f3nation.com/" target="_blank" rel="noopener">Open the F3 Nation map</a>
+    </div>
+  </div>
+</section>
+</div>
+<CalendarModal />
+
+<script is:inline src="js/drive-times.js?v=00000000"></script>
+<script is:inline type="application/json" id="dr-data" set:html={JSON.stringify(aos).replace(/</g, '\\u003c')}></script>
+<script>
+  import { localNow } from '@shared/lib/calendar.mjs';
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const $ = (id) => document.getElementById(id);
+  const aos = JSON.parse($('dr-data').textContent);
+  const { geocode, driveTable, estimate } = window.DriveTimes;
+  const EARLY = 5; // minutes to spare before the start
+
+  // The next seven mornings that still have a workout to come
+  const { day, hhmm } = localNow();
+  const mornings = [];
+  for (let i = 0; mornings.length < 7 && i < 14; i++) {
+    const date = new Date(day + i * 864e5), key = DAYS[date.getUTCDay()];
+    const list = aos.flatMap((ao, n) => (ao.days[key] || []).filter((s) => i > 0 || s.start > hhmm).map((s) => ({ ao, n, ...s })));
+    if (list.length) mornings.push({ i, key, date, list });
+  }
+  const label = (m, opts) => (m.i === 0 ? 'Today' : m.i === 1 ? 'Tomorrow' : m.date.toLocaleDateString('en-US', { timeZone: 'UTC', ...opts }));
+  let pick = 0, home = null; // home: { coords, label, rows, estimated }
+
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+  const clock = (mins) => { const t = (mins + 1440) % 1440, h = Math.floor(t / 60); return `${h % 12 || 12}:${String(t % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+  const minutes = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(2));
+
+  function draw() {
+    const m = mornings[pick];
+    [...$('dr-days').children].forEach((b, i) => b.setAttribute('aria-pressed', i === pick));
+    const list = m.list.map((s) => {
+      const drive = home && home.rows[s.n], mins = drive && Math.max(1, Math.round(drive.minutes));
+      return { ...s, mins, miles: drive && drive.miles, leave: drive && minutes(s.start) - mins - EARLY };
+    }).sort((a, b) => (home ? a.mins - b.mins : 0) || a.start.localeCompare(b.start));
+    const when = label(m, { weekday: 'long' });
+    if (!home) $('dr-status').textContent = `${when}: ${list.length === 1 ? 'one workout' : `${list.length} workouts`}`;
+    else if (list[0].mins > 90) $('dr-status').textContent = `You're about ${Math.round(list[0].miles)} miles from our closest workout. The F3 Nation map below may have one nearer to you.`;
+    else $('dr-status').textContent = `${when}, your closest is ${list[0].ao.name}, ${list[0].mins} ${list[0].mins === 1 ? 'minute' : 'minutes'} away.`;
+    $('dr-list').replaceChildren(...list.map((s) => {
+      const li = el('li'), left = el('div'), links = el('div', 'dr-links');
+      left.append(el('h3', 'dr-t', `${s.ao.emoji} ${s.ao.name}`.trim()), el('p', 'font-bold', `${s.time}, ${s.label || s.ao.kind}`), el('p', '', s.ao.place));
+      li.append(left);
+      if (home) {
+        const d = el('p', 'dr-drive'); d.append(el('b', '', `${home.estimated ? '~' : ''}${s.mins} min`), `${s.miles.toFixed(1)} mi`); li.append(d);
+        if (s.mins <= 90) left.append(el('p', 'dr-leave', `Leave by ${clock(s.leave)}`));
+      }
+      const go = el('a', 'dr-link', 'Directions'); go.target = '_blank'; go.rel = 'noopener';
+      go.href = s.ao.url + (home ? `&origin=${home.coords[0].toFixed(5)},${home.coords[1].toFixed(5)}` : '');
+      go.setAttribute('aria-label', `Directions to ${s.ao.name}`);
+      const cal = el('button', 'dr-link', 'Add to calendar'); cal.type = 'button'; cal.dataset.cal = s.ao.id; cal.dataset.calDay = m.key; cal.dataset.calTime = s.time;
+      cal.setAttribute('aria-label', `Add ${s.ao.name} to your calendar`);
+      links.append(go, cal); li.append(links);
+      return li;
+    }));
+    $('dr-note').textContent = !home ? '' : `Measured from ${home.label}. "Leave by" gets you there five minutes early. ${home.estimated ? 'Drive times are rough guesses from straight-line distance, because the routing service is unavailable.' : 'Drive times assume light early-morning traffic.'}`;
+  }
+
+  $('dr-days').replaceChildren(...mornings.map((m, i) => {
+    const b = el('button', '', m.i === 0 ? 'Today' : m.key); b.type = 'button';
+    b.append(el('b', '', m.date.getUTCDate()));
+    b.setAttribute('aria-label', m.date.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }));
+    b.addEventListener('click', () => { pick = i; draw(); });
+    return b;
+  }));
+  draw();
+
+  const say = (t) => { $('dr-status').textContent = t; };
+  async function from(coords, name) {
+    say('Working out drive times…');
+    let rows, estimated = false;
+    try { rows = await driveTable(coords, aos); } catch { rows = estimate(coords, aos); estimated = true; }
+    home = { coords, label: name, rows, estimated };
+    draw();
+    $('dr-status').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    if (typeof gtag === 'function') gtag('event', 'down_range_lookup', { estimated });
+  }
+  $('dr-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const q = $('dr-address').value.trim();
+    if (!q) return;
+    say('Looking up that address…');
+    try {
+      const g = await geocode(q);
+      if (g) await from(g.coords, g.label); else { say("We couldn't find that. Try the street address with the city, or just a zip code."); $('dr-status').scrollIntoView({ block: 'center' }); }
+    } catch { say('Address lookup is down right now. Try again in a minute.'); }
+  });
+  $('dr-here').addEventListener('click', () => {
+    if (!navigator.geolocation) return say("Your browser can't share your location. Type an address instead.");
+    say('Getting your location…');
+    navigator.geolocation.getCurrentPosition((p) => from([p.coords.latitude, p.coords.longitude], 'your location'),
+      () => say("We couldn't get your location. Type an address instead."), { timeout: 10000 });
+  });
+</script>
+
+<!-- FOOTER -->
+</Base>

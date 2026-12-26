@@ -33,30 +33,40 @@ const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Geck
 const SECTIONS = [
   ['site', '🌐 Site-wide'],
   ['home', '🏠 Home'],
+  ['newhere', '👋 New Here'],
+  ['events', '🗓️ Events'],
+  ['downrange', '🧳 Down Range'],
+  ['botd', '📅 Beatdown of the Day'],
   ['gallery', '📸 Gallery'],
   ['library', '📚 PAX Library'],
   ['spotlight', '⭐ PAX Spotlight'],
   ['generator', '💪 Beatdown Generator'],
   ['timebomb', '💣 Burpee Timebomb'],
   ['casino', '🎰 Monarch Casino'],
+  ['porky', '🐷 Porky Hole'],
   ['yeti', '❄️ Yeti Challenge (yeti.f3-monarchstl.com)'],
 ];
 
 const PAGES = [
   { section: 'home', name: 'Home', url: `${BASE}/` },
+  { section: 'newhere', name: 'New Here', url: `${BASE}/new-here.html` },
+  { section: 'events', name: 'Events', url: `${BASE}/events.html` },
+  { section: 'downrange', name: 'Down Range', url: `${BASE}/down-range.html` },
+  { section: 'botd', name: 'Beatdown of the Day', url: `${BASE}/beatdown-of-the-day.html` },
   { section: 'gallery', name: 'Gallery', url: `${BASE}/gallery.html` },
   { section: 'library', name: 'PAX Library', url: `${BASE}/pax-library.html` },
   { section: 'spotlight', name: 'PAX Spotlight', url: `${BASE}/pax-spotlight.html` },
   { section: 'generator', name: 'Beatdown Generator', url: `${BASE}/beatdown-generator.html` },
   { section: 'timebomb', name: 'Burpee Timebomb', url: `${BASE}/burpee-timebomb.html` },
   { section: 'casino', name: 'Monarch Casino', url: `${BASE}/monarch-casino.html` },
+  { section: 'porky', name: 'Porky Hole', url: `${BASE}/porky-hole.html` },
   { section: 'yeti', name: 'Yeti Challenge', url: YETI },
 ];
 
 // Files the casino builds into template strings, so they never show up as plain paths.
 const CASINO_ART = [
   ...['jack', 'queen', 'king'].flatMap((r) => ['S', 'H', 'D', 'C'].map((s) => `images/casino/${r}-${s}.jpg`)),
-  'images/casino/joker.jpg', 'images/casino/whammy.jpg',
+  'images/casino/joker.jpg', 'images/casino/whammy.jpg', 'images/casino/craps-shooter.webp',
 ];
 const CASINO_CLIPS = [
   'audio/casino/cards.m4a', 'audio/casino/whammy.m4a',
@@ -224,10 +234,46 @@ async function checkHome(page) {
     return await page.$eval('#bulletin h2, #bulletin h3', (h) => h.textContent.trim().slice(0, 40)).catch(() => 'ok');
   });
 
+  await check(S, 'Yeti leaderboard shows current standings', page, async () => {
+    if (!(await page.locator('#yeti-board').count())) return 'not shown (off season)';
+    await page.waitForFunction(() => document.querySelectorAll('.yb-row').length >= 3, null, { timeout: 10000 });
+    const { updated } = await (await page.request.get(`${BASE}/data/yeti-standings.json`)).json();
+    const days = (Date.now() - Date.parse(updated)) / 864e5;
+    if (days > 3) return { status: 'warn', detail: `standings are ${Math.round(days)} days old` };
+    return `${await page.locator('.yb-row').count()} PAX`;
+  });
+
+  await check(S, 'Add to calendar: pop-up opens and every AO has a calendar file', page, async () => {
+    const btns = page.locator('#aos button[data-cal]:visible');
+    const ids = await btns.evaluateAll((bs) => bs.map((b) => b.dataset.cal));
+    const n = await page.evaluate(() => aos.length);
+    if (ids.length !== n) throw new Error(`${ids.length} buttons for ${n} AOs`);
+    const bad = [];
+    for (const id of ids) {
+      const res = await page.request.get(`${BASE}/calendar/${id}.ics`);
+      if (!res.ok() || !/BEGIN:VEVENT[\s\S]*RRULE:FREQ=WEEKLY/.test(await res.text())) bad.push(id);
+    }
+    if (bad.length) throw new Error(`bad calendar file: ${list(bad)}`);
+    await btns.first().click();
+    const opts = await page.locator('#cal-dlg[open] .cal-opt').count();
+    if (opts < 3) throw new Error(`${opts} choices in the pop-up`);
+    await page.click('#cal-close');
+    return `${n} AOs`;
+  });
+
   await check(S, 'AO schedule flyer loads', page, async () => {
-    const { total, ok } = await imageStats(page, '#aos');
-    if (ok < total) throw new Error(`${total - ok} image(s) broken`);
+    const res = await page.request.get(await page.$eval('#ao-flyer', (a) => a.href));
+    if (!res.ok()) throw new Error(`flyer returned ${res.status()}`);
     return 'ok';
+  });
+
+  await check(S, 'Explore AO: every AO has a link and its map pops up', page, async () => {
+    const [cards, pins] = await page.evaluate(() => [[...document.querySelectorAll('#aos a[data-ao-map]')].filter((a) => a.offsetParent).length, aos.length]);
+    if (cards !== pins) throw new Error(`${cards} links for ${pins} AOs`);
+    await page.locator('#aos a[data-ao-map]:visible').first().click();
+    await page.waitForFunction(() => document.querySelector('#ao-map-modal[open]') && document.getElementById('ao-map-img').naturalWidth > 0, null, { timeout: 10000 });
+    await page.click('#ao-map-close');
+    return `${cards} AOs`;
   });
 
   await check(S, 'AO map: map tiles and all AO pins appear', page, async () => {
@@ -299,6 +345,59 @@ async function checkLibrary(page) {
     const terms = await page.locator('.glossary-entry[id^="term-"]').count();
     if (terms < 20) throw new Error(`only ${terms} glossary terms found`);
     return `${terms} terms`;
+  });
+}
+
+async function checkNewHere(page) {
+  await check('newhere', 'Day picker shows workouts for every day', page, async () => {
+    const btns = page.locator('.nh-days button');
+    const n = await btns.count();
+    if (n !== 7) throw new Error(`${n} of 7 day buttons`);
+    for (let i = 0; i < n; i++) {
+      await btns.nth(i).click();
+      const [days, aos] = [await page.locator('.nh-day:visible').count(), await page.locator('.nh-day:visible li').count()];
+      if (days !== 1 || !aos) throw new Error(`${await btns.nth(i).textContent()}: ${days} days shown, ${aos} workouts`);
+    }
+    return '7 days';
+  });
+}
+
+async function checkEvents(page) {
+  await check('events', 'Events page shows only current events, with a working calendar feed', page, async () => {
+    await page.waitForSelector('html[data-events-ready]', { timeout: 10000 });
+    const r = await page.evaluate(async () => {
+      const now = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Chicago', dateStyle: 'short', timeStyle: 'short' }).format(new Date()).replace(' ', 'T');
+      const shown = [...document.querySelectorAll('[data-over]')].filter((e) => e.offsetParent);
+      const res = await fetch('calendar/events.ics', { cache: 'no-store' });
+      return { shown: shown.length, old: shown.filter((e) => e.dataset.over <= now).length, empty: !!document.getElementById('ev-none')?.offsetParent, ics: res.ok && (await res.text()).includes('BEGIN:VCALENDAR') };
+    });
+    if (r.old) throw new Error(`${r.old} past events are still showing`);
+    if (!r.ics) throw new Error('calendar/events.ics is missing');
+    if (!r.shown && !r.empty) throw new Error('no events and no message');
+    return r.shown ? `${r.shown} listed` : 'nothing scheduled: add events in events.mjs';
+  });
+}
+
+async function checkDownRange(page) {
+  await check('downrange', 'Next workouts list, with drive times and a leave-by time', page, async () => {
+    await page.waitForSelector('#dr-list li', { timeout: 10000 });
+    await page.fill('#dr-address', TEST_ADDRESS);
+    await page.click('#dr-form button[type="submit"]');
+    await page.waitForSelector('#dr-list .dr-leave', { timeout: 30000 })
+      .catch(async () => { throw new Error(`no drive times: "${short(await page.textContent('#dr-status'), 90)}"`); });
+    return short(await page.textContent('#dr-status'), 90);
+  });
+}
+
+async function checkBotd(page) {
+  await check('botd', "Today's beatdown loads with all three parts and a demo", page, async () => {
+    await page.waitForSelector('#bd-content:not([hidden])', { timeout: 10000 });
+    for (const id of ['title', 'warmup', 'thang', 'mary']) {
+      if (!(await page.locator(`#bd-${id}`).innerText()).trim()) throw new Error(`the ${id} is empty`);
+    }
+    const move = page.locator('.bd-move').first();
+    if (await move.count()) { await move.click(); await page.waitForSelector('#bd-demo svg', { timeout: 5000 }); }
+    return await page.locator('#bd-title').innerText();
   });
 }
 
@@ -388,12 +487,57 @@ async function checkCasino(page) {
     if (after !== before - 1) throw new Error(`deck went from ${before} to ${after} cards`);
     return `drew "${task}"`;
   });
+  await check(S, 'Guts: set the table, bet, call it, finish the hand', page, async () => {
+    await page.evaluate(() => { location.hash = '#guts'; });
+    await page.waitForSelector('#gt-settings:not([hidden])', { timeout: 8000 });
+    await page.click('#gt-defaults');
+    await page.click('#gt-deal');
+    await page.waitForSelector('#gt-screen-bet:not([hidden])', { timeout: 8000 });
+    await page.click('#gt-plus');
+    const bet = Number(await page.textContent('#gt-bet'));
+    if (bet !== 11) throw new Error(`bet shows ${bet}, expected 11`);
+    await page.waitForTimeout(500);   // the table ignores taps right after a deal
+    await page.click('#gt-inside');
+    await page.waitForSelector('#gt-screen-result:not([hidden])', { timeout: 8000 });
+    const task = short(await page.textContent('#gt-task'), 40);
+    if (!/^(11|22) \S/.test(task)) throw new Error(`unexpected result "${task}"`);
+    await page.waitForTimeout(800);
+    await page.click('#gt-done');
+    await page.waitForSelector('#gt-screen-deal:not([hidden])', { timeout: 8000 });
+    return `bet ${bet}, result "${task}"`;
+  });
+  await check(S, 'Craps: set the table, roll, get a result', page, async () => {
+    await page.evaluate(() => { location.hash = '#craps'; });
+    await page.waitForSelector('#cr-settings:not([hidden])', { timeout: 8000 });
+    await page.click('#cr-defaults');
+    await page.click('#cr-roll');
+    await page.waitForSelector('#cr-screen-pay:not([hidden])', { timeout: 8000 });
+    const task = short(await page.textContent('#cr-task'), 40);
+    if (!/^\d+ \S/.test(task)) throw new Error(`unexpected result "${task}"`);
+    await page.waitForTimeout(500);   // the table ignores taps right after a roll
+    await page.click('#cr-done');
+    await page.waitForSelector('#cr-screen-ready:not([hidden])', { timeout: 8000 });
+    return `rolled "${task}"`;
+  });
   const missingArt = (await mapLimit(CASINO_ART, 6, async (f) => (await fileExists(`${BASE}/${f}`)) ? null : f.split('/').pop())).filter(Boolean);
-  add(S, 'Card face art (J/Q/K × 4 suits, Joker, Whammy)', missingArt.length ? 'fail' : 'pass',
+  add(S, 'Casino art (J/Q/K × 4 suits, Joker, Whammy, Craps shooter)', missingArt.length ? 'fail' : 'pass',
     missingArt.length ? `missing: ${list(missingArt)}` : `${CASINO_ART.length}/${CASINO_ART.length}`);
   const missingClips = (await mapLimit(CASINO_CLIPS, 6, async (f) => (await fileExists(`${BASE}/${f}`)) ? null : f.split('/').pop())).filter(Boolean);
   add(S, 'Voice clips (cards, whammy, joker 1–6)', missingClips.length ? 'fail' : 'pass',
     missingClips.length ? `missing: ${list(missingClips)}` : `${CASINO_CLIPS.length}/${CASINO_CLIPS.length}`);
+}
+
+async function checkPorky(page) {
+  await check('porky', 'Poke button works: finger goes in and the counter goes up', page, async () => {
+    const tip = () => +document.getElementById('hand').getAttribute('transform').match(/-?[\d.]+/)[0];
+    const before = await page.evaluate(tip);
+    await page.click('#poke');
+    await page.waitForFunction((x) => +document.getElementById('hand').getAttribute('transform').match(/-?[\d.]+/)[0] < x - 80, before, { timeout: 5000 })
+      .catch(() => { throw new Error('button pressed, but the finger did not move'); });
+    const count = await page.locator('#count').textContent();
+    if (count !== '1 poke') throw new Error(`counter says "${count}"`);
+    return count;
+  });
 }
 
 async function checkYeti(page) {
@@ -405,8 +549,8 @@ async function checkYeti(page) {
 }
 
 const FEATURE_CHECKS = {
-  home: checkHome, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
-  generator: checkGenerator, timebomb: checkTimebomb, casino: checkCasino, yeti: checkYeti,
+  home: checkHome, newhere: checkNewHere, events: checkEvents, downrange: checkDownRange, botd: checkBotd, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
+  generator: checkGenerator, timebomb: checkTimebomb, casino: checkCasino, porky: checkPorky, yeti: checkYeti,
 };
 
 /* ---------------- site-wide checks ---------------- */
@@ -490,7 +634,7 @@ async function main() {
         homeExtras = await o.page.evaluate(async () => {
           await document.fonts.ready;
           return {
-            tailwind: typeof window.tailwind !== 'undefined' && getComputedStyle(document.body).margin === '0px',
+            styles: getComputedStyle(document.body).margin === '0px' && getComputedStyle(document.querySelector('.max-w-6xl')).maxWidth === '1152px',
             fonts: ['Oswald', 'Inter'].every((f) => [...document.fonts].some((ff) => ff.family.replace(/["']/g, '') === f && ff.status === 'loaded')),
             analytics: typeof window.gtag === 'function' && !!window.google_tag_manager,
             nav: [...document.querySelectorAll('header a[href]')].map((a) => a.href.split('#')[0]),
@@ -552,7 +696,7 @@ async function main() {
   });
 
   if (homeExtras) {
-    add('site', 'Tailwind styles load', homeExtras.tailwind ? 'pass' : 'fail', homeExtras.tailwind ? 'ok' : 'cdn.tailwindcss.com did not load: pages are unstyled');
+    add('site', 'Page styles load', homeExtras.styles ? 'pass' : 'fail', homeExtras.styles ? 'ok' : 'Tailwind styles are missing from the page: pages are unstyled');
     add('site', 'Google Fonts and Analytics load', homeExtras.fonts && homeExtras.analytics ? 'pass' : 'warn',
       [homeExtras.fonts ? '' : 'fonts missing', homeExtras.analytics ? '' : 'analytics not loading'].filter(Boolean).join(', ') || 'ok');
   }

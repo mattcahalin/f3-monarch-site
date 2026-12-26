@@ -7,6 +7,7 @@
 // map: the illustrated AO map the "Explore AO" links open (leave out to hide the link).
 // days: Mon..Sun -> list of { label?, time } sessions that day.
 // type: 'bootcamp' | 'blackdiamond' | 'runruck' (sets the badge style and label).
+//   firstTimer: true recommends that type to new men too (Bootcamps always are).
 
 export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 export const DAY_NAMES = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
@@ -14,7 +15,7 @@ export const DAY_NAMES = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu:
 export const TYPES = {
   bootcamp: { label: 'Bootcamp', style: 'outline' },
   blackdiamond: { label: 'Black Diamond', style: 'solid' },
-  runruck: { label: 'Run/Ruck & Bootcamp', style: 'soft' },
+  runruck: { label: 'Run/Ruck & Bootcamp', style: 'soft', firstTimer: true },
 };
 
 const std = { time: '5:30–6:15 AM' };
@@ -99,8 +100,8 @@ export const AOS = [
   },
 ];
 
-// Map links open the AO's exact spot (the pin's coordinates) in Google Maps.
-export const mapUrl = (ao) => `https://www.google.com/maps/search/?api=1&query=${ao.coords[0]},${ao.coords[1]}`;
+// Opens Google Maps directions to the AO's exact spot (the pin's coordinates).
+export const mapUrl = (ao) => `https://www.google.com/maps/dir/?api=1&destination=${ao.coords[0]},${ao.coords[1]}&travelmode=driving`;
 
 // "M/D/YYYY" display for the established date.
 export const estText = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${m}/${d}/${y}`; };

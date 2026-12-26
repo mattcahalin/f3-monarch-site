@@ -4,12 +4,12 @@ import Base from '@shared/layouts/Base.astro';
 <Base active="library">
 <Fragment slot="head">
 <title>Monarch Casino | F3 Monarch STL</title>
-<meta name="description" content="Monarch Casino: beatdown games where every bet is paid in reps. Start with Burpee Poker: pass the phone, cut the deck, and the PAX do what the card says.">
+<meta name="description" content="Monarch Casino: beatdown games where every bet is paid in reps. Play Burpee Poker, Guts or Craps: pass the phone, take your chances, and the PAX pay up.">
 <link rel="canonical" href="https://f3-monarchstl.com/monarch-casino.html">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Monarch Casino | F3 Monarch STL">
-<meta property="og:description" content="Monarch Casino: beatdown games where every bet is paid in reps. Start with Burpee Poker: pass the phone, cut the deck, and the PAX do what the card says.">
+<meta property="og:description" content="Monarch Casino: beatdown games where every bet is paid in reps. Play Burpee Poker, Guts or Craps: pass the phone, take your chances, and the PAX pay up.">
 <meta property="og:url" content="https://f3-monarchstl.com/monarch-casino.html">
 <meta property="og:image" content="https://f3-monarchstl.com/images/apps/monarch-casino.svg">
 <meta property="og:site_name" content="F3 Monarch STL">
@@ -124,6 +124,90 @@ import Base from '@shared/layouts/Base.astro';
   #view-burpee-poker.whammy-hit .felt { animation: whammy 0.9s ease-out; }
   @keyframes whammy { 0%, 30%, 60% { background: #7a0618; } 15%, 45% { background: #c8102e; } }
 
+  /* ---------- Guts ---------- */
+  #gt-stage { scroll-margin-top: 64px; }
+  .table-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(5,10,16,0.7); display: flex; align-items: flex-end; justify-content: center; }
+  @media (min-width: 640px) { .table-overlay { align-items: center; } }
+  .gt-row { display: grid; grid-template-columns: repeat(3, minmax(0, 130px)); justify-content: center; gap: 10px; margin-top: 16px; perspective: 1200px; }
+  .gt-slot { position: relative; aspect-ratio: 5 / 7; border-radius: 10px; }
+  .gt-slot:empty { border: 2px dashed rgba(243,217,139,0.45); }
+  .gt-slot .pcard, .gt-slot .flip .face { border-radius: 10px; }
+  .gt-slot .pcard { box-shadow: 0 6px 14px rgba(0,0,0,0.4); }
+  .gt-slot .pcard .idx { font-size: 24px; width: 26px; }
+  .gt-slot .pcard .idx svg { width: 16px; height: 16px; }
+  .gt-slot .pcard .idx.tl { top: 6px; left: 4px; }
+  .gt-slot .pcard .idx.br { bottom: 6px; right: 4px; }
+  .gt-slot .pcard .pips { inset: 18% 34%; }
+  .gt-row.burn .gt-match { box-shadow: 0 0 0 4px #ff5a5a; }
+  .gt-bet { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .gt-bet button { width: 68px; height: 68px; border-radius: 14px; font-size: 34px; font-weight: 700; line-height: 1; color: var(--gold-lt);
+    background: rgba(0,0,0,0.3); border: 1px solid rgba(243,217,139,0.5); }
+  .gt-bet button:disabled { opacity: 0.35; }
+  .gt-bet output { min-width: 104px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 60px; line-height: 1; color: #fff; }
+  .gt-call { min-height: 84px; padding: 10px 8px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
+  .gt-call small { display: block; margin-top: 6px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; text-transform: none; }
+  .gt-out { background: linear-gradient(#24507d, #1a3a5c); color: #fff; box-shadow: 0 6px 0 #0d1b2a; }
+  .gt-who { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; text-transform: uppercase; }
+  .big-btn { min-height: 64px; }
+  .mid-btn { min-height: 56px; }
+  :is(#view-guts, #view-craps) .pill { min-height: 48px; min-width: 48px; padding: 10px 16px; justify-content: center; font-size: 15px; }
+  :is(#view-guts, #view-craps) :is(button, a), .table-overlay :is(button, label) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  #view-guts.burn-hit .felt { animation: whammy 0.9s ease-out; }
+
+  /* ---------- Craps ---------- */
+  #cr-stage { scroll-margin-top: 64px; }
+  .cr-puck { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 68px; height: 68px; border-radius: 50%;
+    background: #111; color: #fff; border: 4px solid #444; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 20px; line-height: 1; }
+  .cr-puck.on { background: #fff; color: #111; border-color: var(--gold); box-shadow: 0 0 18px rgba(243,217,139,0.6); font-size: 28px; }
+  .cr-puck small { font-size: 11px; letter-spacing: 0.08em; margin-bottom: 2px; }
+  .cr-throw { display: flex; align-items: stretch; justify-content: center; gap: 10px; margin: 10px 0 14px; }
+  .cr-guy { position: relative; flex: none; width: 172px; padding-bottom: 9px; }
+  .cr-guy img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
+  .cr-guy::after { content: ''; position: absolute; left: -6px; right: 14px; bottom: 0; height: 10px; border-radius: 5px; background: linear-gradient(#9a6335 40%, #6b4022 40%); }
+  .cr-side { display: flex; flex-direction: column; align-items: center; color: #d8ecdf; font-size: 14px; }
+  .cr-counts { display: flex; gap: 14px; margin-top: 8px; white-space: nowrap; }
+  .cr-dice { --die: 62px; display: flex; justify-content: center; gap: 22px; margin: auto 0 16px; perspective: 900px; }
+  @media (max-width: 374px) { .cr-guy { width: 156px; } .cr-dice { --die: 56px; } }
+  @media (min-width: 480px) { .cr-throw { gap: 26px; } .cr-guy { width: 210px; } .cr-dice { --die: 80px; gap: 30px; } }
+  .die-fly { transform-style: preserve-3d; }
+  /* The photo itself never changes: it leans a touch as a whole, and the dice leave from the hand */
+  .cr-throw.throwing .cr-guy img { animation: guyLean 1.2s ease-in-out both; }
+  .cr-throw.throwing .die-fly { animation: dieFly 1.2s linear both; }
+  @keyframes guyLean { 0%, 100% { transform: none; } 14% { transform: translateX(-7px); } 32% { transform: translateX(7px); } }
+  @keyframes dieFly { 0%, 20% { transform: translate(var(--x0), var(--y0)) scale(0.2); opacity: 0; } 24% { transform: translate(var(--x0), var(--y0)) scale(0.25); opacity: 1; }
+    52% { transform: translate(calc(var(--x0) * 0.45), -72px) scale(0.75); } 76% { transform: none; } 86% { transform: translate(0, -13px); } 100% { transform: none; } }
+  .die-tilt { width: var(--die); height: var(--die); transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(14deg); }
+  .die { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+  .die.rolling { transition: transform 0.9s cubic-bezier(.2,.6,.35,1) 0.25s; }
+  .die-face { position: absolute; inset: 0; border-radius: 16%; background: linear-gradient(135deg, #e2203c, #a80d24); border: 1px solid #7a0618;
+    display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 13%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .die-face i { width: 72%; aspect-ratio: 1; border-radius: 50%; background: #fff; place-self: center; }
+  .cr-body { min-height: 236px; }
+  .cr-head { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; text-transform: uppercase; margin-top: 18px; }
+  .task .cr-head { margin-top: 0; }
+  .cr-clock { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 84px; line-height: 1.05; color: #fff; }
+  /* Hold how-to: a bubble in the game, a panel in the settings (same look as Burpee Timebomb's) */
+  .ex-link { color: inherit; font: inherit; text-transform: inherit; background: none; border: 0; padding: 6px 4px; cursor: pointer;
+    text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  .ex-link::after { content: '?'; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-left: 8px; border-radius: 50%;
+    background: var(--gold-lt); color: #2a1d00; font-size: 17px; line-height: 1; vertical-align: 3px; text-decoration: none; }
+  .ex-link:focus-visible { outline: 2px solid var(--gold-lt); outline-offset: 2px; border-radius: 6px; }
+  #how-tip { position: absolute; z-index: 70; width: min(320px, calc(100vw - 24px)); background: var(--off-white); color: var(--navy);
+    border-radius: 12px; border-top: 4px solid var(--gold); box-shadow: 0 12px 32px rgba(0,0,0,0.35); padding: 14px 16px; text-align: left; }
+  #how-tip::before { content: ''; position: absolute; left: var(--arrow-x, 50%); width: 14px; height: 14px; background: var(--off-white); transform: translateX(-50%) rotate(45deg); }
+  #how-tip[data-side="below"]::before { top: -9px; background: var(--gold); }
+  #how-tip[data-side="above"]::before { bottom: -7px; }
+  #how-tip h4 { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; padding-right: 40px; }
+  #how-tip p { font-size: 15px; line-height: 1.5; margin-top: 6px; color: var(--navy-mid); }
+  #how-tip-close { position: absolute; top: 2px; right: 2px; width: 48px; height: 48px; font-size: 26px; line-height: 1; color: var(--navy-mid); }
+  .how-anim .ex-anim { display: block; width: 100%; height: 136px; margin-top: 8px; background: #fff; border: 1px solid #d6e6f2; border-radius: 8px; }
+  #cr-hold-how p { font-size: 14px; line-height: 1.5; margin-top: 6px; color: var(--blue-ice); }
+
+  .num-badge { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid var(--gold); color: #111; display: flex; align-items: center;
+    justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 16px; }
+  .mini.dice { font-size: 17px; background: #c8102e; color: #fff; border-color: #7a0618; }
+  #view-craps.burn-hit .felt { animation: whammy 0.9s ease-out; }
+
   /* Hand history */
   .log li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(26,58,92,0.12); }
   .log li:last-child { border-bottom: 0; }
@@ -185,7 +269,7 @@ import Base from '@shared/layouts/Base.astro';
   @media (prefers-reduced-motion: reduce) {
     .marquee::before, .marquee::after, .task-main, .task-sub { animation: none !important; }
     .flip.show { transition-duration: 0.01s; }
-    #view-burpee-poker.whammy-hit .felt { animation: none; }
+    #view-burpee-poker.whammy-hit .felt, #view-guts.burn-hit .felt, #view-craps.burn-hit .felt { animation: none; }
   }
 </style>
 </Fragment>
@@ -200,6 +284,7 @@ import Base from '@shared/layouts/Base.astro';
   <symbol id="suit-D" viewBox="0 0 100 100"><path fill="currentColor" d="M50 2 L 86 50 L 50 98 L 14 50 Z"/></symbol>
   <symbol id="suit-S" viewBox="0 0 100 100"><path fill="currentColor" d="M50 3 C 78 28, 96 42, 96 60 C 96 74, 85 82, 73 82 C 63 82, 56 77, 53 71 C 54 81, 58 89, 67 97 L 33 97 C 42 89, 46 81, 47 71 C 44 77, 37 82, 27 82 C 15 82, 4 74, 4 60 C 4 42, 22 28, 50 3 Z"/></symbol>
   <symbol id="suit-C" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="27" r="21"/><circle cx="26" cy="58" r="21"/><circle cx="74" cy="58" r="21"/><circle cx="50" cy="52" r="12"/><path d="M47 55 C 46 76, 41 88, 32 97 L 68 97 C 59 88, 54 76, 53 55 Z"/></g></symbol>
+  <symbol id="icon-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></symbol>
   <symbol id="icon-star" viewBox="0 0 100 100"><path fill="currentColor" d="M50 4 L62 36 L96 38 L69 59 L79 93 L50 73 L21 93 L31 59 L4 38 L38 36 Z"/></symbol>
   <symbol id="icon-bolt" viewBox="0 0 100 100"><path fill="#ffd27a" stroke="#7a0618" stroke-width="4" stroke-linejoin="round" d="M60 4 L22 56 L46 56 L36 96 L80 40 L54 40 Z"/></symbol>
 </svg>
@@ -220,6 +305,7 @@ import Base from '@shared/layouts/Base.astro';
     <div id="lobby-tables" class="mt-8 grid sm:grid-cols-2 gap-4 text-left"></div>
 
     <p class="mt-10 text-sm" style="color:#5b8db8;">More tables on the way. Got an idea for one? Send them over to Goldschlager.</p>
+    <p class="mt-3 text-xs" style="color:#5b8db8;">Game calls use a computer-generated voice based on the <a class="underline" href="https://datashare.ed.ac.uk/handle/10283/3443">VCTK Corpus</a> (University of Edinburgh), <a class="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
 </main>
 
@@ -231,7 +317,7 @@ import Base from '@shared/layouts/Base.astro';
         <a href="#lobby" class="pill">&larr; Lobby</a>
         <h1 class="font-display font-bold text-2xl uppercase tracking-wide" style="color:#fff;">Burpee Poker</h1>
         <button type="button" id="bp-open-settings" class="pill" aria-label="Settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gear"/></svg>
           <span class="hidden sm:inline" id="bp-gear-label">Settings</span>
           <svg id="bp-lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </button>
@@ -282,7 +368,7 @@ import Base from '@shared/layouts/Base.astro';
       </div>
       <div id="bp-totals" class="mt-3 flex flex-wrap gap-2" hidden></div>
       <ol class="log mt-3" id="bp-log"></ol>
-      <p id="bp-log-empty" class="mt-3 text-sm" style="color:#5b8db8;">No cards drawn yet. Cut the deck.</p>
+      <p id="bp-log-empty" class="mt-3 text-sm" style="color:#3d6a94;">No cards drawn yet. Cut the deck.</p>
       <div class="mt-5 grid grid-cols-2 gap-2" id="bp-log-actions" hidden>
         <button type="button" id="bp-copy" class="font-bold px-4 py-3 rounded-lg" style="background:#1a3a5c; color:#e8f4f8;">Copy for Backblast</button>
         <button type="button" id="bp-newgame" class="font-bold px-4 py-3 rounded-lg" style="background:#ffffff; color:#1a3a5c; border:1px solid #a8c8e8;">New Game</button>
@@ -369,8 +455,307 @@ import Base from '@shared/layouts/Base.astro';
   </div>
 </div>
 
+<!-- ============ GUTS ============ -->
+<div id="view-guts" class="view" hidden>
+  <section class="felt felt-rail">
+    <div class="max-w-xl mx-auto px-4 pt-4 pb-8 text-center" id="gt-stage">
+      <div class="flex items-center justify-between gap-2">
+        <a href="#lobby" class="pill">&larr; Lobby</a>
+        <h1 class="font-display font-bold text-2xl uppercase tracking-wide" style="color:#fff;">Guts</h1>
+        <button type="button" id="gt-open-settings" class="pill" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gear"/></svg>
+          <span class="hidden sm:inline">Settings</span>
+        </button>
+      </div>
+      <div class="mt-4 flex justify-center gap-6 text-sm" id="gt-stats" style="color:#d8ecdf;">
+        <span class="stat">In deck <b id="gt-left">0</b></span>
+        <span class="stat">Hands <b id="gt-hands">0</b></span>
+        <span class="stat">Bets <b id="gt-range"></b></span>
+      </div>
+      <p id="gt-locked" class="note mt-3 text-left" role="status" hidden>Finish this hand first. Settings open up between hands.</p>
+
+      <div class="gt-row" id="gt-row">
+        <div class="gt-slot" id="gt-lo"></div>
+        <div class="gt-slot">
+          <div class="flip" id="gt-flip">
+            <div class="face front" id="gt-card"></div>
+            <div class="face back card-back"><img src="images/monarch%20logo%20transparent.png" alt=""></div>
+          </div>
+        </div>
+        <div class="gt-slot" id="gt-hi"></div>
+      </div>
+
+      <!-- Between hands -->
+      <div id="gt-screen-deal">
+        <p class="font-display font-bold text-3xl uppercase mt-6 gold">Got the guts?</p>
+        <p class="mt-1" id="gt-deal-note" style="color:#d8ecdf;"></p>
+        <button type="button" id="gt-deal" class="big-btn btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-6 px-6 py-4 rounded-xl">Deal Me In</button>
+      </div>
+
+      <!-- Bet, then call it -->
+      <div id="gt-screen-bet" hidden>
+        <p class="font-display font-bold text-xl uppercase mt-3 gold">Your bet</p>
+        <div class="gt-bet mt-1">
+          <button type="button" id="gt-minus" aria-label="Bet one less">&minus;</button>
+          <output id="gt-bet" aria-live="polite">10</output>
+          <button type="button" id="gt-plus" aria-label="Bet one more">+</button>
+        </div>
+        <div class="mt-3 flex justify-center gap-3" id="gt-quick"></div>
+        <p class="font-display font-bold text-xl uppercase mt-3 gold">Where does the next card land?</p>
+        <div class="mt-2 grid grid-cols-2 gap-3" id="gt-calls">
+          <button type="button" id="gt-inside" class="gt-call btn-gold rounded-xl">Inside<small id="gt-inside-range"></small></button>
+          <button type="button" id="gt-outside" class="gt-call gt-out rounded-xl">Outside<small id="gt-outside-range"></small></button>
+        </div>
+      </div>
+
+      <!-- Who pays -->
+      <div id="gt-screen-result" hidden>
+        <div class="task" aria-live="assertive">
+          <p class="task-sub gt-who" id="gt-who"></p>
+          <p class="task-main mt-1" id="gt-task"></p>
+          <p class="task-sub mt-2 text-lg" id="gt-sub"></p>
+        </div>
+        <button type="button" id="gt-done" class="big-btn btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-6 px-6 py-4 rounded-xl">Done &middot; Pass the Phone</button>
+        <div><button type="button" id="gt-undo" class="glove-link mt-4 font-semibold" style="color:#d8ecdf;">Misdeal? Undo this hand</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#e8f4f8;">
+    <div class="max-w-xl mx-auto px-4 py-10">
+      <h2 class="font-display font-bold text-2xl" style="color:#0d1b2a;">Hand History</h2>
+      <div id="gt-totals" class="mt-3"></div>
+      <ol class="log mt-3" id="gt-log"></ol>
+      <p id="gt-log-empty" class="mt-3 text-sm" style="color:#1a3a5c;">No hands played yet.</p>
+      <div class="mt-5 grid grid-cols-2 gap-2" id="gt-log-actions" hidden>
+        <button type="button" id="gt-copy" class="mid-btn font-bold px-4 py-3 rounded-lg" style="background:#1a3a5c; color:#e8f4f8;">Copy for Backblast</button>
+        <button type="button" id="gt-newgame" class="mid-btn font-bold px-4 py-3 rounded-lg" style="background:#ffffff; color:#1a3a5c; border:1px solid #a8c8e8;">New Game</button>
+      </div>
+      <p id="gt-copy-status" class="mt-2 text-sm" style="color:#1a3a5c;" aria-live="polite"></p>
+
+      <h2 class="font-display font-bold text-2xl mt-10" style="color:#0d1b2a;">How to Play</h2>
+      <ol class="mt-3 space-y-2 list-decimal pl-5" style="color:#1a3a5c;">
+        <li>The Q <b>sets the table</b>: an exercise for each suit, the smallest and largest bet, and how many Whammies are in the deck (none to start).</li>
+        <li>Circle up around one phone. The first PAX taps <b>Deal Me In</b> and gets two cards face up.</li>
+        <li>Bet your reps, then call it: will the next card land <b>inside</b> the two cards or <b>outside</b> them? Aces are high.</li>
+        <li>The next card's suit picks the exercise. <b>Right call:</b> the whole group does the bet. <b>Wrong call:</b> you do it alone.</li>
+        <li><b>Double burn:</b> if the next card matches either of your two cards, you do double the bet, whatever you called.</li>
+        <li><b>Whammy:</b> if one shows up in any spot, the bet is off and the whole group does the travel.</li>
+        <li>Pass the phone. You'll never be dealt a pair, two neighbors like 7 and 8, or a 2 and an Ace, because those leave nothing to guess.</li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<!-- GUTS: game opened with hands already played -->
+<div id="gt-resume" class="table-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gt-resume-title">
+    <h2 id="gt-resume-title" class="font-display font-bold text-2xl" style="color:#fff;">Game in progress</h2>
+    <p class="mt-2" style="color:#a8c8e8;" id="gt-resume-text"></p>
+    <div class="mt-6 grid gap-3">
+      <button type="button" id="gt-resume-continue" class="mid-btn btn-ghost font-bold px-4 py-3 rounded-xl">Continue This Game</button>
+      <button type="button" id="gt-resume-new" class="mid-btn btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">New Game &middot; Set the Table</button>
+    </div>
+  </div>
+</div>
+
+<!-- GUTS: settings -->
+<div id="gt-settings" class="table-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gt-settings-title">
+    <h2 id="gt-settings-title" class="font-display font-bold text-2xl" style="color:#fff;">Set the Table</h2>
+
+    <h3>Suits &rarr; exercise</h3>
+    <div class="mt-2 grid gap-2" id="gt-suit-fields"></div>
+
+    <h3>Bet limits</h3>
+    <p class="hint">Reps a player can bet on one hand. A double burn can go past the maximum.</p>
+    <div class="mt-2 grid grid-cols-2 gap-2">
+      <label class="text-sm">Minimum bet<input type="number" inputmode="numeric" min="1" max="200" class="field mt-1" id="gt-min"></label>
+      <label class="text-sm">Maximum bet<input type="number" inputmode="numeric" min="1" max="200" class="field mt-1" id="gt-max"></label>
+    </div>
+
+    <h3>Whammies</h3>
+    <p class="hint">Any Whammy that shows up, side or middle, sends the whole group on a travel. No bet is paid.</p>
+    <div class="mt-2 flex items-center gap-3">
+      <div class="stepper"><button type="button" id="gt-wh-minus" aria-label="Fewer whammies">&minus;</button><output id="gt-wh-count">0</output><button type="button" id="gt-wh-plus" aria-label="More whammies">+</button></div>
+      <span class="hint">Whammy cards in the deck. Changing this reshuffles.</span>
+    </div>
+    <div class="extra-opts" id="gt-whammy-opts">
+      <label class="text-sm block mt-2">Travel<select class="field mt-1" id="gt-whammy-ex"></select></label>
+      <input class="field mt-2 custom-ex" id="gt-custom-whammy" maxlength="40" placeholder="Type the Whammy travel" aria-label="Custom Whammy travel" autocomplete="off" hidden>
+    </div>
+
+    <h3>Effects</h3>
+    <div class="mt-2 grid gap-2">
+      <label class="opt"><input type="checkbox" id="gt-sound"><span>Card sounds</span></label>
+      <label class="opt"><input type="checkbox" id="gt-speak"><span>Read each hand out loud</span></label>
+    </div>
+
+    <div class="sheet-actions">
+      <button type="button" id="gt-defaults" class="mid-btn btn-ghost font-bold px-4 py-3 rounded-xl">Use Defaults</button>
+      <button type="button" id="gt-save" class="mid-btn btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">Ready to Play</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CRAPS ============ -->
+<div id="view-craps" class="view" hidden>
+  <section class="felt felt-rail">
+    <div class="max-w-xl mx-auto px-4 pt-4 pb-8 text-center" id="cr-stage">
+      <div class="flex items-center justify-between gap-2">
+        <a href="#lobby" class="pill">&larr; Lobby</a>
+        <h1 class="font-display font-bold text-2xl uppercase tracking-wide" style="color:#fff;">Craps</h1>
+        <button type="button" id="cr-open-settings" class="pill" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gear"/></svg>
+          <span class="hidden sm:inline">Settings</span>
+        </button>
+      </div>
+      <p id="cr-locked" class="note mt-3 text-left" role="status" hidden>The point is on. Settings open up once it's made or somebody sevens out.</p>
+
+      <div class="cr-throw" id="cr-throw">
+        <div class="cr-guy" id="cr-guy"><img src="images/casino/craps-shooter.webp" width="580" height="808" alt="The shooter, throwing the dice"></div>
+        <div class="cr-side">
+          <span class="cr-puck" id="cr-puck"></span>
+          <div class="cr-counts"><span class="stat">Shooter <b id="cr-shooter">1</b></span><span class="stat">Rolls <b id="cr-rolls">0</b></span></div>
+          <div class="cr-dice" id="cr-dice" role="img" aria-label="Dice">
+            <div class="die-fly"><div class="die-tilt"><div class="die" id="cr-die-0"></div></div></div>
+            <div class="die-fly"><div class="die-tilt"><div class="die" id="cr-die-1"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cr-body">
+        <p id="cr-screen-rolling" class="font-display font-bold text-3xl uppercase mt-6 gold" hidden>Come on, dice!</p>
+
+        <!-- Shooter's turn to roll -->
+        <div id="cr-screen-ready">
+          <p class="cr-head gold" id="cr-ready-head"></p>
+          <p class="mt-1 text-lg" id="cr-ready-note" style="color:#d8ecdf;"></p>
+          <button type="button" id="cr-roll" class="big-btn btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-5 px-6 py-4 rounded-xl">Roll the Dice</button>
+        </div>
+
+        <!-- Neither the point nor a 7: hold -->
+        <div id="cr-screen-hold" hidden>
+          <p class="cr-head gold" id="cr-hold-head"></p>
+          <p class="cr-clock" id="cr-clock" role="timer"></p>
+          <p class="mt-1 text-lg" id="cr-hold-note" style="color:#d8ecdf;"></p>
+          <button type="button" id="cr-skip" class="glove-link mt-4 font-semibold" style="color:#d8ecdf;">Skip the clock</button>
+        </div>
+
+        <!-- Somebody pays -->
+        <div id="cr-screen-pay" hidden>
+          <div class="task" style="margin-top:14px;" aria-live="assertive">
+            <p class="task-sub cr-head" id="cr-who"></p>
+            <p class="task-main mt-1" id="cr-task"></p>
+            <p class="task-sub mt-2 text-lg" id="cr-sub"></p>
+          </div>
+          <button type="button" id="cr-done" class="big-btn btn-gold font-display font-bold text-xl uppercase tracking-wide w-full max-w-sm mt-5 px-6 py-4 rounded-xl"></button>
+        </div>
+        <button type="button" id="cr-undo" class="glove-link mt-4 font-semibold" style="color:#d8ecdf;" hidden>Bad roll? Undo it</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#e8f4f8;">
+    <div class="max-w-xl mx-auto px-4 py-10">
+      <h2 class="font-display font-bold text-2xl" style="color:#0d1b2a;">Roll History</h2>
+      <div id="cr-totals" class="mt-3"></div>
+      <ol class="log mt-3" id="cr-log"></ol>
+      <p id="cr-log-empty" class="mt-3 text-sm" style="color:#1a3a5c;">No rolls yet.</p>
+      <div class="mt-5 grid grid-cols-2 gap-2" id="cr-log-actions" hidden>
+        <button type="button" id="cr-copy" class="mid-btn font-bold px-4 py-3 rounded-lg" style="background:#1a3a5c; color:#e8f4f8;">Copy for Backblast</button>
+        <button type="button" id="cr-newgame" class="mid-btn font-bold px-4 py-3 rounded-lg" style="background:#ffffff; color:#1a3a5c; border:1px solid #a8c8e8;">New Game</button>
+      </div>
+      <p id="cr-copy-status" class="mt-2 text-sm" style="color:#1a3a5c;" aria-live="polite"></p>
+
+      <h2 class="font-display font-bold text-2xl mt-10" style="color:#0d1b2a;">How to Play</h2>
+      <ol class="mt-3 space-y-2 list-decimal pl-5" style="color:#1a3a5c;">
+        <li>The Q <b>sets the table</b>, then hands the phone to the first shooter.</li>
+        <li><b>First roll, 7 or 11:</b> a natural. Everybody but the shooter pays, and the shooter rolls again.</li>
+        <li><b>First roll, 2, 3 or 12:</b> craps. The shooter pays alone, then rolls again.</li>
+        <li><b>First roll, anything else:</b> that number is the point, and everybody does its exercise.</li>
+        <li>With the point on, everybody <b>holds</b> while the shooter tries to roll it again. Tap the hold's name to see how it's done. With a <b>Random</b> hold, every new clock is a new hold. Any other number adds time to the clock before the next roll.</li>
+        <li><b>Make the point:</b> everybody but the shooter pays, and the shooter keeps the dice.</li>
+        <li><b>Seven out:</b> a 7 before the point burns the whole group. Pass the phone to the next shooter.</li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<!-- CRAPS: game opened with rolls already made -->
+<div id="cr-resume" class="table-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cr-resume-title">
+    <h2 id="cr-resume-title" class="font-display font-bold text-2xl" style="color:#fff;">Game in progress</h2>
+    <p class="mt-2" style="color:#a8c8e8;" id="cr-resume-text"></p>
+    <div class="mt-6 grid gap-3">
+      <button type="button" id="cr-resume-continue" class="mid-btn btn-ghost font-bold px-4 py-3 rounded-xl">Continue This Game</button>
+      <button type="button" id="cr-resume-new" class="mid-btn btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">New Game &middot; Set the Table</button>
+    </div>
+  </div>
+</div>
+
+<!-- CRAPS: how to do a hold -->
+<div id="how-tip" role="dialog" aria-labelledby="how-tip-title" hidden>
+  <button type="button" id="how-tip-close" aria-label="Close">&times;</button>
+  <h4 id="how-tip-title"></h4>
+  <div class="how-anim" id="how-tip-anim"></div>
+  <p id="how-tip-body"></p>
+</div>
+
+<!-- CRAPS: settings -->
+<div id="cr-settings" class="table-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cr-settings-title">
+    <h2 id="cr-settings-title" class="font-display font-bold text-2xl" style="color:#fff;">Set the Table</h2>
+
+    <button type="button" id="cr-random-all" class="mid-btn btn-ghost font-bold w-full mt-4 px-4 py-3 rounded-xl">Randomize every exercise and the hold</button>
+    <p class="hint mt-2">Or pick <b>Random</b> in any list below. A new one is drawn each time it comes up.</p>
+
+    <h3>Points &rarr; exercise</h3>
+    <div class="mt-2 grid gap-2" id="cr-point-fields"></div>
+
+    <h3>Natural (7 or 11)</h3>
+    <p class="hint">Everybody but the shooter.</p>
+    <div class="mt-2" id="cr-nat-field"></div>
+    <div class="mt-3 flex items-center gap-3">
+      <div class="stepper"><button type="button" id="cr-per-minus" aria-label="Fewer reps">&minus;</button><output id="cr-per">1</output><button type="button" id="cr-per-plus" aria-label="More reps">+</button></div>
+      <span class="hint" id="cr-per-hint"></span>
+    </div>
+
+    <h3>Hold while the point is on</h3>
+    <select class="field mt-2" id="cr-hold-ex" aria-label="Hold"></select>
+    <input class="field mt-2 custom-ex" id="cr-custom-hold" maxlength="40" placeholder="Type the hold" aria-label="Custom hold" autocomplete="off" hidden>
+    <div id="cr-hold-how"><div class="how-anim" id="cr-hold-anim"></div><p id="cr-hold-text"></p></div>
+    <div class="mt-3 flex items-center gap-3">
+      <div class="stepper"><button type="button" id="cr-secs-minus" aria-label="Less time">&minus;</button><output id="cr-secs">2</output><button type="button" id="cr-secs-plus" aria-label="More time">+</button></div>
+      <span class="hint" id="cr-secs-hint"></span>
+    </div>
+
+    <h3>Craps (2, 3 or 12)</h3>
+    <p class="hint">The shooter alone.</p>
+    <div class="mt-2" id="cr-craps-field"></div>
+    <label class="text-sm block mt-2">Reps<input type="number" inputmode="numeric" min="1" max="200" class="field mt-1" id="cr-craps-reps"></label>
+
+    <h3>Seven out</h3>
+    <p class="hint">Everybody, then the phone moves on.</p>
+    <div class="mt-2" id="cr-seven-field"></div>
+    <label class="text-sm block mt-2">Reps<input type="number" inputmode="numeric" min="1" max="200" class="field mt-1" id="cr-seven-reps"></label>
+
+    <h3>Effects</h3>
+    <div class="mt-2 grid gap-2">
+      <label class="opt"><input type="checkbox" id="cr-sound"><span>Dice sounds</span></label>
+      <label class="opt"><input type="checkbox" id="cr-speak"><span>Call each roll out loud</span></label>
+    </div>
+
+    <div class="sheet-actions">
+      <button type="button" id="cr-defaults" class="mid-btn btn-ghost font-bold px-4 py-3 rounded-xl">Use Defaults</button>
+      <button type="button" id="cr-save" class="mid-btn btn-gold font-display font-bold text-lg uppercase tracking-wide px-4 py-3 rounded-xl">Ready to Roll</button>
+    </div>
+  </div>
+</div>
+
 <!-- FOOTER -->
 <Fragment slot="after-footer">
+<script is:inline src="js/exercise-anim.js?v=4043e601"></script>
 <script is:inline>
 (function () {
   'use strict';
@@ -389,9 +774,15 @@ import Base from '@shared/layouts/Base.astro';
         <text x="33" y="27" font-family="Oswald, sans-serif" font-weight="700" font-size="13" fill="#111">A</text>
         <svg x="36" y="28" width="24" height="24" viewBox="0 0 100 100"><use href="#suit-S" color="#111"/></svg></g>
       <circle cx="66" cy="66" r="13" fill="#c8102e" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="66" cy="66" r="7" fill="#fff"/></svg>`,
-    dice: `<svg viewBox="0 0 84 84" aria-hidden="true" opacity="0.55"><rect x="12" y="22" width="34" height="34" rx="7" fill="none" stroke="#a8c8e8" stroke-width="3" transform="rotate(-12 29 39)"/>
-      <rect x="40" y="30" width="34" height="34" rx="7" fill="none" stroke="#a8c8e8" stroke-width="3" transform="rotate(14 57 47)"/>
-      <g fill="#a8c8e8"><circle cx="22" cy="32" r="3"/><circle cx="30" cy="40" r="3"/><circle cx="37" cy="47" r="3"/><circle cx="50" cy="40" r="3"/><circle cx="64" cy="54" r="3"/></g></svg>`,
+    guts: `<svg viewBox="0 0 84 84" aria-hidden="true">
+      <rect x="4" y="20" width="30" height="44" rx="4" fill="#fffdf7" stroke="#d4af37" stroke-width="1.5"/><rect x="50" y="20" width="30" height="44" rx="4" fill="#fffdf7" stroke="#d4af37" stroke-width="1.5"/>
+      <g font-family="Oswald, sans-serif" font-weight="700" font-size="22" text-anchor="middle"><text x="19" y="50" fill="#c8102e">5</text><text x="65" y="50" fill="#111">J</text></g>
+      <rect x="27" y="12" width="30" height="44" rx="4" fill="#1a3a5c" stroke="#fff" stroke-width="2.5"/><text x="42" y="43" font-family="Oswald, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#f3d98b">?</text></svg>`,
+    dice: `<svg viewBox="0 0 84 84" aria-hidden="true">
+      <g transform="rotate(-12 28 50)"><rect x="6" y="28" width="42" height="42" rx="8" fill="#c8102e" stroke="#fff" stroke-width="2.5"/>
+        <g fill="#fff"><circle cx="17" cy="39" r="4"/><circle cx="37" cy="39" r="4"/><circle cx="27" cy="49" r="4"/><circle cx="17" cy="59" r="4"/><circle cx="37" cy="59" r="4"/></g></g>
+      <g transform="rotate(14 58 34)"><rect x="40" y="12" width="38" height="38" rx="7" fill="#c8102e" stroke="#fff" stroke-width="2.5"/>
+        <g fill="#fff"><circle cx="50" cy="22" r="4"/><circle cx="68" cy="40" r="4"/></g></g></svg>`,
     wheel: `<svg viewBox="0 0 84 84" aria-hidden="true" opacity="0.55"><circle cx="42" cy="42" r="32" fill="none" stroke="#a8c8e8" stroke-width="3"/>
       <circle cx="42" cy="42" r="20" fill="none" stroke="#a8c8e8" stroke-width="2"/><circle cx="42" cy="42" r="5" fill="#a8c8e8"/>
       <g stroke="#a8c8e8" stroke-width="2"><path d="M42 10V22M42 62V74M10 42H22M62 42H74M19 19L28 28M56 56L65 65M65 19L56 28M28 56L19 65"/></g></svg>`,
@@ -399,8 +790,11 @@ import Base from '@shared/layouts/Base.astro';
   const GAMES = [
     { id: 'burpee-poker', name: 'Burpee Poker', art: 'poker', open: true,
       desc: 'Pass the phone and cut the deck. The suit picks the exercise, the card picks the reps, and the whole PAX pays.' },
-    { id: 'soon-1', name: 'Coming Soon', art: 'dice', open: false, desc: 'A new table is being built.' },
-    { id: 'soon-2', name: 'Coming Soon', art: 'wheel', open: false, desc: 'A new table is being built.' },
+    { id: 'guts', name: 'Guts', art: 'guts', open: true,
+      desc: 'Two cards up. Bet your reps and call it: inside or outside? Right, the group pays. Wrong, you pay. Match a card and you double burn.' },
+    { id: 'craps', name: 'Craps', art: 'dice', open: true,
+      desc: 'Roll a point and the whole PAX pays it, then holds a plank while the shooter chases it. Seven out and everybody burns.' },
+    { id: 'soon-1', name: 'Coming Soon', art: 'wheel', open: false, desc: 'A new table is being built.' },
   ];
 
   function renderLobby() {
@@ -440,13 +834,13 @@ import Base from '@shared/layouts/Base.astro';
   const CUSTOM = '__custom__';
   const CUSTOM_LABEL = 'Custom (type your own)…';
   const MAX_CUSTOM = 40;
-  const customText = (key) => String((S.custom && S.custom[key]) || '').trim().slice(0, MAX_CUSTOM);
-  // Suit choices: the non-travel exercises in the PAX Library glossary (sections 4-7), plus Player's Choice.
+  const customText = (key, st = S) => String((st.custom && st.custom[key]) || '').trim().slice(0, MAX_CUSTOM);
+  // Suit choices: the non-travel exercises in the PAX Library glossary (sections 4-7), plus Blockees and Player's Choice.
   const SUIT_EXERCISES = [
     ['Upper Body', ['Carolina Dry Docks', 'Derkins', 'Diamond Merkins', 'Hand-Release Merkins', 'Incline Merkins', 'Merkins', 'Peter Parkers', 'Ranger Merkins', 'Werkins']],
     ['Core', ['American Hammers', 'BBSUs', 'Flutter Kicks', 'Freddy Mercurys', 'Hello Dollys', 'LBCs', 'Plankorama', 'Protractors', 'Rosalitas']],
     ['Lower Body', ['Air Squats', 'Al Gores', 'Bobby Hurleys', 'Bonnie Blairs', 'Hillbillies', 'Imperial Stormtroopers', 'Monkey Humpers']],
-    ['Full Body', ['Burpees', 'Groiners', 'Side Straddle Hops', 'Smurf Jacks']],
+    ['Full Body', ['Blockees', 'Burpees', 'Groiners', 'Side Straddle Hops', 'Smurf Jacks']],
   ];
   // Joker / Whammy choices: the travels already on the site (PAX Library glossary + Burpee Timebomb), plus Run a Lap, Player's Choice and Random.
   const TRAVELS = ['Bear Crawl', 'Crab Walk', 'Gorilla Walk', 'Lunge Walk', 'Murder Bunnies', 'Farmer Carry', 'Rifle Carry', 'Burpee Broad Jumps',
@@ -457,14 +851,14 @@ import Base from '@shared/layouts/Base.astro';
   const travel = (v, d) => (TRAVEL_CHOICES.includes(v) || v === CUSTOM ? v : d);
   // Random picks an actual travel each time a card is drawn (never Player's Choice).
   // Custom uses the typed-in exercise, or the default if the box was left empty.
-  const drawTravel = (v, d, key) => {
+  const drawTravel = (v, d, key, st = S) => {
     const t = travel(v, d);
-    if (t === CUSTOM) return customText(key) || d;
+    if (t === CUSTOM) return customText(key, st) || d;
     return t === RANDOM ? TRAVELS[Math.floor(Math.random() * TRAVELS.length)] : t;
   };
   const SUIT_CHOICES = SUIT_EXERCISES.flatMap(([, list]) => list).concat(PLAYERS_CHOICE);
-  const suitPick = (s) => (SUIT_CHOICES.includes(S.suits[s]) || S.suits[s] === CUSTOM ? S.suits[s] : DEFAULTS.suits[s]);
-  const suitEx = (s) => (suitPick(s) === CUSTOM ? customText(s) || DEFAULTS.suits[s] : suitPick(s));
+  const suitPick = (s, st = S) => (SUIT_CHOICES.includes(st.suits[s]) || st.suits[s] === CUSTOM ? st.suits[s] : DEFAULTS.suits[s]);
+  const suitEx = (s, st = S) => (suitPick(s, st) === CUSTOM ? customText(s, st) || DEFAULTS.suits[s] : suitPick(s, st));
   const SET_KEY = 'monarch-casino-burpee-poker-settings';
   const GAME_KEY = 'monarch-casino-burpee-poker-game';
 
@@ -576,17 +970,18 @@ import Base from '@shared/layouts/Base.astro';
     .forEach((n) => { new Image().src = `images/casino/${n}.jpg`; });   // warm the cache so the first flip isn't blank   // warm the cache so the first flip isn't blank
 
   /* ---- sound + voice ---- */
+  const fx = () => (TABLES[currentView] ? TABLES[currentView].settings : S);   // each table has its own sound and voice switches
   let ac = null;
   // An audio context even when card sounds are off, for the recorded clips.
   function unlockAudio() {
-    if (!S.speak) return null;
+    if (!fx().speak) return null;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     try { ac = ac || new AC(); if (ac.state === 'suspended') ac.resume(); } catch (e) { return null; }
     return ac;
   }
   function audio() {
-    if (!S.sound) return null;
+    if (!fx().sound) return null;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     try { ac = ac || new AC(); if (ac.state === 'suspended') ac.resume(); } catch (e) { return null; }
@@ -619,15 +1014,70 @@ import Base from '@shared/layouts/Base.astro';
   // All 52 card names in one file, as [start, length] in seconds for Ace to King of each suit.
   const CARDS_CLIP = 'audio/casino/cards.m4a?v=f2f7b7b7';
   const CARD_CUES = {
-    S: [[0.16, 1.21], [1.52, 1.05], [2.73, 1.04], [3.92, 1.13], [5.2, 1.14], [6.49, 1.21], [7.85, 1.22], [9.22, 1.07], [10.45, 1.22], [11.82, 1.08], [13.05, 1.18], [14.38, 1.1], [15.63, 1.14]],
-    H: [[16.91, 1.38], [18.44, 1.15], [19.74, 1.24], [21.12, 1.24], [22.52, 1.3], [23.97, 1.34], [25.46, 1.34], [26.96, 1.04], [28.14, 1.24], [29.54, 1.12], [30.81, 1.38], [32.33, 1.22], [33.71, 1.18]],
-    D: [[35.03, 1.4], [36.58, 1.16], [37.9, 1.28], [39.33, 1.36], [40.84, 1.2], [42.19, 1.26], [43.6, 1.39], [45.13, 1.06], [46.34, 1.28], [47.77, 1.08], [49, 1.32], [50.48, 1.25], [51.87, 1.21]],
-    C: [[53.23, 1.02], [54.4, 0.71], [55.26, 1.05], [56.46, 0.75], [57.36, 1], [58.51, 0.86], [59.52, 1.25], [60.93, 1], [62.07, 0.91], [63.13, 1.15], [64.44, 1.02], [65.61, 1.18], [66.94, 1.13]],
+    S: [[0.15, 0.978], [1.328, 1.048], [2.576, 0.928], [3.704, 1.008], [4.912, 1.008], [6.119, 1.078], [7.397, 1.078], [8.675, 1.018], [9.893, 1.138], [11.23, 0.988], [12.418, 1.018], [13.636, 1.008], [14.844, 0.978]],
+    H: [[16.022, 0.918], [17.14, 0.978], [18.318, 0.748], [19.266, 0.998], [20.464, 0.818], [21.482, 1.088], [22.77, 0.978], [23.948, 0.858], [25.006, 0.978], [26.184, 0.888], [27.272, 0.948], [28.42, 0.898], [29.518, 0.888]],
+    D: [[30.606, 1.018], [31.824, 1.008], [33.032, 0.978], [34.21, 0.978], [35.388, 0.978], [36.566, 1.148], [37.913, 1.058], [39.171, 1.018], [40.389, 1.068], [41.656, 0.938], [42.794, 1.008], [44.002, 0.988], [45.19, 0.988]],
+    C: [[46.378, 0.888], [47.466, 0.928], [48.594, 0.778], [49.572, 0.888], [50.661, 0.918], [51.779, 0.988], [52.967, 1.018], [54.184, 0.877], [55.261, 1.018], [56.479, 0.868], [57.547, 0.908], [58.655, 0.868], [59.723, 0.908]],
+  };
+  // Everything else the tables say is joined together from the pieces in this one recording: phrase -> [start, length].
+  // Voice: speaker p284 from the VCTK Corpus (CC BY 4.0, credited in the lobby), made with Piper.
+  const VOICE_CLIP = 'audio/casino/voice.m4a?v=00000000';
+  const VOICE_CUES = {
+    "1": [0.15, 0.479], "2": [0.829, 0.389], "3": [1.418, 0.299], "4": [1.918, 0.349], "5": [2.467, 0.309], "6": [2.977, 0.639], "7": [3.815, 0.519],
+    "8": [4.534, 0.439], "9": [5.173, 0.509], "10": [5.882, 0.449], "11": [6.531, 0.529], "12": [7.26, 0.419], "13": [7.88, 0.559], "14": [8.638, 0.509],
+    "15": [9.347, 0.499], "16": [10.046, 0.728], "17": [10.975, 0.768], "18": [11.943, 0.569], "19": [12.712, 0.768], "20": [13.68, 0.579],
+    "21": [14.459, 0.699], "22": [15.358, 0.709], "23": [16.266, 0.738], "24": [17.205, 0.728], "25": [18.133, 0.659], "26": [18.992, 0.878],
+    "27": [20.07, 0.788], "28": [21.058, 0.848], "29": [22.107, 0.788], "30": [23.095, 0.459], "31": [23.754, 0.639], "32": [24.593, 0.629],
+    "33": [25.421, 0.649], "34": [26.27, 0.589], "35": [27.059, 0.659], "36": [27.918, 0.868], "37": [28.986, 0.768], "38": [29.954, 0.699],
+    "39": [30.853, 0.748], "40": [31.801, 0.459], "41": [32.46, 0.639], "42": [33.299, 0.619], "43": [34.118, 0.639], "44": [34.956, 0.639],
+    "45": [35.795, 0.649], "46": [36.644, 0.818], "47": [37.662, 0.709], "48": [38.57, 0.639], "49": [39.409, 0.719], "50": [40.328, 0.449],
+    "51": [40.977, 0.629], "52": [41.805, 0.639], "53": [42.644, 0.669], "54": [43.513, 0.629], "55": [44.341, 0.659], "56": [45.2, 0.818],
+    "57": [46.218, 0.728], "58": [47.147, 0.619], "59": [47.966, 0.679], "60": [48.844, 0.689], "61": [49.733, 0.848], "62": [50.781, 0.798],
+    "63": [51.779, 0.898], "64": [52.877, 0.838], "65": [53.916, 0.818], "66": [54.934, 1.078], "67": [56.212, 0.898], "68": [57.31, 0.818],
+    "69": [58.328, 0.878], "70": [59.406, 0.629], "71": [60.235, 0.788], "72": [61.223, 0.868], "73": [62.291, 0.898], "74": [63.389, 0.808],
+    "75": [64.398, 0.858], "76": [65.456, 1.038], "77": [66.694, 0.848], "78": [67.742, 0.629], "79": [68.571, 0.808], "80": [69.579, 0.519],
+    "81": [70.298, 0.629], "82": [71.127, 0.719], "83": [72.045, 0.699], "84": [72.944, 0.679], "85": [73.822, 0.689], "86": [74.711, 0.888],
+    "87": [75.799, 0.699], "88": [76.697, 0.738], "89": [77.636, 0.748], "90": [78.584, 0.609], "91": [79.393, 0.689], "92": [80.282, 0.788],
+    "93": [81.27, 0.818], "94": [82.288, 0.709], "95": [83.197, 0.699], "96": [84.095, 0.968], "97": [85.263, 0.768], "98": [86.232, 0.778],
+    "99": [87.21, 0.828], "100": [88.238, 0.579], "200": [89.017, 0.689], "300": [89.906, 0.709], "400": [90.814, 0.619],
+    "carolina dry docks": [91.633, 1.297], "derkins": [93.13, 0.719], "diamond merkins": [94.049, 1.068], "hand-release merkins": [95.316, 1.177],
+    "incline merkins": [96.694, 1.058], "merkins": [97.952, 0.758], "peter parkers": [98.91, 0.988], "ranger merkins": [100.098, 1.058],
+    "werkins": [101.356, 0.719], "american hammers": [102.274, 1.207], "big boy sit-ups": [103.681, 1.108], "flutter kicks": [104.989, 0.808],
+    "freddy mercurys": [105.997, 1.038], "hello dollys": [107.235, 0.968], "lbcs": [108.403, 1.138], "plankorama": [109.741, 0.818],
+    "protractors": [110.759, 0.898], "rosalitas": [111.857, 1.038], "air squats": [113.095, 0.948], "al gores": [114.243, 0.728],
+    "bobby hurleys": [115.171, 0.878], "bonnie blairs": [116.249, 0.858], "hillbillies": [117.308, 0.699], "imperial stormtroopers": [118.206, 1.277],
+    "monkey humpers": [119.683, 0.998], "blockees": [120.881, 0.699], "burpees": [121.78, 0.699], "groiners": [122.678, 0.768],
+    "side straddle hops": [123.647, 1.277], "smurf jacks": [125.124, 1.108], "reps player's choice": [126.432, 1.237], "bear crawl": [127.869, 0.609],
+    "crab walk": [128.678, 0.768], "gorilla walk": [129.646, 0.848], "lunge walk": [130.694, 0.808], "murder bunnies": [131.703, 0.898],
+    "farmer carry": [132.801, 0.798], "rifle carry": [133.799, 0.908], "burpee broad jumps": [134.907, 1.068], "run a lap": [136.175, 0.569],
+    "player's choice": [136.944, 1.008], "jack": [138.151, 0.509], "queen": [138.86, 0.439], "and 4": [139.5, 0.599], "and 5": [140.298, 0.579],
+    "and 6": [141.077, 0.768], "and 7": [142.046, 0.659], "and 8": [142.904, 0.738], "and 9": [143.843, 0.649], "and 10": [144.691, 0.659],
+    "and jack": [145.55, 0.649], "and queen": [146.399, 0.609], "and king": [147.207, 0.559], "and ace": [147.966, 0.748],
+    "inside or outside": [148.915, 1.217], "right call everybody does": [150.332, 2.175], "wrong call you do": [152.707, 1.786],
+    "double burn! you do": [154.693, 1.666], "2!": [156.56, 0.389], "3!": [157.149, 0.309], "4!": [157.658, 0.349], "5!": [158.208, 0.339],
+    "6!": [158.747, 0.699], "7!": [159.646, 0.459], "8!": [160.305, 0.529], "9!": [161.034, 0.449], "10!": [161.683, 0.429], "11!": [162.312, 0.499],
+    "12!": [163.011, 0.449], "natural everybody but the shooter": [163.66, 2.465], "craps the shooter pays alone": [166.325, 2.125],
+    "point made everybody but the shooter": [168.65, 2.604], "seven out everybody pays": [171.454, 2.534], "the point is 4 everybody pays": [174.188, 2.704],
+    "the point is 5 everybody pays": [177.092, 2.714], "the point is 6 everybody pays": [180.006, 2.724],
+    "the point is 8 everybody pays": [182.93, 2.674], "the point is 9 everybody pays": [185.804, 2.644],
+    "the point is 10 everybody pays": [188.649, 2.674], "everybody hold": [191.523, 0.898], "shooter needs a 4": [192.621, 1.088],
+    "shooter needs a 5": [193.908, 1.018], "shooter needs a 6": [195.126, 1.138], "shooter needs an 8": [196.464, 1.138],
+    "shooter needs a 9": [197.801, 1.118], "shooter needs a 10": [199.119, 1.058], "hold for": [200.377, 0.559], "new hold": [201.135, 0.579],
+    "for": [201.914, 0.329], "seconds": [202.444, 0.738], "roll still holding": [203.382, 1.886], "plank": [205.468, 0.469],
+    "forearm plank": [206.137, 0.798], "side plank": [207.135, 0.679], "reverse plank": [208.014, 0.898], "merkin hold": [209.112, 0.818],
+    "one-leg plank": [210.13, 0.908], "one-arm plank": [211.238, 0.758], "long plank": [212.197, 0.748], "bear hold": [213.145, 0.699],
+    "bird dog": [214.044, 0.758], "down dog": [215.002, 0.649], "crab hold": [215.851, 0.758], "hollow hold": [216.809, 0.659],
+    "boat hold": [217.668, 0.599], "six inches": [218.467, 1.068], "superman": [219.734, 0.699], "crunch hold": [220.633, 0.689],
+    "dead bug": [221.522, 0.679], "al gore": [222.4, 0.589], "sumo squat hold": [223.189, 1.008], "catcher hold": [224.397, 0.788],
+    "lunge hold": [225.385, 0.768], "flamingo": [226.354, 0.569], "airplane": [227.122, 0.599], "calf raise hold": [227.921, 0.918],
+    "glute bridge": [229.039, 0.818], "one-leg bridge": [230.057, 1.058], "t hold": [231.315, 0.589], "front hold": [232.104, 0.659],
+    "overhead hold": [232.963, 0.868], "prayer press": [234.031, 0.838], "wall sit": [235.069, 0.699], "balls to the wall": [235.968, 0.968],
+    "dead hang": [237.136, 0.649], "chin-up hold": [237.984, 0.679],
   };
   const clipBufs = {}, clipLoading = {};
-  function loadClips(a) {
+  function loadClips(a, urls) {
     if (!a) return;
-    [WHAMMY_CLIP].concat(S.speak ? [CARDS_CLIP] : [], S.speak && jokerN() ? JOKER_CLIPS : []).forEach((url) => {
+    (urls || [WHAMMY_CLIP].concat(fx().speak ? [CARDS_CLIP, VOICE_CLIP] : [], fx().speak && jokerN() ? JOKER_CLIPS : [])).forEach((url) => {
       if (clipBufs[url] || clipLoading[url]) return;
       clipLoading[url] = fetch(url).then((r) => r.arrayBuffer())
         .then((data) => new Promise((ok, bad) => a.decodeAudioData(data, ok, bad)))
@@ -664,7 +1114,7 @@ import Base from '@shared/layouts/Base.astro';
     const pr = el.play(); if (pr) pr.catch(() => finish(false));
   }
   function sndWhammy() {
-    if (!S.sound && !S.speak) return;
+    if (!fx().sound && !fx().speak) return;
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
     playClip(WHAMMY_CLIP);
   }
@@ -678,14 +1128,14 @@ import Base from '@shared/layouts/Base.astro';
     return (lastJokerClip = jokerBag.pop());
   }
   function sayJoker(text) {
-    if (!S.speak) return;
+    if (!fx().speak) return;
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
     playClip(nextJokerClip(), (played) => say(played ? text : 'Joker! ' + text));
   }
   // Names the card with its recorded clip, then reads the exercise. If the clips are still loading it waits up to
   // 1.5 seconds, then has the voice read the whole thing.
   function sayCard(l, tries = 0) {
-    if (!S.speak) return;
+    if (!fx().speak) return;
     if (!clipBufs[CARDS_CLIP] && clipLoading[CARDS_CLIP] && tries < 15) { revealT = setTimeout(() => sayCard(l, tries + 1), 100); return; }
     const [suit, rank] = l.id.split(':');
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
@@ -694,14 +1144,52 @@ import Base from '@shared/layouts/Base.astro';
   // iPhones only allow delayed speech once something has been spoken from a tap, so speak silence on the first draw.
   let speechPrimed = false;
   function primeSpeech() {
-    if (speechPrimed || !S.speak || !window.speechSynthesis) return;
+    if (speechPrimed || !fx().speak || !window.speechSynthesis) return;
     speechPrimed = true;
     try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
   }
   function sndJoker() { [660, 880, 1320].forEach((f, i) => setTimeout(() => sndTone('triangle', f, f, 0.18, 0.2), i * 90)); }
-  function say(text) {
+  // Splits a line into recorded pieces, longest match first. Null if any part wasn't recorded, such as a typed-in exercise.
+  function voiceParts(text) {
+    const words = text.toLowerCase().split(/\s+/).flatMap((raw) => {
+      const w = raw.replace(/[.,?]+$/, ''), gap = /[.!?]$/.test(raw) ? 0.28 : /,$/.test(raw) ? 0.12 : 0.02;
+      const n = /^\d+$/.test(w) ? +w : 0;
+      return n > 100 && n % 100 ? [{ w: String(n - n % 100), gap: 0 }, { w: String(n % 100), gap }] : [{ w, gap }];
+    });
+    const parts = [];
+    for (let i = 0; i < words.length;) {
+      let j = words.length, cue;
+      while (j > i && !(cue = VOICE_CUES[words.slice(i, j).map((x) => x.w).join(' ')])) j--;
+      if (j === i) return null;
+      parts.push({ cue, gap: words[j - 1].gap });
+      i = j;
+    }
+    return parts;
+  }
+  function playVoice(parts) {
+    stopClip();
+    if (ac.state === 'suspended') ac.resume();
+    let t = ac.currentTime + 0.03;
+    const t0 = t, srcs = parts.map(({ cue, gap }) => {
+      const src = ac.createBufferSource(); src.buffer = clipBufs[VOICE_CLIP]; src.connect(ac.destination);
+      src.start(t, cue[0], cue[1]); t += cue[1] + gap;
+      return src;
+    });
+    const c = clip = { stop() { srcs.forEach((s) => { try { s.stop(); } catch (e) {} }); }, timer: 0 };
+    c.timer = setTimeout(() => { if (clip === c) stopClip(); }, (t - t0) * 1000 + 1000);
+  }
+  // Reads a line with the recorded voice, or the phone's own voice if part of it wasn't recorded or the recording
+  // isn't ready within 1.5 seconds.
+  function say(text, tries = 0) {
+    if (!fx().speak) return;
+    const parts = voiceParts(text);
+    if (parts && ac && clipBufs[VOICE_CLIP]) {
+      try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+      playVoice(parts); return;
+    }
+    if (parts && clipLoading[VOICE_CLIP] && tries < 15) { revealT = setTimeout(() => say(text, tries + 1), 100); return; }
     const sp = window.speechSynthesis;
-    if (!S.speak || !sp) return;
+    if (!sp) return;
     try { sp.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 1; sp.speak(u); } catch (e) {}
   }
 
@@ -711,7 +1199,7 @@ import Base from '@shared/layouts/Base.astro';
     try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) {}
   }
   function unlockScreen() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && currentView === 'burpee-poker') lockScreen(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && currentView !== 'lobby') lockScreen(); });
 
   /* ---- the fan (cut the deck) ---- */
   const fan = $('bp-fan');
@@ -924,23 +1412,23 @@ import Base from '@shared/layouts/Base.astro';
     [...counts].forEach(([ex, n]) => lines.push(`${ex} x${n}`));
     lines.push('', 'f3-monarchstl.com/monarch-casino.html');
     const text = lines.join('\n');
-    const status = $('bp-copy-status');
+    copyText(text, $('bp-copy-status'));
+  });
+
+  /* ---- settings ---- */
+  async function copyText(text, status) {
     try { await navigator.clipboard.writeText(text); status.textContent = 'Copied. Paste it into your backblast.'; }
     catch (e) {
       const ta = el('textarea'); ta.value = text; document.body.append(ta); ta.select();
       try { document.execCommand('copy'); status.textContent = 'Copied. Paste it into your backblast.'; } catch (e2) { status.textContent = 'Copy failed. Long-press to copy:\n' + text; }
       ta.remove();
     }
-  });
+  }
 
-  /* ---- settings ---- */
-  const suitWrap = $('bp-suit-fields');
-  SUITS.forEach((s) => {
-    const row = el('label', 'suit-row');
-    const badge = el('span', 'suit-badge' + (RED[s] ? ' red' : '')); badge.innerHTML = svgUse('suit-' + s);
-    badge.title = SUIT_NAME[s];
-    const inp = el('select', 'field'); inp.id = 'bp-suit-' + s;
-    inp.setAttribute('aria-label', SUIT_NAME[s] + ' exercise');
+  // An exercise list, plus the box for a custom one. Used by every table.
+  function exercisePicker(id, customId, label) {
+    const inp = el('select', 'field'); inp.id = id;
+    inp.setAttribute('aria-label', label + ' exercise');
     SUIT_EXERCISES.forEach(([group, list]) => {
       const og = el('optgroup'); og.label = group;
       list.forEach((x) => { const o = el('option', null, x); o.value = x; og.append(o); });
@@ -948,11 +1436,23 @@ import Base from '@shared/layouts/Base.astro';
     });
     const pc = el('option', null, PLAYERS_CHOICE); pc.value = PLAYERS_CHOICE; inp.append(pc);
     const cu = el('option', null, CUSTOM_LABEL); cu.value = CUSTOM; inp.append(cu);
-    inp.addEventListener('change', () => { S.suits[s] = inp.value; saveSettings(); syncCustom(); });
-    const box = el('input', 'field mt-2 custom-ex'); box.id = 'bp-custom-' + s; box.maxLength = MAX_CUSTOM; box.autocomplete = 'off';
-    box.placeholder = 'Type the ' + SUIT_NAME[s] + ' exercise'; box.setAttribute('aria-label', 'Custom ' + SUIT_NAME[s] + ' exercise'); box.hidden = true;
+    const box = el('input', 'field mt-2 custom-ex'); box.id = customId; box.maxLength = MAX_CUSTOM; box.autocomplete = 'off';
+    box.placeholder = 'Type the ' + label + ' exercise'; box.setAttribute('aria-label', 'Custom ' + label + ' exercise'); box.hidden = true;
     const col = el('div'); col.append(inp, box);
-    row.append(badge, col); suitWrap.append(row);
+    return { inp, box, col };
+  }
+  // The same, beside a suit badge.
+  function suitRow(prefix, s) {
+    const row = el('label', 'suit-row');
+    const badge = el('span', 'suit-badge' + (RED[s] ? ' red' : '')); badge.innerHTML = svgUse('suit-' + s);
+    badge.title = SUIT_NAME[s];
+    const { inp, box, col } = exercisePicker(prefix + '-suit-' + s, prefix + '-custom-' + s, SUIT_NAME[s]);
+    row.append(badge, col); return { row, inp, box };
+  }
+  SUITS.forEach((s) => {
+    const { row, inp } = suitRow('bp', s);
+    inp.addEventListener('change', () => { S.suits[s] = inp.value; saveSettings(); syncCustom(); });
+    $('bp-suit-fields').append(row);
   });
   // Custom exercise boxes: shown only while their picker is set to Custom.
   const CUSTOM_FIELDS = [['S', 'bp-suit-S'], ['H', 'bp-suit-H'], ['D', 'bp-suit-D'], ['C', 'bp-suit-C'], ['joker', 'bp-joker-ex'], ['whammy', 'bp-whammy-ex']];
@@ -987,7 +1487,7 @@ import Base from '@shared/layouts/Base.astro';
   $('bp-jokers').addEventListener('change', (e) => { S.jokers = e.target.checked; saveSettings(); syncExtras(); compChanged(); });
   $('bp-whammies').addEventListener('change', (e) => { S.whammiesOn = e.target.checked; saveSettings(); syncExtras(); compChanged(); });
   $('bp-sound').addEventListener('change', (e) => { S.sound = e.target.checked; saveSettings(); });
-  $('bp-speak').addEventListener('change', (e) => { S.speak = e.target.checked; saveSettings(); if (!S.speak) try { speechSynthesis.cancel(); } catch (err) {} });
+  $('bp-speak').addEventListener('change', (e) => { S.speak = e.target.checked; saveSettings(); if (!S.speak) { stopClip(); try { speechSynthesis.cancel(); } catch (err) {} } });
   const clampN = (n) => Math.max(1, Math.min(MAX_EXTRA, n));
   const setWh = (n) => { S.whammies = clampN(n); saveSettings(); syncExtras(); compChanged(); };
   const setJk = (n) => { S.jokerCount = clampN(n); saveSettings(); syncExtras(); compChanged(); };
@@ -1069,11 +1569,717 @@ import Base from '@shared/layouts/Base.astro';
   $('bp-settings').addEventListener('click', (e) => { if (e.target.id === 'bp-settings' && sheetMode === 'edit') closeSettings(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('bp-settings').hidden && sheetMode === 'edit') closeSettings(); });
 
+  /* ================= Guts (In-Between) =================
+     Two cards up, bet, call inside or outside. The third card's suit picks the exercise.
+     Right: the group pays the bet. Wrong: the player pays it. Matching either card: the player pays double.
+     A Whammy in any of the three spots ends the hand: no bet is paid and the whole group travels. */
+  const GUTS = (() => {
+    const DEF = { suits: DEFAULTS.suits, custom: { S: '', H: '', D: '', C: '', whammy: '' }, min: 10, max: 20,
+      whammies: 0, whammyEx: DEFAULTS.whammyEx, sound: true, speak: true };
+    const SKEY = 'monarch-casino-guts-settings', GKEY = 'monarch-casino-guts-game';
+    const BET_CAP = 200;
+    const LOW_TO_HIGH = RANKS.slice(1).concat('A');          // aces are high
+    const rankOf = (id) => id.split(':')[1];
+    const val = (id) => LOW_TO_HIGH.indexOf(rankOf(id));
+    const rankSay = (id) => RANK_NAME[rankOf(id)] || rankOf(id);
+    const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const betNum = (v, d) => { const n = parseInt(v, 10); return n >= 1 ? Math.min(BET_CAP, n) : d; };
+
+    const st = clone(DEF);
+    (function load() {
+      const s = read(SKEY);
+      if (!s || typeof s !== 'object') return;
+      Object.assign(st.suits, s.suits); Object.assign(st.custom, s.custom);
+      st.min = betNum(s.min, DEF.min); st.max = Math.max(st.min, betNum(s.max, DEF.max));
+      const w = parseInt(s.whammies, 10); if (w >= 0 && w <= MAX_EXTRA) st.whammies = w;
+      st.whammyEx = travel(s.whammyEx, DEF.whammyEx);
+      st.sound = s.sound !== false; st.speak = s.speak !== false;
+    })();
+    const save = () => write(SKEY, st);
+
+    const isWh = (id) => !!id && id.startsWith('WH:');
+    const whammyIds = () => Array.from({ length: st.whammies }, (_, i) => 'WH:' + (i + 1));
+    const fullDeck = () => shuffle(SUITS.flatMap((s) => RANKS.map((r) => s + ':' + r)).concat(whammyIds()));
+    const fresh = () => ({ deck: fullDeck(), wh: st.whammies, hand: null, log: [] });
+    let g = read(GKEY);
+    if (!g || !Array.isArray(g.deck) || !Array.isArray(g.log)) g = fresh();
+    const saveG = () => write(GKEY, g);
+    // A new Whammy count means a new deck.
+    const syncDeck = () => { if ((g.wh || 0) !== st.whammies) { g.deck = fullDeck(); g.wh = st.whammies; saveG(); } };
+    const isOver = (h) => !!h && !!(h.card || h.over);        // over without a middle card: a side card was a Whammy
+
+    // Both calls have to be possible: something between the cards, and something beyond them. Whammies are always dealt.
+    const playable = (a, b) => { if (isWh(a) || isWh(b)) return true; const d = Math.abs(val(a) - val(b)); return d > 1 && d < LOW_TO_HIGH.length - 1; };
+    function takeTwo() {
+      if (g.deck.length < 3) return null;
+      const a = g.deck[g.deck.length - 1];
+      for (let i = g.deck.length - 2; i >= 0; i--) {
+        if (playable(a, g.deck[i])) { const b = g.deck.splice(i, 1)[0]; g.deck.pop();
+          shuffle(g.deck);                                    // or the cards just skipped would be next, and double burns too common
+          return [a, b];
+        }
+      }
+      return null;
+    }
+
+    let busyUntil = 0;                                        // stops a double tap from hitting the next screen's button
+    const ready = () => Date.now() >= busyUntil;
+    const hold = (ms) => { busyUntil = Date.now() + ms; };
+    const hush = () => { clearTimeout(revealT); stopClip(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
+    const toTop = () => $('gt-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Cards at the top, unless the phone is so short that the call buttons would be cut off.
+    const toCalls = () => {
+      const top = $('gt-stage').getBoundingClientRect().top - 64, low = $('gt-calls').getBoundingClientRect().bottom + 16 - window.innerHeight;
+      window.scrollBy({ top: Math.max(top, low), behavior: 'smooth' });
+    };
+
+    function deal() {
+      if (g.hand || !ready()) return;
+      hold(400); hush();
+      loadClips(audio() || unlockAudio()); primeSpeech();
+      syncDeck();
+      let two = takeTwo();
+      if (!two) { g.deck = fullDeck(); two = takeTwo(); sndShuffle(); } else sndFlip();
+      const wham = two.find(isWh);
+      if (!wham) two.sort((a, b) => val(a) - val(b));
+      g.hand = { lo: two[0], hi: two[1], bet: st.min };
+      if (wham) { hold(700); whammy(wham); return; }
+      saveG(); render(); toCalls();
+      revealT = setTimeout(() => say(`${rankSay(two[0])} and ${rankSay(two[1])}. Inside or outside?`), 350);
+    }
+
+    function whammy(id) {
+      const ex = drawTravel(st.whammyEx, DEF.whammyEx, 'whammy', st);
+      g.hand.over = true;
+      g.log.push({ lo: g.hand.lo, hi: g.hand.hi, id, result: 'whammy', ex, who: 'Whammy! Everybody travels', main: ex,
+        sub: ex === PLAYERS_CHOICE ? 'The bet is off. You pick the travel.' : 'The bet is off.' });
+      saveG(); render(true);
+      if (typeof gtag === 'function') gtag('event', 'guts_hand', { result: 'whammy' });
+    }
+
+    function call(pick) {
+      const h = g.hand;
+      if (!h || isOver(h) || !ready()) return;
+      hold(700); hush();
+      loadClips(audio() || unlockAudio()); primeSpeech();
+      h.pick = pick; h.card = g.deck.pop();
+      if (isWh(h.card)) { whammy(h.card); return; }
+      const v = val(h.card), lo = val(h.lo), hi = val(h.hi);
+      const result = v === lo || v === hi ? 'burn' : (v > lo && v < hi) === (pick === 'inside') ? 'win' : 'lose';
+      const ex = suitEx(h.card.split(':')[0], st), choice = ex === PLAYERS_CHOICE;
+      const reps = result === 'burn' ? h.bet * 2 : h.bet;
+      const who = { win: 'Right call! Everybody pays', lose: 'Wrong call! You pay', burn: 'Double burn! You pay double' }[result];
+      const cardName = `${rankSay(h.card)} of ${SUIT_NAME[h.card.split(':')[0]]}`;
+      const spokenWho = { win: 'Right call. Everybody does', lose: 'Wrong call. You do', burn: 'Double burn! You do' }[result];
+      const line = `${spokenWho} ${reps} ${choice ? "reps, player's choice" : spoken(ex)}.`;
+      g.log.push({ lo: h.lo, hi: h.hi, id: h.card, pick, bet: h.bet, result, ex, reps, who,
+        main: `${reps} ${choice ? 'reps' : ex}`, sub: cardName + (choice ? " · Player's Choice: you pick the exercise" : ''),
+        call: line, say: `${cardName}. ${line}` });
+      saveG(); render(true);
+      if (typeof gtag === 'function') gtag('event', 'guts_hand', { result });
+    }
+
+    function done() {
+      if (!isOver(g.hand) || !ready()) return;
+      hold(400); hush(); g.hand = null; saveG(); render(); toTop();
+    }
+    function undo() {
+      const h = g.hand;
+      if (!isOver(h) || !ready()) return;
+      hold(400); hush(); g.log.pop();
+      // The deck may have been rebuilt since the deal, so don't add a card twice or bring back a removed Whammy.
+      const back = [h.lo, h.hi, h.card].filter((c) => c && !g.deck.includes(c) && (!isWh(c) || whammyIds().includes(c)));
+      g.deck = shuffle(g.deck.concat(back));
+      g.hand = null; saveG(); render();
+    }
+    function setBet(n) {
+      if (!g.hand || isOver(g.hand)) return;
+      g.hand.bet = Math.max(st.min, Math.min(st.max, n)); saveG(); renderBet();
+    }
+
+    const span = (a, b) => (a === b ? LOW_TO_HIGH[a] : `${LOW_TO_HIGH[a]} to ${LOW_TO_HIGH[b]}`);
+    function renderBet() {
+      const b = g.hand.bet;
+      $('gt-bet').textContent = b;
+      $('gt-minus').disabled = b <= st.min; $('gt-plus').disabled = b >= st.max;
+      const q = $('gt-quick'); q.innerHTML = '';
+      [...new Set([st.min, Math.round((st.min + st.max) / 2), st.max])].forEach((n) => {
+        const btn = el('button', 'pill', String(n)); btn.type = 'button';
+        btn.setAttribute('aria-label', `Bet ${n}`);
+        btn.addEventListener('click', () => setBet(n));
+        q.append(btn);
+      });
+    }
+    function render(animate) {
+      const h = g.hand, over = isOver(h), last = over ? g.log[g.log.length - 1] : null;
+      $('gt-left').textContent = g.deck.length; $('gt-hands').textContent = g.log.length;
+      $('gt-range').textContent = st.min === st.max ? st.min : `${st.min}–${st.max}`;
+      if (!h || over) $('gt-locked').hidden = true;
+      $('gt-stats').hidden = !!h && !over;                    // room for the call buttons on a phone
+      $('gt-screen-deal').hidden = !!h; $('gt-screen-bet').hidden = !h || over; $('gt-screen-result').hidden = !over;
+      $('gt-lo').innerHTML = h ? cardFace(h.lo) : ''; $('gt-hi').innerHTML = h ? cardFace(h.hi) : '';
+      ['lo', 'hi'].forEach((k) => $('gt-' + k).classList.toggle('gt-match', over && last.result === 'burn' && val(h[k]) === val(h.card)));
+      $('gt-row').classList.toggle('burn', over && last.result === 'burn');
+      const flip = $('gt-flip'), view = $('view-guts');
+      flip.classList.remove('show'); view.classList.remove('burn-hit');
+      $('gt-card').innerHTML = over && h.card ? cardFace(h.card) : '';
+      $('gt-deal-note').textContent = g.log.length ? 'Next man up. Take your two cards.' : 'Two cards up. Bet your reps. Inside or outside?';
+      if (h && !over) {
+        const lo = val(h.lo), hi = val(h.hi), top = LOW_TO_HIGH.length - 1;
+        $('gt-inside-range').textContent = span(lo + 1, hi - 1);
+        $('gt-outside-range').textContent = [lo > 0 && span(0, lo - 1), hi < top && span(hi + 1, top)].filter(Boolean).join(', ');
+        renderBet();
+      }
+      if (over) {
+        $('gt-who').textContent = last.who; $('gt-task').textContent = last.main; $('gt-sub').textContent = last.sub;
+        ['gt-who', 'gt-task', 'gt-sub'].forEach((x) => { $(x).style.animation = animate ? '' : 'none'; });
+        if (animate) {
+          void flip.offsetWidth;                              // restart the flip
+          if (h.card) requestAnimationFrame(() => flip.classList.add('show'));
+          sndFlip();
+          if (last.result === 'burn' || last.result === 'whammy') { void view.offsetWidth; view.classList.add('burn-hit'); }
+          if (last.result === 'whammy') revealT = setTimeout(sndWhammy, 250);
+          else {
+            if (last.result === 'win') setTimeout(sndJoker, 350); else setTimeout(() => sndTone('sawtooth', 220, 70, 0.5, 0.15), 350);
+            revealT = setTimeout(() => sayCard(last), 850);
+          }
+          toTop();
+        } else flip.classList.toggle('show', !!h.card);
+      }
+      renderLog();
+    }
+
+    const WHAM_LABEL = 'Whammies (whole group)';
+    function totals() {
+      const t = { group: new Map(), solo: new Map(), wham: new Map() };
+      g.log.forEach((l) => {
+        if (l.result === 'whammy') { t.wham.set(l.ex, (t.wham.get(l.ex) || 0) + 1); return; }
+        const m = l.result === 'win' ? t.group : t.solo; m.set(l.ex, (m.get(l.ex) || 0) + l.reps);
+      });
+      const sorted = (m) => [...m].sort((x, y) => y[1] - x[1]);
+      return [['The group', sorted(t.group)], ['Players on their own', sorted(t.solo)], [WHAM_LABEL, sorted(t.wham)]].filter(([, rows]) => rows.length);
+    }
+    const RESULT = { win: 'group paid', lose: 'player paid', burn: 'double burn' };
+    function renderLog() {
+      const list = $('gt-log'), tw = $('gt-totals');
+      list.innerHTML = ''; tw.innerHTML = '';
+      $('gt-log-empty').hidden = g.log.length > 0; $('gt-log-actions').hidden = !g.log.length;
+      totals().forEach(([label, rows]) => {
+        const p = el('p', 'text-sm font-bold mt-2', label); p.style.color = '#1a3a5c';
+        const chips = el('div', 'mt-1 flex flex-wrap gap-2');
+        rows.forEach(([ex, n]) => { const c = el('span', 'total-chip'); if (label === WHAM_LABEL) c.append(ex + ' ', el('b', null, '×' + n)); else c.append(el('b', null, String(n)), ' ' + ex); chips.append(c); });
+        tw.append(p, chips);
+      });
+      g.log.slice().reverse().forEach((l) => {
+        const li = el('li'), txt = el('div');
+        txt.append(el('p', 'font-bold', l.main));
+        const sub = el('p', 'text-sm', l.result === 'whammy' ? 'Whammy: whole group' : `${rankOf(l.lo)} and ${rankOf(l.hi)}, called ${l.pick}: ${RESULT[l.result]}`); sub.style.color = '#1a3a5c';
+        txt.append(sub); li.append(miniCard(l.id), txt); list.append(li);
+      });
+    }
+
+    /* settings */
+    const rows = {};
+    SUITS.forEach((s) => {
+      const r = rows[s] = suitRow('gt', s);
+      const sync = () => { r.box.hidden = r.inp.value !== CUSTOM; };
+      r.inp.addEventListener('change', () => { st.suits[s] = r.inp.value; save(); sync(); if (!r.box.hidden && !r.box.value) r.box.focus(); });
+      r.box.addEventListener('input', () => { st.custom[s] = r.box.value.slice(0, MAX_CUSTOM); save(); });
+      r.fill = () => { r.inp.value = suitPick(s, st); r.box.value = st.custom[s] || ''; sync(); };
+      $('gt-suit-fields').append(r.row);
+    });
+    TRAVEL_CHOICES.forEach((x) => { const o = el('option', null, x); o.value = x; $('gt-whammy-ex').append(o); });
+    { const o = el('option', null, CUSTOM_LABEL); o.value = CUSTOM; $('gt-whammy-ex').append(o); }
+    const whBox = $('gt-custom-whammy');
+    function fillWhammies() {
+      $('gt-wh-count').textContent = st.whammies;
+      $('gt-wh-minus').disabled = st.whammies <= 0; $('gt-wh-plus').disabled = st.whammies >= MAX_EXTRA;
+      $('gt-whammy-opts').classList.toggle('off', !st.whammies);
+      $('gt-whammy-ex').value = st.whammyEx; whBox.value = st.custom.whammy || ''; whBox.hidden = st.whammyEx !== CUSTOM;
+    }
+    const setWhammies = (n) => { st.whammies = Math.max(0, Math.min(MAX_EXTRA, n)); save(); fillWhammies(); };
+    $('gt-wh-minus').addEventListener('click', () => setWhammies(st.whammies - 1));
+    $('gt-wh-plus').addEventListener('click', () => setWhammies(st.whammies + 1));
+    $('gt-whammy-ex').addEventListener('change', (e) => { st.whammyEx = e.target.value; save(); fillWhammies(); if (!whBox.hidden && !whBox.value) whBox.focus(); });
+    whBox.addEventListener('input', () => { st.custom.whammy = whBox.value.slice(0, MAX_CUSTOM); save(); });
+    function fill() {
+      SUITS.forEach((s) => rows[s].fill()); fillWhammies();
+      $('gt-min').value = st.min; $('gt-max').value = st.max;
+      $('gt-sound').checked = st.sound; $('gt-speak').checked = st.speak;
+    }
+    // If the limits cross, the one just changed wins and the other moves to match.
+    $('gt-min').addEventListener('change', (e) => { st.min = betNum(e.target.value, st.min); st.max = Math.max(st.max, st.min); save(); fill(); });
+    $('gt-max').addEventListener('change', (e) => { st.max = betNum(e.target.value, st.max); st.min = Math.min(st.min, st.max); save(); fill(); });
+    $('gt-sound').addEventListener('change', (e) => { st.sound = e.target.checked; save(); });
+    $('gt-speak').addEventListener('change', (e) => { st.speak = e.target.checked; save(); if (!st.speak) hush(); });
+
+    const show = (id, on) => { $(id).hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; };
+    function openSettings() {
+      if (g.hand && !isOver(g.hand)) { $('gt-locked').hidden = false; return; }
+      fill(); show('gt-settings', true); $('gt-settings').querySelector('.sheet').scrollTop = 0;
+      $('gt-save').focus({ preventScroll: true });
+    }
+    function closeSettings() { show('gt-settings', false); syncDeck(); render(); }
+    function newGame() { hush(); g = fresh(); saveG(); render(); openSettings(); }
+
+    $('gt-open-settings').addEventListener('click', openSettings);
+    $('gt-save').addEventListener('click', closeSettings);
+    $('gt-defaults').addEventListener('click', () => { Object.assign(st, clone(DEF)); save(); closeSettings(); });
+    $('gt-deal').addEventListener('click', deal);
+    $('gt-inside').addEventListener('click', () => call('inside'));
+    $('gt-outside').addEventListener('click', () => call('outside'));
+    $('gt-minus').addEventListener('click', () => g.hand && setBet(g.hand.bet - 1));
+    $('gt-plus').addEventListener('click', () => g.hand && setBet(g.hand.bet + 1));
+    $('gt-done').addEventListener('click', done);
+    $('gt-undo').addEventListener('click', undo);
+    $('gt-newgame').addEventListener('click', () => { if (confirm('Start a new game? This clears the hand history and reshuffles the deck.')) newGame(); });
+    $('gt-resume-continue').addEventListener('click', () => show('gt-resume', false));
+    $('gt-resume-new').addEventListener('click', () => { show('gt-resume', false); newGame(); });
+    $('gt-copy').addEventListener('click', () => {
+      const lines = ['Monarch Casino: Guts', `${g.log.length} hand${g.log.length === 1 ? '' : 's'} played`];
+      totals().forEach(([label, list]) => { lines.push('', label + ':'); list.forEach(([ex, n]) => lines.push(label === WHAM_LABEL ? `${ex} x${n}` : `${n} ${ex}`)); });
+      lines.push('', 'f3-monarchstl.com/monarch-casino.html');
+      copyText(lines.join('\n'), $('gt-copy-status'));
+    });
+
+    return {
+      settings: st,
+      enter() {
+        render();
+        if (!g.log.length && !g.hand) { openSettings(); return; }
+        $('gt-resume-text').textContent = `${g.log.length} hand${g.log.length === 1 ? '' : 's'} played. Pick up where you left off, or start a new game and set the table.`;
+        show('gt-resume', true); $('gt-resume-continue').focus({ preventScroll: true });
+      },
+      leave() { hush(); show('gt-settings', false); show('gt-resume', false); $('gt-locked').hidden = true; },
+    };
+  })();
+
+  /* ================= Craps =================
+     Come-out roll: 7/11 = everybody but the shooter pays; 2/3/12 = the shooter pays; anything else is the point and everybody pays it.
+     Point on: everybody holds. The point again = everybody but the shooter pays; 7 = everybody pays and the phone moves on;
+     any other number puts time on the hold clock before the next roll. */
+  const CRAPS = (() => {
+    const POINTS = [4, 5, 6, 8, 9, 10];
+    // [name, demo in js/exercise-anim.js, how to]. Anything held one side at a time says so.
+    const GEAR = 'Needs a wall or bar';
+    const HOLDS = [
+      ['Planks', [
+        ['Plank', 'plank', 'Hands under your shoulders, arms straight, body in one line from head to heels. Squeeze your gut and glutes, and don\'t let your hips sag.'],
+        ['Forearm Plank', 'forearm-plank', 'Same straight line as a plank, but down on your forearms with your elbows under your shoulders.'],
+        ['Side Plank', 'side-plank', 'Turn sideways on one straight arm with your feet stacked. Lift your hips and reach the top arm to the sky. Switch sides on the next hold.'],
+        ['Reverse Plank', 'reverse-plank', 'Face the sky with your hands under your shoulders and legs straight. Push your hips up until your body is one line.'],
+        ['Merkin Hold', 'merkin-hold', 'Lower halfway into a merkin and stop with your elbows at 90 degrees. Stay there.'],
+        ['One-Leg Plank', 'one-leg-plank', 'Hold a plank and lift one foot to hip height. Keep your hips level. Switch legs on the next hold.'],
+        ['One-Arm Plank', 'one-arm-plank', 'Hold a plank with your feet wide and put one hand on your lower back. Don\'t let your body twist. Switch arms on the next hold.'],
+        ['Long Plank', 'long-plank', 'Start in a plank and walk your hands well out past your shoulders. Keep your gut tight so your back doesn\'t sag.'],
+        ['Bear Hold', 'bear-hold', 'On hands and toes with your knees bent under your hips, hovering an inch or two off the ground. Keep your back flat.'],
+        ['Bird Dog', 'bird-dog', 'On hands and knees, reach one arm forward and the opposite leg straight back. Keep your hips square. Switch sides on the next hold.'],
+        ['Down Dog', 'down-dog', 'From a plank, push your hips up and back into an upside-down V. Arms straight, heels reaching for the ground.'],
+        ['Crab Hold', 'crab-hold', 'Face the sky on your hands and feet with your knees bent. Push your hips up level with your knees.'],
+      ]],
+      ['Core', [
+        ['Hollow Hold', 'hollow-hold', 'On your back, press your low back into the ground. Lift your shoulders and legs, with your arms reaching past your head.'],
+        ['Boat Hold', 'boat-hold', 'Balance on your backside with your chest up and legs raised into a V. Reach your arms toward your shins.'],
+        ['Six Inches', 'six-inches', 'On your back with your legs straight, hold your heels six inches off the ground. Press your low back down.'],
+        ['Superman', 'superman', 'On your stomach, lift your arms, chest and legs off the ground and hold them there. Look at the ground, not up.'],
+        ['Crunch Hold', 'crunch-hold', 'Knees up at 90 degrees and fingertips behind your ears. Crunch up until your shoulders leave the ground, and stay there.'],
+        ['Dead Bug', 'dead-bug', 'On your back, arms up and knees over your hips. Stretch one arm overhead and the opposite leg out low. Switch sides on the next hold.'],
+      ]],
+      ['Legs', [
+        ['Al Gore', 'al-gore', 'Sit back into a squat with your thighs close to level, chest up and arms straight out in front.'],
+        ['Sumo Squat Hold', 'sumo-hold', 'Feet wide with your toes turned out. Drop into a squat, keep your chest tall and push your knees out over your toes.'],
+        ['Catcher Hold', 'catcher-hold', 'Squat all the way down like a catcher, heels on the ground if you can. Keep your chest up.'],
+        ['Lunge Hold', 'lunge-hold', 'Drop into a lunge with both knees at 90 degrees and the back knee just off the ground. Switch legs on the next hold.'],
+        ['Flamingo', 'flamingo', 'Stand on one leg and lift the other knee to hip height. Hands on your hips, stand tall. Switch legs on the next hold.'],
+        ['Airplane', 'airplane', 'Balance on one leg and tip forward until your body is flat, with your arms ahead and the other leg straight back. Switch legs on the next hold.'],
+        ['Calf Raise Hold', 'calf-hold', 'Push up onto the balls of your feet as high as you can, and keep your heels up.'],
+        ['Glute Bridge', 'glute-bridge', 'On your back with your feet flat, push your hips up until your knees, hips and shoulders line up. Squeeze your glutes.'],
+        ['One-Leg Bridge', 'one-leg-bridge', 'Hold a glute bridge and straighten one leg out. Keep your hips level. Switch legs on the next hold.'],
+      ]],
+      ['Arms and shoulders', [
+        ['T Hold', 't-hold', 'Stand with your arms straight out to the sides at shoulder height. It gets heavy fast. Don\'t let them drop.'],
+        ['Front Hold', 'front-hold', 'Stand with your arms straight out in front at shoulder height, thumbs up.'],
+        ['Overhead Hold', 'overhead-hold', 'Reach both arms straight overhead with your elbows locked. Keep your ribs down.'],
+        ['Prayer Press', 'prayer-press', 'Put your palms together in front of your chest with your elbows out, and push them against each other as hard as you can.'],
+      ]],
+      [GEAR, [
+        ['Wall Sit', 'wall-sit', 'Back flat on a wall, slide down until your knees are at 90 degrees. Hands off your knees if you want it harder.'],
+        ['Balls to the Wall', 'bttw', 'Start in a plank with your feet at a wall. Walk your feet up and your hands in until you\'re nearly upright. Come down the same way, slowly.'],
+        ['Dead Hang', 'dead-hang', 'Hang from a bar with straight arms and your feet off the ground. Grip hard and keep your shoulders active.'],
+        ['Chin-Up Hold', 'chin-hold', 'Get your chin over the bar, with a jump if you need it, and stay up there.'],
+      ]],
+    ];
+    const HOW = new Map(HOLDS.flatMap(([, list]) => list).map(([name, term, how]) => [name, { name, term, how }]));
+    const DEF = {
+      ex: { 4: 'Blockees', 5: 'BBSUs', 6: 'Merkins', 8: 'Bobby Hurleys', 9: 'Bonnie Blairs', 10: PLAYERS_CHOICE, nat: 'Burpees', craps: 'Burpees', seven: 'Burpees' },
+      custom: {}, per: 1, holdEx: 'Plank', secs: 2, crapsReps: 10, sevenReps: 10, sound: true, speak: true,
+    };
+    const KEYS = Object.keys(DEF.ex);
+    const SKEY = 'monarch-casino-craps-settings', GKEY = 'monarch-casino-craps-game';
+    const aN = (n) => (n === 8 ? 'an 8' : 'a ' + n);
+    const MAX_PER = 5, MAX_REPS = 200, ROLL_MS = 1250;
+    const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const num = (v, max, d) => { const n = parseInt(v, 10); return n >= 1 ? Math.min(max, n) : d; };
+
+    const st = clone(DEF);
+    (function load() {
+      const s = read(SKEY);
+      if (!s || typeof s !== 'object') return;
+      KEYS.forEach((k) => { const v = s.ex && s.ex[k]; if (SUIT_CHOICES.includes(v) || v === CUSTOM || v === RANDOM) st.ex[k] = v; });
+      Object.assign(st.custom, s.custom);
+      st.per = num(s.per, MAX_PER, DEF.per); st.secs = num(s.secs, MAX_PER, DEF.secs);
+      st.crapsReps = num(s.crapsReps, MAX_REPS, DEF.crapsReps); st.sevenReps = num(s.sevenReps, MAX_REPS, DEF.sevenReps);
+      if (HOW.has(s.holdEx) || s.holdEx === RANDOM || s.holdEx === CUSTOM) st.holdEx = s.holdEx;
+      st.sound = s.sound !== false; st.speak = s.speak !== false;
+    })();
+    const save = () => write(SKEY, st);
+    // Random draws a new one each time it comes up, never the same one twice in a row. Player's Choice is left out,
+    // and so are Blockees (they need a coupon) and the holds that need a wall or a bar.
+    const pick = (list, not) => { const l = list.filter((x) => x !== not); return l[Math.floor(Math.random() * l.length)]; };
+    const ANY_EXERCISE = SUIT_EXERCISES.flatMap(([, list]) => list).filter((x) => x !== 'Blockees');
+    const ANY_HOLD = HOLDS.filter(([group]) => group !== GEAR).flatMap(([, list]) => list.map(([name]) => name));
+    const exOf = (k) => {
+      if (st.ex[k] === RANDOM) return pick(ANY_EXERCISE, (g.log.filter((l) => l.reps).pop() || {}).ex);
+      return st.ex[k] === CUSTOM ? customText(k, st) || DEF.ex[k] : st.ex[k];
+    };
+    const drawHold = () => {
+      if (st.holdEx === RANDOM) return pick(ANY_HOLD, g.hold);
+      return st.holdEx === CUSTOM ? customText('hold', st) || DEF.holdEx : st.holdEx;
+    };
+    const holdOf = () => g.hold || drawHold();                // the hold everybody is in right now
+
+    // stage: 'ready' to roll, 'hold' on the clock, or 'pay'. prev is what Undo goes back to.
+    const fresh = () => ({ point: 0, shooter: 1, stage: 'ready', holdEnd: 0, hold: null, dice: [5, 2], prev: null, log: [] });
+    let g = read(GKEY);
+    if (!g || !Array.isArray(g.log) || !Array.isArray(g.dice)) g = fresh();
+    const saveG = () => write(GKEY, g);
+    const last = () => g.log[g.log.length - 1];
+
+    let rolling = false, rollT = 0, clockT = 0, busyUntil = 0;
+    const ready = () => !rolling && Date.now() >= busyUntil;   // stops a double tap from hitting the next screen's button
+    const guard = () => { busyUntil = Date.now() + 400; };
+    const hush = () => { clearTimeout(revealT); stopClip(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} };
+
+    /* dice */
+    const PIP_CELLS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+    const FACE_AT = { 1: 'rotateY(0deg)', 2: 'rotateY(90deg)', 3: 'rotateX(90deg)', 4: 'rotateX(-90deg)', 5: 'rotateY(-90deg)', 6: 'rotateY(180deg)' };
+    const SHOW = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };   // turn that brings each face to the front
+    const turns = [0, 0];
+    [0, 1].forEach((d) => {
+      Object.keys(FACE_AT).forEach((n) => {
+        const f = el('div', 'die-face'); f.style.transform = `${FACE_AT[n]} translateZ(calc(var(--die) / 2))`;
+        PIP_CELLS[n].forEach((c) => { const i = el('i'); i.style.gridArea = `${Math.ceil(c / 3)} / ${((c - 1) % 3) + 1}`; f.append(i); });
+        $('cr-die-' + d).append(f);
+      });
+    });
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function showDice(spin) {
+      g.dice.forEach((n, d) => {
+        const die = $('cr-die-' + d);
+        die.classList.toggle('rolling', !!spin && !calm);
+        turns[d] = spin ? 2 + d : 0;                          // back to zero once landed, so the angle can't grow all day
+        const [x, y] = SHOW[n];
+        die.style.transform = `rotateX(${x + 360 * turns[d]}deg) rotateY(${y + 360 * turns[d]}deg)`;
+      });
+      $('cr-dice').setAttribute('aria-label', spin ? 'Rolling' : `Dice show ${g.dice[0]} and ${g.dice[1]}`);
+    }
+    // Starts each die at the hand in the photo: (x0, y0) is that spot measured from where the die lands.
+    const HAND = [0.96, 0.95];                                 // fingertips, as a share of the photo's width and height
+    function throwDice() {
+      const box = $('cr-throw');
+      box.classList.remove('throwing');
+      if (calm) return;
+      const guy = $('cr-guy').firstElementChild.getBoundingClientRect();
+      box.querySelectorAll('.die-fly').forEach((f, d) => {
+        const r = f.getBoundingClientRect();
+        f.style.setProperty('--x0', `${guy.left + guy.width * HAND[0] + d * 8 - r.left - r.width / 2}px`);
+        f.style.setProperty('--y0', `${guy.top + guy.height * HAND[1] - d * 7 - r.top - r.height / 2}px`);
+      });
+      void box.offsetWidth; box.classList.add('throwing');
+    }
+    function sndDice() { const a = audio(); if (!a) return; const t = a.currentTime; 
+      for (let i = 0; i < 4; i++) noise(a, t + 0.02 + i * 0.06, 0.025, 0.45, 1900 + Math.random() * 900);       // rattling in the hand
+      [0.9, 0.94, 1.02, 1.07, 1.17].forEach((s, i) => noise(a, t + s, 0.04, 0.95 - i * 0.13, 800 + Math.random() * 900));   // hitting the table
+    }
+
+    // What a roll means. Pure, so the rules live in one place.
+    function judge(sum, point) {
+      if (!point) {
+        if (sum === 7 || sum === 11) return { result: 'natural', key: 'nat', reps: sum * st.per, payer: 'others', point: 0 };
+        if (sum === 2 || sum === 3 || sum === 12) return { result: 'craps', key: 'craps', reps: st.crapsReps, payer: 'shooter', point: 0 };
+        return { result: 'point', key: sum, reps: sum * st.per, payer: 'all', point: sum };
+      }
+      if (sum === point) return { result: 'made', key: sum, reps: sum * st.per, payer: 'others', point: 0 };
+      if (sum === 7) return { result: 'seven', key: 'seven', reps: st.sevenReps, payer: 'all', point: 0 };
+      return { result: 'hold', secs: sum * st.secs, payer: 'all', point };
+    }
+    const HEAD = { natural: 'Natural! Everybody but the shooter', craps: 'Craps! The shooter pays alone', made: 'Point made! Everybody but the shooter', seven: 'Seven out! Everybody pays' };
+    const NEXT = { natural: 'Done · Roll Again', craps: 'Done · Roll Again', point: 'Done · Start the Hold', made: 'Done · Keep the Dice', seven: 'Done · Pass the Phone' };
+
+    function roll() {
+      if (g.stage !== 'ready' || !ready()) return;
+      hush(); loadClips(audio() || unlockAudio(), st.speak ? [VOICE_CLIP] : []); primeSpeech();
+      const dice = [0, 0].map(() => 1 + Math.floor(Math.random() * 6)), sum = dice[0] + dice[1];
+      const j = judge(sum, g.point), was = g.hold, hold = j.point ? drawHold() : null;
+      const ex = j.key ? exOf(j.key) : hold, choice = ex === PLAYERS_CHOICE;
+      const entry = { dice, sum, result: j.result, payer: j.payer, shooter: g.shooter, ex };
+      if (j.result === 'hold') Object.assign(entry, { secs: j.secs, fresh: !!was && hold !== was, say: `${sum}! ${was && hold !== was ? `New hold. ${hold}, ` : 'Hold '}for ${j.secs} seconds.` });
+      else {
+        const head = j.result === 'point' ? `The point is ${sum}. Everybody pays` : HEAD[j.result];
+        Object.assign(entry, { reps: j.reps, who: head, main: `${j.reps} ${choice ? 'reps' : ex}`,
+          sub: choice ? "Player's Choice: the shooter picks the exercise" : '',
+          say: `${sum}! ${head.replace('!', '.')}. ${j.reps} ${choice ? "reps, player's choice" : spoken(ex)}.` });
+      }
+      g.prev = { point: g.point, dice: g.dice, hold: was };
+      g.dice = dice; g.point = j.point; g.hold = hold; g.stage = j.result === 'hold' ? 'hold' : 'pay';
+      g.holdEnd = j.result === 'hold' ? Date.now() + ROLL_MS + j.secs * 1000 : 0;
+      g.log.push(entry); saveG();
+      rolling = true; render(); throwDice(); showDice(true); sndDice();
+      rollT = setTimeout(() => { rolling = false; guard(); render(true); }, ROLL_MS);
+      if (typeof gtag === 'function') gtag('event', 'craps_roll', { result: j.result });
+    }
+    function done() {
+      if (g.stage !== 'pay' || !ready()) return;
+      guard(); hush();
+      loadClips(audio() || unlockAudio(), st.speak ? [VOICE_CLIP] : []);
+      if (last().result === 'seven') g.shooter += 1;
+      g.stage = 'ready'; g.prev = null; saveG(); render();
+      if (g.point) say(`Everybody hold. ${spoken(holdOf())}. Shooter needs ${aN(g.point)}.`);
+    }
+    function endHold() {
+      if (g.stage !== 'hold') return;
+      guard(); g.stage = 'ready'; g.holdEnd = 0; g.prev = null; saveG(); render();
+    }
+    function undo() {
+      if (!g.prev || !ready()) return;
+      guard(); hush(); g.log.pop();
+      Object.assign(g, { point: g.prev.point, dice: g.prev.dice, hold: g.prev.hold || null, stage: 'ready', holdEnd: 0, prev: null });
+      saveG(); render();
+    }
+    function tick() {
+      const left = Math.max(0, Math.ceil((g.holdEnd - Date.now()) / 1000));
+      $('cr-clock').textContent = left;
+      if (left > 0) return;
+      endHold(); sndTone('square', 880, 880, 0.25, 0.12); say(`Roll. Still holding.`);
+    }
+
+    // Tap a hold's name for how to do it.
+    const tip = $('how-tip');
+    let tipFor = null, stopTip = null;
+    function closeHow() {
+      if (tip.hidden) return;
+      tip.hidden = true;
+      if (stopTip) { stopTip(); stopTip = null; }
+      $('how-tip-anim').replaceChildren();
+      if (tipFor) tipFor.setAttribute('aria-expanded', 'false');
+      tipFor = null;
+    }
+    function openHow(btn, h) {
+      if (tipFor === btn) { closeHow(); return; }
+      closeHow();
+      $('how-tip-title').textContent = h.name; $('how-tip-body').textContent = h.how;
+      if (window.ExerciseAnim) stopTip = ExerciseAnim.mount($('how-tip-anim'), h.term);
+      tipFor = btn; btn.setAttribute('aria-expanded', 'true'); tip.hidden = false;
+      const r = btn.getBoundingClientRect(), w = tip.offsetWidth, ht = tip.offsetHeight, gap = 12;
+      const above = r.top - gap - ht >= 8, below = !above;      // over the dice if it fits, so the clock stays in view
+      const top = above ? r.top - gap - ht : Math.max(8, Math.min(r.bottom + gap, window.innerHeight - ht - 8));
+      const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), document.documentElement.clientWidth - w - 12);
+      tip.dataset.side = below ? 'below' : 'above';
+      tip.style.left = `${left + window.scrollX}px`;
+      tip.style.top = `${top + window.scrollY}px`;
+      tip.style.setProperty('--arrow-x', `${Math.min(Math.max(16, r.left + r.width / 2 - left), w - 16)}px`);
+      $('how-tip-close').focus({ preventScroll: true });
+      if (typeof gtag === 'function') gtag('event', 'craps_hold_demo', { term: h.term });
+    }
+    document.addEventListener('click', (e) => { if (!tip.contains(e.target) && !(tipFor && tipFor.contains(e.target))) closeHow(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tipFor) { const b = tipFor; closeHow(); b.focus(); } });
+    window.addEventListener('resize', closeHow);
+    $('how-tip-close').addEventListener('click', closeHow);
+    // Text with the hold's name on the end, tappable unless it's a custom one.
+    function holdHead(id, text, name) {
+      const h = HOW.get(name);
+      if (!h) { $(id).textContent = text + name; return; }
+      const b = el('button', 'ex-link', name); b.type = 'button';
+      b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', () => openHow(b, h));
+      $(id).replaceChildren(text, b);
+    }
+
+    function render(animate) {
+      closeHow();
+      const l = last(), shown = rolling ? g.prev.point : g.point;     // the puck waits for the dice to land
+      clearInterval(clockT);
+      const screen = rolling ? 'rolling' : g.stage;
+      ['rolling', 'ready', 'hold', 'pay'].forEach((s) => { $('cr-screen-' + s).hidden = s !== screen; });
+      $('cr-undo').hidden = rolling || !g.prev;
+      if (!g.point) $('cr-locked').hidden = true;
+      $('cr-shooter').textContent = g.shooter; $('cr-rolls').textContent = g.log.length;
+      const puck = $('cr-puck'); puck.classList.toggle('on', !!shown);
+      puck.innerHTML = shown ? `<small>POINT</small>${shown}` : 'OFF';
+      const view = $('view-craps'); view.classList.remove('burn-hit');
+      if (!rolling) $('cr-throw').classList.remove('throwing');
+      if (screen === 'ready') {
+        if (g.point) holdHead('cr-ready-head', 'Everybody hold: ', holdOf());
+        else $('cr-ready-head').textContent = g.log.length ? `Shooter ${g.shooter}, first roll` : 'New shooter coming out';
+        $('cr-ready-note').textContent = g.point ? `Shooter needs ${aN(g.point)} before a 7.` : '7 or 11 and the shooter rests. 2, 3 or 12 and the shooter pays.';
+        $('cr-roll').textContent = g.point ? `Roll for the ${g.point}` : 'Roll the Dice';
+      }
+      if (screen === 'hold') {
+        holdHead('cr-hold-head', `${l.sum}! ${l.fresh ? 'New hold' : 'Keep holding'}: `, l.ex);
+        $('cr-hold-note').textContent = `Shooter still needs ${aN(g.point)}.`;
+        clockT = setInterval(tick, 200); tick();
+      }
+      if (screen === 'pay') {
+        $('cr-who').textContent = l.who; $('cr-task').textContent = l.main; $('cr-sub').textContent = l.sub; $('cr-sub').hidden = !l.sub;
+        $('cr-done').textContent = NEXT[l.result];
+        ['cr-who', 'cr-task', 'cr-sub'].forEach((x) => { $(x).style.animation = animate ? '' : 'none'; $(x).style.animationDelay = '0s'; });
+      }
+      if (animate) {
+        if (l.result === 'seven' || l.result === 'craps') { void view.offsetWidth; view.classList.add('burn-hit'); sndTone('sawtooth', 220, 70, 0.5, 0.15); }
+        if (l.result === 'natural' || l.result === 'made') sndJoker();
+        revealT = setTimeout(() => say(l.say), l.result === 'hold' || l.result === 'point' ? 100 : 500);
+      }
+      if (!rolling) renderLog();
+    }
+
+    const PAYER = { all: 'Everybody', others: 'Everybody but the shooter', shooter: 'Shooters on their own' };
+    const RESULT = { natural: 'natural, shooter rests', craps: 'craps, shooter pays', point: 'sets the point', made: 'point made, shooter rests', seven: 'seven out', hold: 'no decision' };
+    // [heading, [text pairs]] for each group that has paid something. Hold time is in seconds.
+    function totals() {
+      const out = Object.keys(PAYER).map((p) => {
+        const m = new Map();
+        g.log.forEach((l) => { if (l.payer === p && l.reps) m.set(l.ex, (m.get(l.ex) || 0) + l.reps); });
+        return [PAYER[p], [...m].sort((x, y) => y[1] - x[1]).map(([ex, n]) => [String(n), ex])];
+      });
+      const h = new Map();
+      g.log.forEach((l) => { if (l.secs) h.set(l.ex, (h.get(l.ex) || 0) + l.secs); });
+      out.push(['Time on the clock', [...h].map(([ex, n]) => [`${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`, ex])]);
+      return out.filter(([, rows]) => rows.length);
+    }
+    function renderLog() {
+      const list = $('cr-log'), tw = $('cr-totals');
+      list.innerHTML = ''; tw.innerHTML = '';
+      $('cr-log-empty').hidden = g.log.length > 0; $('cr-log-actions').hidden = !g.log.length;
+      totals().forEach(([label, rows]) => {
+        const p = el('p', 'text-sm font-bold mt-2', label); p.style.color = '#1a3a5c';
+        const chips = el('div', 'mt-1 flex flex-wrap gap-2');
+        rows.forEach(([n, ex]) => { const c = el('span', 'total-chip'); c.append(el('b', null, n), ' ' + ex); chips.append(c); });
+        tw.append(p, chips);
+      });
+      g.log.slice().reverse().forEach((l) => {
+        const li = el('li'), txt = el('div');
+        txt.append(el('p', 'font-bold', l.secs ? `${l.secs} seconds, ${l.ex}` : l.main));
+        const sub = el('p', 'text-sm', `Shooter ${l.shooter}: ${RESULT[l.result]}`); sub.style.color = '#1a3a5c';
+        txt.append(sub); li.append(el('span', 'mini dice', String(l.sum)), txt); list.append(li);
+      });
+    }
+
+    /* settings */
+    const rows = {};
+    KEYS.forEach((k) => {
+      const label = { nat: 'Natural', craps: 'Craps', seven: 'Seven out' }[k] || 'Point ' + k;
+      const r = rows[k] = exercisePicker('cr-ex-' + k, 'cr-custom-' + k, label);
+      const sync = () => { r.box.hidden = r.inp.value !== CUSTOM; };
+      r.inp.addEventListener('change', () => { st.ex[k] = r.inp.value; save(); sync(); if (!r.box.hidden && !r.box.value) r.box.focus(); });
+      r.box.addEventListener('input', () => { st.custom[k] = r.box.value.slice(0, MAX_CUSTOM); save(); });
+      r.fill = () => { r.inp.value = st.ex[k]; r.box.value = st.custom[k] || ''; sync(); };
+      { const o = el('option', null, RANDOM); o.value = RANDOM; r.inp.insertBefore(o, r.inp.lastChild); }   // just above Custom
+      if (POINTS.includes(+k)) {
+        const row = el('label', 'suit-row'); row.append(el('span', 'num-badge suit-badge', k), r.col); $('cr-point-fields').append(row);
+      } else $(`cr-${k}-field`).append(r.col);
+    });
+    HOLDS.forEach(([group, list]) => {
+      const og = el('optgroup'); og.label = group;
+      list.forEach(([name]) => { const o = el('option', null, name); o.value = name; og.append(o); });
+      $('cr-hold-ex').append(og);
+    });
+    [[RANDOM, RANDOM], [CUSTOM, CUSTOM_LABEL]].forEach(([v, label]) => { const o = el('option', null, label); o.value = v; $('cr-hold-ex').append(o); });
+    let stopPreview = null;
+    function preview(on) {
+      if (stopPreview) { stopPreview(); stopPreview = null; }
+      $('cr-hold-anim').replaceChildren();
+      const h = on && HOW.get(st.holdEx), any = on && st.holdEx === RANDOM;
+      $('cr-hold-how').hidden = !h && !any;
+      if (any) $('cr-hold-text').textContent = 'A new hold when the point is set, and again every time the clock starts. Skips the ones that need a wall or a bar.';
+      if (!h) return;
+      $('cr-hold-text').textContent = h.how;
+      if (window.ExerciseAnim) stopPreview = ExerciseAnim.mount($('cr-hold-anim'), h.term);
+    }
+    const holdBox = $('cr-custom-hold');
+    function fill() {
+      KEYS.forEach((k) => rows[k].fill());
+      $('cr-hold-ex').value = st.holdEx; holdBox.value = st.custom.hold || ''; holdBox.hidden = st.holdEx !== CUSTOM;
+      $('cr-craps-reps').value = st.crapsReps; $('cr-seven-reps').value = st.sevenReps;
+      ['per', 'secs'].forEach((k) => {
+        $('cr-' + k).textContent = '×' + st[k];
+        $(`cr-${k}-minus`).disabled = st[k] <= 1; $(`cr-${k}-plus`).disabled = st[k] >= MAX_PER;
+      });
+      $('cr-per-hint').textContent = `Reps for points and naturals. An 8 is ${8 * st.per} reps.`;
+      $('cr-secs-hint').textContent = `Seconds on the clock. An 8 is ${8 * st.secs} seconds.`;
+      $('cr-sound').checked = st.sound; $('cr-speak').checked = st.speak;
+    }
+    ['per', 'secs'].forEach((k) => [['minus', -1], ['plus', 1]].forEach(([b, d]) => {
+      $(`cr-${k}-${b}`).addEventListener('click', () => { st[k] = Math.max(1, Math.min(MAX_PER, st[k] + d)); save(); fill(); });
+    }));
+    [['cr-craps-reps', 'crapsReps'], ['cr-seven-reps', 'sevenReps']].forEach(([id, k]) => {
+      $(id).addEventListener('change', (e) => { st[k] = num(e.target.value, MAX_REPS, st[k]); save(); fill(); });
+    });
+    $('cr-hold-ex').addEventListener('change', (e) => { st.holdEx = e.target.value; save(); fill(); preview(true); if (!holdBox.hidden && !holdBox.value) holdBox.focus(); });
+    holdBox.addEventListener('input', () => { st.custom.hold = holdBox.value.slice(0, MAX_CUSTOM); save(); });
+    $('cr-sound').addEventListener('change', (e) => { st.sound = e.target.checked; save(); });
+    $('cr-speak').addEventListener('change', (e) => { st.speak = e.target.checked; save(); if (!st.speak) hush(); });
+
+    const show = (id, on) => { $(id).hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; };
+    function openSettings() {
+      if (rolling) return;
+      if (g.point) { $('cr-locked').hidden = false; return; }
+      fill(); preview(true); show('cr-settings', true); $('cr-settings').querySelector('.sheet').scrollTop = 0;
+      $('cr-save').focus({ preventScroll: true });
+    }
+    function closeSettings() { show('cr-settings', false); preview(false); render(); }
+    function newGame() { clearTimeout(rollT); rolling = false; hush(); g = fresh(); saveG(); render(); openSettings(); }
+
+    $('cr-open-settings').addEventListener('click', openSettings);
+    $('cr-save').addEventListener('click', closeSettings);
+    $('cr-random-all').addEventListener('click', () => { KEYS.forEach((k) => { st.ex[k] = RANDOM; }); st.holdEx = RANDOM; save(); fill(); preview(true); });
+    $('cr-defaults').addEventListener('click', () => { Object.assign(st, clone(DEF)); save(); closeSettings(); });
+    $('cr-roll').addEventListener('click', roll);
+    $('cr-done').addEventListener('click', done);
+    $('cr-skip').addEventListener('click', () => { if (ready()) { hush(); endHold(); } });
+    $('cr-undo').addEventListener('click', undo);
+    $('cr-newgame').addEventListener('click', () => { if (confirm('Start a new game? This clears the roll history.')) newGame(); });
+    $('cr-resume-continue').addEventListener('click', () => { show('cr-resume', false); render(); });
+    $('cr-resume-new').addEventListener('click', () => { show('cr-resume', false); newGame(); });
+    $('cr-copy').addEventListener('click', () => {
+      const lines = ['Monarch Casino: Craps', `${g.log.length} roll${g.log.length === 1 ? '' : 's'}, ${g.shooter} shooter${g.shooter === 1 ? '' : 's'}`];
+      totals().forEach(([label, list]) => { lines.push('', label + ':'); list.forEach(([n, ex]) => lines.push(`${n} ${ex}`)); });
+      lines.push('', 'f3-monarchstl.com/monarch-casino.html');
+      copyText(lines.join('\n'), $('cr-copy-status'));
+    });
+
+    return {
+      settings: st,
+      enter() {
+        render();
+        if (!g.log.length) { openSettings(); return; }
+        clearInterval(clockT);                                  // no countdown behind the prompt; Continue starts it again
+        $('cr-resume-text').textContent = `Shooter ${g.shooter}, ${g.log.length} roll${g.log.length === 1 ? '' : 's'} so far${g.point ? `, and the point is ${g.point}` : ''}. Pick up where you left off, or start a new game and set the table.`;
+        show('cr-resume', true); $('cr-resume-continue').focus({ preventScroll: true });
+      },
+      leave() { clearTimeout(rollT); rolling = false; clearInterval(clockT); hush(); closeHow(); preview(false); show('cr-settings', false); show('cr-resume', false); $('cr-locked').hidden = true; },
+    };
+  })();
+
   /* ================= Router ================= */
+  const TABLES = { guts: GUTS, craps: CRAPS };   // Burpee Poker is handled on its own below
   let currentView = 'lobby';
   function route() {
     const id = location.hash.replace('#', '');
     const game = GAMES.find((g) => g.open && g.id === id);
+    if (TABLES[currentView]) TABLES[currentView].leave();
     currentView = game ? game.id : 'lobby';
     document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'view-' + currentView; });
     if (!$('bp-settings').hidden) closeSettings();
@@ -1084,6 +2290,11 @@ import Base from '@shared/layouts/Base.astro';
       if (G.current) showReveal(false); else showDeck();
       openGamePrompt();
       if (S.speak) fetch(CARDS_CLIP).catch(() => {});   // download it early so the first card isn't kept waiting
+      lockScreen();
+    } else if (TABLES[currentView]) {
+      document.title = game.name + ' | Monarch Casino | F3 Monarch STL';
+      TABLES[currentView].enter();
+      if (currentView === 'guts' && GUTS.settings.speak) fetch(CARDS_CLIP).catch(() => {});
       lockScreen();
     } else {
       document.title = 'Monarch Casino | F3 Monarch STL';
@@ -1096,10 +2307,10 @@ import Base from '@shared/layouts/Base.astro';
   window.addEventListener('hashchange', route);
 
   // Glove taps: a gloved fingertip wobbles, so the browser often reads the tap as a
-  // tiny scroll and drops the click. If a touch on a Burpee Poker control ends close
+  // tiny scroll and drops the click. If a touch on a game control ends close
   // to where it started (and on or near the control) but no click arrives, click it.
   (function gloveTaps() {
-    const SEL = '#view-burpee-poker button, #view-burpee-poker a.pill, #bp-settings button, #bp-settings label.opt, #bp-resume button';
+    const SEL = '#view-burpee-poker button, #view-burpee-poker a.pill, #bp-settings button, #bp-settings label.opt, #bp-resume button, #view-guts button, #view-guts a.pill, #view-craps button, #view-craps a.pill, #how-tip-close, .table-overlay button, .table-overlay label.opt';
     const SLOP = 40, PAD = 24, WAIT = 250;   // WAIT: give slow phones time to send their own click first
     let t = null, clicked = false;
     document.addEventListener('touchstart', (e) => {

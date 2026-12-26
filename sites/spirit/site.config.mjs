@@ -11,6 +11,7 @@ export default {
   favicon: 'images/spirit-logo-black.png',
   appleTouchIcon: null,  // TODO: 180x180 PNG of the Spirit logo
   gaId: null,            // TODO: Spirit's Google Analytics ID, if they want analytics
+  noindex: true,         // proof of concept: keeps search engines out. Delete this line at launch.
   footerTagline: '&copy; 2026 F3 Spirit of St. Louis. No man left behind. No man left where he is.',
 
   palette: {             // black, white and grayscale (matches the logo)
@@ -22,24 +23,30 @@ export default {
     pageBg: '#ffffff',
     pageText: '#1c1c1c',
     muted: '#6b6b6b',      // subtitles and small print
+    footerText: '#a3a3a3', // small print on the dark footer
   },
   legacyColorNames: false,
 
+  // Whose PAX the Yeti leaderboard shows first, and its background and lines
+  yeti: { region: 'spirit', label: 'Spirit', bg: '#1c1c1c', line: '#3d3d3d' },
+
   navMain: [
+    { id: 'newhere', label: 'New Here?', href: 'new-here.html' },
     { label: "The 3 F's", href: '#fs', home: true },
     { label: 'AOs', href: '#aos', home: true },
-    { label: 'Region Map', href: '#meet', home: true },
-    { label: 'New to F3?', href: '#fng', home: true },
+    { label: 'Spirit Region Map', href: '#meet', home: true },
   ],
-  navBadge: null,
+  navBadge: { href: 'https://yeti.f3-monarchstl.com/', img: 'images/yeti-challenge-nav.png', alt: 'Yeti Challenge' },
   navMore: [
-    { label: 'Get Connected', href: '#connect', home: true },
     { label: 'Contact', href: '#contact', home: true },
+    { id: 'events', label: 'Events', href: 'events.html' },
+    { id: 'downrange', label: 'Down Range', href: 'down-range.html' },
+    { id: 'botd', label: 'Beatdown of the Day', href: 'beatdown-of-the-day.html' },
     { id: 'gallery', label: 'Photo Gallery', href: 'gallery.html' },
     { id: 'library', label: 'PAX Library', href: 'pax-library.html' },
+    { label: 'Get Connected', href: '#connect', home: true },
     { id: 'slack', label: 'Slack Guide', href: 'slack-guide.html' },
-  ],
-  // Where the "Got Questions?" form sends messages (e.g. a Formspree or email-forwarding URL).
+  ],  // Where the "Got Questions?" form sends messages (e.g. a Formspree or email-forwarding URL).
   // null = not connected yet: the form shows a note instead of sending.
   contactFormAction: null,
   cta: { label: 'Find a Workout', href: '#aos', home: true },

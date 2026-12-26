@@ -1,0 +1,18 @@
+{
+  "source": "PAX Vault, F3 Spirit of St. Louis region page (needs an F3 Nation sign-in): /stats/region/36758?startDate=2026-01-01&endDate=2026-12-31&categoryIds=1. Category 1 is 1st F, so no QSource. posts = total events x average PAX. All time includes one 2021 workout (10 posts). 988 workouts are listed under '(No AO)', 620 of them in 2022.",
+  "title": "Spirit by the numbers",
+  "scope": "*",
+  "notes": [
+    "* Totals are everything recorded under Spirit of St. Louis in F3 Nation's PAX Vault as of {asOf}, including visitors. 988 of the workouts aren't linked to a named AO, most of them from 2022.",
+    "A post is one man at one workout. Records mostly start in March 2022, so 2022 is a partial year."
+  ],
+  "asOf": "2026-12-26",
+  "allTime": { "posts": 30381, "workouts": 3395, "men": 881, "leaders": 297, "new": 310 },
+  "years": [
+    { "year": 2022, "posts": 9828, "workouts": 920, "men": 360, "leaders": 147, "new": 97 },
+    { "year": 2023, "posts": 5138, "workouts": 486, "men": 299, "leaders": 130, "new": 57 },
+    { "year": 2024, "posts": 3752, "workouts": 434, "men": 283, "leaders": 74, "new": 30 },
+    { "year": 2025, "posts": 5917, "workouts": 801, "men": 331, "leaders": 112, "new": 80 },
+    { "year": 2026, "posts": 5736, "workouts": 753, "men": 350, "leaders": 93, "new": 46 }
+  ]
+}

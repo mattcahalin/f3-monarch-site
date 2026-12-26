@@ -1,7 +1,8 @@
 ---
 // Weekly AO schedule built from a region's AO data file (see sites/spirit/data/aos.mjs).
 // Wide screens: a Monday-Sunday grid. Phones and tablets: one card per AO with its days and times.
-// Every AO name links to Google Maps directions.
+// Every AO name links to Google Maps directions. An AO with `cal` set gets an "Add to calendar"
+// button (data-cal), which the region's page handles.
 const { aos, days, dayNames, types, mapUrl } = Astro.props;
 const sessionText = (s) => (s.label ? `${s.label}: ${s.time}` : s.time);
 // A type sets either `style` ('solid' | 'outline' | 'soft', in the palette's own colours)
@@ -24,12 +25,13 @@ const badgeStyle = (t) => (t.color ? `--badge:${t.color};` : undefined);
         {aos.map((ao, i) => (
           <tr style={i % 2 ? 'background:var(--light);' : undefined}>
             <td class="px-4 py-3 align-top">
-              <div class="font-bold" style="color:var(--dark);">{ao.name}</div>
+              <div class="font-bold" style="color:var(--dark);">{ao.emoji && <span aria-hidden="true">{ao.emoji} </span>}{ao.name}</div>
               <span class={badgeClass(types[ao.type])} style={badgeStyle(types[ao.type])}>{types[ao.type].label}</span>
             </td>
             <td class="px-3 py-3 align-top">
               <a href={mapUrl(ao)} target="_blank" rel="noopener" class="ao-map-link">{ao.location}</a>
-              {ao.map && <a class="ao-explore block mt-1" href={ao.map} data-ao-map={ao.name} aria-label={`Explore AO: ${ao.name}`}>Explore AO</a>}
+              {ao.map && <a class="ao-explore !block mt-1" href={ao.map} data-ao-map={ao.name} aria-label={`Explore AO: ${ao.name}`}>Explore AO</a>}
+              {ao.cal && <button type="button" class="ao-explore !block mt-1" data-cal={ao.cal} aria-label={`Add ${ao.name} to your calendar`}>Add to calendar</button>}
             </td>
             {days.map((d) => (
               <td class="px-2 py-3 text-center align-top whitespace-nowrap">
@@ -48,9 +50,11 @@ const badgeStyle = (t) => (t.color ? `--badge:${t.color};` : undefined);
       <li class="rounded-lg p-4" style="background:var(--page-bg); border:1px solid var(--accent-light);">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <div class="font-display font-bold text-lg" style="color:var(--dark);">{ao.name}</div>
+            <div class="font-display font-bold text-lg" style="color:var(--dark);">{ao.emoji && <span aria-hidden="true">{ao.emoji} </span>}{ao.name}</div>
             <a href={mapUrl(ao)} target="_blank" rel="noopener" class="ao-map-link text-sm">{ao.location}</a>
-            <div class="text-sm">{ao.map && <a class="ao-explore py-2" href={ao.map} data-ao-map={ao.name} aria-label={`Explore AO: ${ao.name}`}>Explore AO</a>}</div>
+            <div class="text-sm flex flex-wrap gap-x-4">{ao.map && <a class="ao-explore py-2" href={ao.map} data-ao-map={ao.name} aria-label={`Explore AO: ${ao.name}`}>Explore AO</a>}
+              <a class="ao-explore py-2" href={mapUrl(ao)} target="_blank" rel="noopener" aria-label={`Directions to ${ao.name}`}>Directions</a>
+              {ao.cal && <button type="button" class="ao-explore py-2" data-cal={ao.cal} aria-label={`Add ${ao.name} to your calendar`}>Add to calendar</button>}</div>
           </div>
           <span class={`${badgeClass(types[ao.type])} flex-none`} style={badgeStyle(types[ao.type])}>{types[ao.type].label}</span>
         </div>

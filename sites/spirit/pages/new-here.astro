@@ -1,0 +1,16 @@
+---
+// The first-timer page is shared by every region; the AO list comes from ../data/aos.mjs.
+// TODO: add photos={{ top: { src, alt }, side: { src, alt } }} once there are real Spirit photos.
+import NewHerePage from '@shared/pages/NewHerePage.astro';
+
+const kinds = [
+  ['bootcamp', 'The classic F3 workout and the best first stop. Bodyweight work, a little running, and every man goes at his own pace.'],
+  ['runruck', "Two parts on a Saturday: a run or a weighted-backpack walk (a ruck), then a Bootcamp. For your first time, just come for the Bootcamp at 6:30."],
+  ['blackdiamond', 'A longer, tougher workout. Get a few Bootcamps in first.'],
+];
+---
+<NewHerePage
+  towns="Chesterfield, Creve Coeur and Maryland Heights"
+  startNote="Diamondback starts at 5:00, Saturday's Bootcamp is at 6:30, and each Q runs his a little differently."
+  kinds={kinds}
+/>

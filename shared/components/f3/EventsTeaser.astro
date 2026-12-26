@@ -1,0 +1,44 @@
+---
+// "Coming up" on the home page: the next three dated events from the region's data/events.mjs. Hides itself when there are none.
+import { EVENTS, localStamp, overAt, whenText, datePart } from '@shared/lib/events.mjs';
+const now = localStamp();
+const list = EVENTS.filter((e) => !e.end && overAt(e) > now).sort((a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || '')));
+---
+{list.length > 0 && (
+<section id="events" class="border-b" style="background:#ffffff; border-color:var(--accent-light);">
+  <div class="max-w-5xl mx-auto px-4 py-16">
+    <h2 class="font-display font-black text-3xl md:text-4xl" style="color:var(--dark);">Coming up</h2>
+    <ul class="et mt-6">
+      {list.map((e, i) => (
+        <li data-over={overAt(e)} hidden={i > 2}>
+          <a href={`events.html#${e.id}`}>
+            <span class="et-date"><b>{datePart(e, { day: 'numeric' })}</b>{datePart(e, { month: 'short' })}</span>
+            <span><b class="et-title">{e.title}</b><span class="block">{whenText(e)}</span><span class="block text-sm">{e.place}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a href="events.html" class="inline-block mt-4 py-3 font-bold underline" style="color:var(--primary); text-underline-offset:4px;">See all events</a>
+  </div>
+</section>
+<style is:inline>
+  .et li { border-top: 1px solid var(--accent-light); }
+  .et li:last-of-type { border-bottom: 1px solid var(--accent-light); }
+  .et a { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; padding: 14px 8px; color: var(--primary); }
+  .et a:hover { background: var(--light); }
+  .et a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .et-date { text-align: center; font-weight: 700; font-size: .875rem; }
+  .et-date b { display: block; font-family: 'Oswald', sans-serif; font-size: 1.9rem; line-height: 1.1; color: var(--dark); }
+  .et-title { color: var(--dark); font-size: 1.125rem; }
+</style>
+)}
+<script>
+  import { localStamp } from '@shared/lib/events.mjs';
+  const box = document.getElementById('events');
+  if (box) {
+    const now = localStamp();
+    const live = [...box.querySelectorAll('li')].filter((li) => { li.hidden = true; return li.dataset.over > now; });
+    live.slice(0, 3).forEach((li) => { li.hidden = false; });
+    if (!live.length) box.hidden = true;
+  }
+</script>

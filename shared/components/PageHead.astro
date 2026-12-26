@@ -1,0 +1,17 @@
+---
+// Title, description and social-sharing tags for a page. Goes in Base's "head" slot.
+import site from '@site';
+const { title, socialTitle = `${title} | ${site.name}`, desc, socialDesc = desc, path, image } = Astro.props;
+const url = `${site.url}/${path}`;
+const card = image && `${site.url}/${image}`;
+---
+<title>{title} | {site.name}</title>
+<meta name="description" content={desc}>
+<link rel="canonical" href={url}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={socialTitle}>
+<meta property="og:description" content={socialDesc}>
+<meta property="og:url" content={url}>
+{card && <meta property="og:image" content={card}>}
+<meta property="og:site_name" content={site.name}>
+{card && <meta name="twitter:card" content="summary_large_image">}

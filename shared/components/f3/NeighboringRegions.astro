@@ -1,0 +1,60 @@
+---
+// "Neighboring Regions": tap a group to open it. The list is shared/data/regions.mjs.
+// Props: home = this site's region id, which is left out.
+import { REGION_GROUPS } from '@shared/data/regions.mjs';
+const { home } = Astro.props;
+const groups = REGION_GROUPS.map((g) => ({ ...g, regions: g.regions.filter((r) => !r.id || r.id !== home) }));
+const line = '1px solid var(--light)';
+---
+<section id="regions" class="border-b" style="background:#ffffff; border-color:var(--light);">
+  <div class="max-w-6xl mx-auto px-4 py-16 md:py-24">
+    <div class="text-center mb-12">
+      <h3 class="font-display font-black text-2xl md:text-3xl" style="color:var(--dark);">Neighboring Regions</h3>
+      <p class="mt-3 max-w-xl mx-auto" style="color:var(--muted);">Nothing closeby? Check out our neighboring regions for an AO near you.</p>
+    </div>
+
+    <div class="max-w-3xl mx-auto" style={`border-top:${line};`}>
+      {groups.map((g, i) => (
+        <div style={i < groups.length - 1 ? `border-bottom:${line};` : undefined}>
+          <button type="button" class="w-full flex items-center justify-between py-4" aria-expanded="false" onclick="toggleRegionGroup(this)">
+            <span class="text-xs font-bold uppercase tracking-wide" style="color:var(--muted);">{g.name}</span>
+            <svg class="chevron w-4 h-4 shrink-0" style="transition:transform 0.2s ease;" viewBox="0 0 12 12" fill="none" stroke="var(--accent)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 4l4 4 4-4"/></svg>
+          </button>
+          <div class="hidden pb-8">
+            <div class="grid sm:grid-cols-2 gap-6">
+              {g.regions.map((r) => {
+                const Tile = r.href ? 'a' : 'div';
+                return (
+                  <Tile href={r.href} target={r.href && '_blank'} rel={r.href && 'noopener'} class="relative overflow-hidden rounded-lg shadow-sm block p-6 tile-dark">
+                    <img src={`images/regions/${r.img}`} alt="" aria-hidden="true" style={`position:absolute; right:-15px; bottom:-15px; width:${r.size}px; height:${r.size}px; opacity:0.22; mix-blend-mode:screen; transform:rotate(${r.turn}deg); pointer-events:none; object-fit:contain;`}>
+                    <div class="relative" style="z-index:1;">
+                      <h4 class="font-display font-bold text-base" style="color:var(--light);">{r.name}{r.note && <span class="font-normal text-xs" style="color:var(--accent-light);"> {r.note}</span>}</h4>
+                      <p class="text-sm mt-3 leading-relaxed" style="color:var(--accent-light);">{r.text}</p>
+                      <span class={`inline-block mt-4 text-sm${r.href ? ' font-bold' : ''}`} style="color:#ffffff;">{r.label}{r.href && ' →'}</span>
+                    </div>
+                  </Tile>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="text-center mt-12" style="color:var(--muted);">Still can't find a place nearby? F3 is global &mdash; check out our <a href="https://map.f3nation.com/" target="_blank" rel="noopener" class="font-bold" style="color:var(--primary);">interactive global site map</a>.</p>
+  </div>
+</section>
+<style is:inline>
+  .tile-dark { background: linear-gradient(135deg, var(--dark), var(--primary)); border: 1px solid var(--primary); transition: box-shadow .2s, transform .2s; }
+  .tile-dark:hover { box-shadow: 0 8px 22px color-mix(in srgb, var(--dark) 30%, transparent); transform: translateY(-4px); }
+</style>
+<script is:inline>
+  function toggleRegionGroup(btn) {
+    const content = btn.nextElementSibling;
+    const chevron = btn.querySelector('.chevron');
+    content.classList.toggle('hidden');
+    const closed = content.classList.contains('hidden');
+    btn.setAttribute('aria-expanded', String(!closed));
+    chevron.style.transform = closed ? 'rotate(0deg)' : 'rotate(180deg)';
+  }
+</script>

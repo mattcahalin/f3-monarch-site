@@ -59,27 +59,6 @@ for (const file of fs.readdirSync(out).filter((f) => f.endsWith('.html'))) {
   }).addTo(map);
   map.setMaxBounds(${JSON.stringify(BOUNDS)}); map.setMinZoom(12); map.setMaxZoom(15); map.setView(${JSON.stringify([38.672, -90.515])}, 12);`, file);
 
-    html = patch(html,
-      `    async function geocode(q) {
-      if (/^\\s*\\d+\\s+\\S+/.test(q)) {
-        const c = await geocodeCensus(q);
-        if (c) return c;
-      }
-      return geocodeOSM(q);
-    }`,
-      `    // PROTOTYPE: zip codes only (the artifact host blocks address-lookup services).
-    const PROTO_ZIPS = ${JSON.stringify(ZIPS)};
-    async function geocode(q) {
-      const m = q.match(/\\b(\\d{5})\\b/);
-      const z = m && PROTO_ZIPS[m[1]];
-      return z ? { coords: z.c, label: m[1] + ' (' + z.n + ')' } : null;
-    }`, file);
-
-    html = patch(html,
-      `      try { rows = await driveTable(home); }
-      catch (e) { rows = estimate(home); estimated = true; }`,
-      `      rows = estimate(home); estimated = true;   // PROTOTYPE: no routing service`, file);
-
     html = patch(html, `We couldn't find that address. Try adding your city and state, or just a zip code.`,
       `This prototype looks up zip codes only. Try a St. Louis-area zip code such as 63017.`, file);
     html = patch(html, `Drive times are rough estimates based on straight-line distance (the routing service was unavailable).`,
@@ -90,6 +69,21 @@ for (const file of fs.readdirSync(out).filter((f) => f.endsWith('.html'))) {
       `Prototype: enter a zip code. On the live site you can type your full address or use your location.`, file);
     html = patch(html, `Enter an address to see the mileage`, `Enter a zip code to see the mileage`, file);
   }
+  if (file === 'down-range.html') {
+    html = patch(html, 'Hotel address, town or zip code', 'Your zip code (e.g. 63017)', file);
+    html = patch(html, '<button type="button" id="dr-here" class="', '<button type="button" id="dr-here" hidden class="', file);
+  }
   fs.writeFileSync(p, html);
 }
+
+// Address lookup and routing, used by the home page and Down Range
+const lookup = path.join(out, 'js/drive-times.js');
+fs.writeFileSync(lookup, patch(fs.readFileSync(lookup, 'utf8').replace(/\r\n/g, '\n'), '  return { geocode, driveTable, estimate };',
+  `  // PROTOTYPE: zip codes only, and no routing service (the artifact host blocks both).
+  const PROTO_ZIPS = ${JSON.stringify(ZIPS)};
+  async function zipOnly(q) {
+    const m = q.match(/\\b(\\d{5})\\b/), z = m && PROTO_ZIPS[m[1]];
+    return z ? { coords: z.c, label: m[1] + ' (' + z.n + ')' } : null;
+  }
+  return { geocode: zipOnly, driveTable: () => Promise.reject(new Error('prototype')), estimate };`, 'js/drive-times.js'));
 console.log('Prototype written to', path.relative(root, out));

@@ -7,6 +7,6 @@ import site from '@site';
       <img src={site.logo} alt={`${site.name} Logo`} style={site.footerLogoStyle || 'width:32px; height:32px; object-fit:contain;'}>
       {site.wordmark && <span class="font-display font-bold" style="color:var(--light);">{site.name.toUpperCase()}</span>}
     </div>
-    <p class="text-sm text-center" style="color:var(--accent);" set:html={site.footerTagline}></p>
+    <p class="text-sm text-center" style="color:var(--footer-text, var(--accent));" set:html={site.footerTagline}></p>
   </div>
 </footer>
