@@ -1,0 +1,260 @@
+---
+import Base from '@shared/layouts/Base.astro';
+import botd from '../data/botd.json';
+---
+<Base active="botd">
+<Fragment slot="head">
+<title>Beatdown of the Day | F3 Monarch STL</title>
+<meta name="description" content="A new F3 workout every day, straight from a real beatdown run by PAX around St. Louis. Easier options and exercise demos included.">
+<link rel="canonical" href="https://f3-monarchstl.com/beatdown-of-the-day.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beatdown of the Day | F3 Monarch STL">
+<meta property="og:description" content="A new F3 workout every day, straight from a real beatdown run by PAX around St. Louis.">
+<meta property="og:url" content="https://f3-monarchstl.com/beatdown-of-the-day.html">
+<meta property="og:image" content="https://f3-monarchstl.com/images/monarch%20logo.png">
+<meta property="og:site_name" content="F3 Monarch STL">
+</Fragment>
+<Fragment slot="style">
+<style is:inline>
+  .bd-part { padding: 1.5rem 0; border-top: 1px solid var(--blue-ice); }
+  .bd-part h3 { font-family: 'Oswald', ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 1.375rem; color: var(--navy); }
+  .bd-body { margin-top: 0.5rem; color: var(--navy-mid); font-size: 1.0625rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .bd-body ul { list-style: disc; padding-left: 1.25rem; }
+  .bd-body ol { list-style: decimal; padding-left: 1.5rem; }
+  .bd-body > * + * { margin-top: 0.6rem; }
+  .bd-body .bd-head { font-weight: 700; color: var(--navy); margin-top: 1.1rem; }
+  .bd-body .bd-head:first-child { margin-top: 0; }
+  .bd-btn { min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 4px; font-weight: 600; background: #ffffff; color: var(--navy-mid); border: 1px solid var(--blue-mid); }
+  .bd-btn:hover { background: var(--off-white); }
+  .bd-btn:disabled { opacity: 0.4; cursor: default; }
+  .bd-move { min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 4px; font-weight: 600; background: #ffffff; color: var(--navy-mid); border: 1px solid var(--blue-ice); }
+  .bd-move:hover, .bd-move[aria-expanded="true"] { border-color: var(--navy-mid); }
+  #bd-demo .ex-anim { display: block; width: 100%; max-width: 420px; height: 200px; background: #ffffff; border: 1px solid var(--blue-ice); border-radius: 8px; }
+  #bd-easier dt { font-weight: 700; color: var(--navy); }
+  #bd-easier dd { color: var(--navy-mid); }
+  #bd-easier div + div { margin-top: 0.75rem; }
+</style>
+</Fragment>
+
+<!-- PAGE HEADER -->
+<section style="background:linear-gradient(to bottom, #0d1b2a, #1a3a5c); border-bottom:1px solid #1a3a5c;">
+  <div class="max-w-6xl mx-auto px-4 py-14 text-center">
+    <h1 class="font-display font-black text-4xl md:text-5xl" style="color:#e8f4f8;">Beatdown of the Day</h1>
+    <p class="mt-4 text-lg max-w-2xl mx-auto" style="color:#a8c8e8;">A real beatdown from PAX around St. Louis, new every morning. Run it on your own, or steal it for your next Q.</p>
+  </div>
+</section>
+
+<section style="background:#e8f4f8;">
+  <div class="max-w-3xl mx-auto px-4 py-10 md:py-14">
+    <nav class="flex items-center justify-between gap-3" aria-label="Choose a day">
+      <button type="button" id="bd-prev" class="bd-btn" aria-label="Previous day">&larr; <span class="hidden sm:inline">Previous day</span></button>
+      <p id="bd-date" class="font-bold text-center" style="color:#0d1b2a;" aria-live="polite"></p>
+      <button type="button" id="bd-next" class="bd-btn" aria-label="Next day"><span class="hidden sm:inline">Next day</span> &rarr;</button>
+    </nav>
+
+    <article id="bd" class="mt-6 rounded-lg p-6 md:p-8" style="background:#ffffff; border:1px solid #a8c8e8; min-height:60vh;">
+      <p id="bd-status" style="color:#1a3a5c;">Loading today&rsquo;s beatdown&hellip;</p>
+      <div id="bd-content" hidden>
+        <h2 id="bd-title" class="font-display font-black text-3xl md:text-4xl" style="color:#0d1b2a; overflow-wrap:anywhere;"></h2>
+        <p id="bd-meta" class="mt-2 mb-6" style="color:#1a3a5c;"></p>
+        <div class="bd-part"><h3>Warmup</h3><div id="bd-warmup" class="bd-body"></div></div>
+        <div class="bd-part"><h3>The Thang</h3><div id="bd-thang" class="bd-body"></div></div>
+        <div class="bd-part"><h3>Mary</h3><div id="bd-mary" class="bd-body"></div></div>
+        <div id="bd-moves-part" class="bd-part">
+          <h3>See the moves</h3>
+          <div id="bd-moves" class="mt-3 flex flex-wrap gap-2"></div>
+          <div id="bd-demo" class="mt-4" aria-live="polite" hidden>
+            <div id="bd-demo-anim"></div>
+            <a id="bd-demo-link" class="inline-block py-3 font-bold underline" style="color:#1a3a5c;"></a>
+          </div>
+        </div>
+        <div class="bd-part">
+          <h3>Make it easier</h3>
+          <dl id="bd-easier" class="mt-3"></dl>
+        </div>
+        <div class="bd-part flex flex-wrap items-center gap-3" style="padding-bottom:0;">
+          <button type="button" id="bd-copy" class="bd-btn">Copy for Slack</button>
+          <button type="button" id="bd-link" class="bd-btn">Copy link</button>
+          <span id="bd-msg" role="status" class="font-semibold" style="color:#1a3a5c;"></span>
+        </div>
+      </div>
+    </article>
+
+    <p class="mt-8 text-center" style="color:#1a3a5c;">
+      It&rsquo;s better with other men. <a href="index.html#aos" class="font-bold underline">Find a workout near you</a>, or <a href="beatdown-generator.html" class="font-bold underline">make your own beatdown</a>.
+    </p>
+  </div>
+</section>
+
+<Fragment slot="after-footer">
+<script is:inline src="js/exercise-anim.js?v=00000000"></script>
+<script is:inline define:vars={{ botd }}>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const DAY = 864e5;
+  // Dates are handled as whole days in UTC so a clock change can't skip or repeat one.
+  const toDay = (iso) => Date.parse(iso + 'T00:00:00Z') / DAY;
+  const toIso = (n) => new Date(n * DAY).toISOString().slice(0, 10);
+  const first = toDay(botd.start);
+  const now = () => Math.max(first, toDay(new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' })));
+
+  // [label, words to look for, glossary id, easier version]
+  const MOVES = [
+    ['Burpees', /burp(?:ee|ie)s?\b/, 'burpee', 'Step your feet back and forward instead of jumping, and skip the merkin.'],
+    ['Blockees', /block(?:ee|ie)s?\b/, null, 'Step through a burpee without the coupon.'],
+    ['Merkins', /(?<!diamond |release |ranger |decline |incline )\bmerkins?\b/, 'merkin', 'Drop to your knees, or put your hands on a bench or curb.'],
+    ['Diamond Merkins', /diamond merkins?/, 'diamond-merkin'],
+    ['Hand Release Merkins', /\bhr ?merkins?|hand[- ]releas\w* merkins?/, 'hand-release-merkin'],
+    ['Decline Merkins', /derkins?|decline merkins?/, 'derkin', 'Keep your feet on the ground and do regular merkins.'],
+    ['Carolina Dry Docks', /carolina dry|\bdry ?docks?/, 'carolina-dry-dock'],
+    ['Squats', /\bsquats?\b/, 'air-squats', 'Go only as low as feels good, without the coupon.'],
+    ['Jump squats', /jump squats?|squat jumps?/, null, 'Skip the jump. Stand up fast and rise onto your toes.'],
+    ['Bonnie Blairs', /bonnie blai?re?/, 'bonnie-blair', 'Do slow reverse lunges, no jumping.'],
+    ['Bobby Hurleys', /bobb(?:y|ie) hurl/, 'bobby-hurley', 'Squat, touch the ground, and stand. No jump.'],
+    ['Lunges', /\blunge/, null, 'Take shorter steps, or lunge in place.'],
+    ['Bear crawl', /bear ?crawl|crawl ?bear/, 'bear-crawl', 'Cut the distance in half and walk the rest.'],
+    ['Murder bunnies', /(?:murder|resurrection) bunn/, null, 'Carry the coupon and walk.'],
+    ['Broad jumps', /broad jumps?/, null, 'Take long walking lunges or just walk it.'],
+    ['Mountain Climbers', /mountain climb/, null, 'Step one foot in at a time.'],
+    ['Side Straddle Hops', /\bssh|side[- ]?straddle/, 'side-straddle-hop', 'Step side to side instead of hopping.'],
+    ['Smurf Jacks', /sm[eu]rfy? ?jacks?/, 'smurf-jacks'],
+    ['Al Gore', /al gores?/, 'al-gore'],
+    ['Monkey Humpers', /monkey humper/, 'monkey-humpers'],
+    ['Groiners', /groiners?/, 'groiner'],
+    ['Plank', /\bplanks?\b(?! jack)/, 'plank', 'Hold it from your knees.'],
+    ['Flutter Kicks', /flutter ?kicks?/, 'flutter-kicks', 'Raise your feet higher and put your hands under your hips.'],
+    ['Freddie Mercurys', /fredd(?:ie|y) mercur/, 'freddy-mercury'],
+    ['American Hammers', /american hammers?/, 'american-hammer', 'Keep your heels on the ground.'],
+    ['Big Boy Sit-Ups', /big boy|\bbbs(?:u|ups)?'?s?\b/, 'big-boys', 'Do crunches (LBCs) instead.'],
+    ['LBCs', /\blbc'?s?\b|little baby crunch/, 'lbc'],
+    ['Hello Dollies', /hello doll/, 'hello-dolly'],
+    ['Rosalitas', /rosalita/, 'rosalita'],
+    ['Supermans', /superman/, 'superman'],
+    ['Running', /jail ?break|\bsprint|\brun\b|\bmosey|\bmosie|\blaps?\b/, null, 'Walk it. Someone will always walk with you at an AO.'],
+  ];
+  const COUPON = /coupon|\bcurls?\b|thrusters?|\bcprs?\b|\brows?\b|overhead press|\boh ?p(?:ress)?\b|rifle|farmer|block(?:ee|ie)|murder bunn|skull|lawn ?mower|goblet/i;
+
+  // Write-ups are plain lines, with "- " or "1. " in front of some of them.
+  function write(box, text) {
+    box.replaceChildren();
+    let list = null;
+    const lines = text.split('\n').map((l) => l.trim());
+    for (const line of lines) {
+      if (!line) { list = null; continue; }
+      const bullet = line.match(/^(?:[-*•])\s+(.*)$/), num = line.match(/^(\d{1,2})[.)]\s+(.*)$/);
+      const heading = /^(?:round|station|part|set|corner|block|phase|sequence|rd|r|light|cone|lap)s? ?#?\d+\b.{0,45}$/i.test(line) && (/:$/.test(line) || line.length < 14) || (/:$/.test(line) && line.length < 40);
+      if ((bullet || num) && !heading) {
+        const kind = num ? 'OL' : 'UL';
+        if (!list || list.tagName !== kind) { list = document.createElement(kind); if (num) list.start = +num[1]; box.append(list); }
+        const li = document.createElement('li');
+        if (num) li.value = +num[1];
+        li.textContent = bullet ? bullet[1] : num[2];
+        list.append(li);
+      } else {
+        list = null;
+        const p = document.createElement('p');
+        if (heading) p.className = 'bd-head';
+        p.textContent = bullet ? bullet[1] : line;
+        box.append(p);
+      }
+    }
+  }
+
+  let day = now(), entry = null, stopAnim = null;
+  const chunks = {};
+  const load = (n) => chunks[n] || (chunks[n] = fetch(`data/botd/${n}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch((e) => { delete chunks[n]; throw e; }));
+
+  function closeDemo() {
+    if (stopAnim) stopAnim();
+    stopAnim = null;
+    $('bd-demo').hidden = true;
+    $('bd-demo-anim').replaceChildren();
+    document.querySelectorAll('.bd-move').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  }
+  function showDemo(btn, name, term) {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    closeDemo();
+    if (open) return;
+    btn.setAttribute('aria-expanded', 'true');
+    $('bd-demo').hidden = false;
+    stopAnim = ExerciseAnim.mount($('bd-demo-anim'), term);
+    $('bd-demo-link').href = `pax-library.html#term-${term}`;
+    $('bd-demo-link').textContent = `How to do ${name}`;
+  }
+
+  const niceDate = (n, opts) => new Date(n * DAY).toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, opts));
+  async function show(n) {
+    day = Math.min(Math.max(n, first), now());
+    const want = day, i = (day - first) % botd.count;
+    closeDemo();
+    $('bd-date').textContent = (day === now() ? 'Today, ' : '') + niceDate(day, { weekday: 'long', month: 'long', day: 'numeric' });
+    $('bd-prev').disabled = day <= first;
+    $('bd-next').disabled = day >= now();
+    let e;
+    try { e = (await load(Math.floor(i / botd.chunk)))[i % botd.chunk]; } catch {
+      if (want !== day) return;
+      $('bd-content').hidden = true; $('bd-status').hidden = false;
+      $('bd-status').textContent = 'The beatdown didn’t load. Check your connection and refresh the page.';
+      return;
+    }
+    if (want !== day) return;              // they moved on while it loaded
+    entry = e;
+    $('bd-title').textContent = e.title;
+    $('bd-meta').textContent = `Q’d by ${e.q}. About ${e.min} minutes.`;
+    write($('bd-warmup'), e.warmup); write($('bd-thang'), e.thang); write($('bd-mary'), e.mary);
+
+    const all = [e.warmup, e.thang, e.mary].join('\n').toLowerCase();
+    const found = MOVES.filter((m) => m[1].test(all));
+    const demos = found.filter((m) => m[2] && ExerciseAnim.has(m[2]));
+    $('bd-moves-part').hidden = !demos.length;
+    $('bd-moves').replaceChildren(...demos.map(([name, , term]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'bd-move'; b.textContent = name; b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', () => showDemo(b, name, term));
+      return b;
+    }));
+    const tips = [['Everything', 'Cut the reps in half, and rest whenever you need to.']];
+    if (COUPON.test(all)) tips.push(['Coupon (cinder block)', 'Use a lighter weight, or do the move with empty hands.']);
+    for (const m of found) if (m[3]) tips.push([m[0], m[3]]);
+    $('bd-easier').replaceChildren(...tips.slice(0, 7).map(([a, b]) => {
+      const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = a; dd.textContent = b; d.append(dt, dd);
+      return d;
+    }));
+    $('bd-status').hidden = true; $('bd-content').hidden = false;
+  }
+
+  function go(n) {
+    show(n);
+    history.replaceState(null, '', day === now() ? location.pathname : `?d=${toIso(day)}`);
+  }
+  $('bd-prev').addEventListener('click', () => go(day - 1));
+  $('bd-next').addEventListener('click', () => go(day + 1));
+
+  function copy(text, msg) {
+    const say = (m) => { $('bd-msg').textContent = m; setTimeout(() => { $('bd-msg').textContent = ''; }, 3000); };
+    if (!navigator.clipboard) return say('Your browser blocked copying.');
+    navigator.clipboard.writeText(text).then(() => say(msg), () => say('Your browser blocked copying.'));
+  }
+  // The link always names the date, so it opens this beatdown tomorrow too.
+  const link = () => `${location.origin}${location.pathname}?d=${toIso(day)}`;
+  $('bd-link').addEventListener('click', () => copy(link(), 'Link copied.'));
+  $('bd-copy').addEventListener('click', () => copy(
+    [`*Beatdown of the Day: ${entry.title}*`, `Q'd by ${entry.q}, about ${entry.min} min`, '', '*WARMUP*', entry.warmup, '', '*THE THANG*', entry.thang, '', '*MARY*', entry.mary, '', link()].join('\n'), 'Copied. Paste it into Slack.'));
+
+  const asked = new URLSearchParams(location.search).get('d');
+  show(/^\d{4}-\d\d-\d\d$/.test(asked || '') && toDay(asked) ? toDay(asked) : now());
+  // A page left open overnight moves to the new day when they come back to it.
+  let seen = now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || now() === seen) return;
+    const wasToday = day === seen;
+    seen = now();
+    show(wasToday ? seen : day);
+  });
+})();
+</script>
+</Fragment>
+</Base>

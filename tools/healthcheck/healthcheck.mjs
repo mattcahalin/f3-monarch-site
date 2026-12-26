@@ -34,6 +34,7 @@ const SECTIONS = [
   ['site', '🌐 Site-wide'],
   ['home', '🏠 Home'],
   ['newhere', '👋 New Here'],
+  ['botd', '📅 Beatdown of the Day'],
   ['gallery', '📸 Gallery'],
   ['library', '📚 PAX Library'],
   ['spotlight', '⭐ PAX Spotlight'],
@@ -46,6 +47,7 @@ const SECTIONS = [
 const PAGES = [
   { section: 'home', name: 'Home', url: `${BASE}/` },
   { section: 'newhere', name: 'New Here', url: `${BASE}/new-here.html` },
+  { section: 'botd', name: 'Beatdown of the Day', url: `${BASE}/beatdown-of-the-day.html` },
   { section: 'gallery', name: 'Gallery', url: `${BASE}/gallery.html` },
   { section: 'library', name: 'PAX Library', url: `${BASE}/pax-library.html` },
   { section: 'spotlight', name: 'PAX Spotlight', url: `${BASE}/pax-spotlight.html` },
@@ -354,6 +356,18 @@ async function checkNewHere(page) {
   });
 }
 
+async function checkBotd(page) {
+  await check('botd', "Today's beatdown loads with all three parts and a demo", page, async () => {
+    await page.waitForSelector('#bd-content:not([hidden])', { timeout: 10000 });
+    for (const id of ['title', 'warmup', 'thang', 'mary']) {
+      if (!(await page.locator(`#bd-${id}`).innerText()).trim()) throw new Error(`the ${id} is empty`);
+    }
+    const move = page.locator('.bd-move').first();
+    if (await move.count()) { await move.click(); await page.waitForSelector('#bd-demo svg', { timeout: 5000 }); }
+    return await page.locator('#bd-title').innerText();
+  });
+}
+
 async function checkSpotlight(page) {
   await check('spotlight', 'Spotlight profiles and photos load', page, async () => {
     const { total, ok } = await imageStats(page, 'body > section');
@@ -489,7 +503,7 @@ async function checkYeti(page) {
 }
 
 const FEATURE_CHECKS = {
-  home: checkHome, newhere: checkNewHere, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
+  home: checkHome, newhere: checkNewHere, botd: checkBotd, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
   generator: checkGenerator, timebomb: checkTimebomb, casino: checkCasino, yeti: checkYeti,
 };
 

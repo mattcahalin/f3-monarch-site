@@ -33,6 +33,7 @@ export default {
   navBadge: { href: 'https://yeti.f3-monarchstl.com/', img: 'images/yeti-challenge-nav.png', alt: 'Yeti Challenge' },
   navMore: [
     { label: 'Contact', href: '#contact', home: true },
+    { id: 'botd', label: 'Beatdown of the Day', href: 'beatdown-of-the-day.html' },
     { id: 'gallery', label: 'Photo Gallery', href: 'gallery.html' },
     { id: 'spotlight', label: 'M.A.C.E. Spotlight', href: 'pax-spotlight.html' },
     { id: 'library', label: 'PAX Library', href: 'pax-library.html' },

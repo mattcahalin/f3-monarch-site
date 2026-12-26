@@ -191,7 +191,8 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
 
     <!-- Schedule: built from ../data/aos.mjs -->
     <AoSchedule aos={AOS.map((a) => ({ ...a, cal: calendarId(a) }))} days={DAYS} dayNames={DAY_NAMES} types={TYPES} mapUrl={mapUrl} />
-    <p class="mt-6 text-center">
+    <p class="mt-6 flex flex-wrap justify-center gap-x-8 text-center">
+      <a href="beatdown-of-the-day.html" class="inline-block py-3 font-bold underline" style="color:#1a3a5c;">Can&rsquo;t make it? Do the Beatdown of the Day</a>
       <a id="ao-flyer" href="images/monarch-schedule-qr-4.jpg" target="_blank" rel="noopener" class="inline-block py-3 font-bold underline" style="color:#1a3a5c;">View the schedule flyer to print or share</a>
     </p>
 
