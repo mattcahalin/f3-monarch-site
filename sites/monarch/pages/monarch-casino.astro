@@ -305,6 +305,7 @@ import Base from '@shared/layouts/Base.astro';
     <div id="lobby-tables" class="mt-8 grid sm:grid-cols-2 gap-4 text-left"></div>
 
     <p class="mt-10 text-sm" style="color:#5b8db8;">More tables on the way. Got an idea for one? Send them over to Goldschlager.</p>
+    <p class="mt-3 text-xs" style="color:#5b8db8;">Game calls use a computer-generated voice based on the <a class="underline" href="https://datashare.ed.ac.uk/handle/10283/3443">VCTK Corpus</a> (University of Edinburgh), <a class="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
 </main>
 
@@ -1018,10 +1019,65 @@ import Base from '@shared/layouts/Base.astro';
     D: [[35.03, 1.4], [36.58, 1.16], [37.9, 1.28], [39.33, 1.36], [40.84, 1.2], [42.19, 1.26], [43.6, 1.39], [45.13, 1.06], [46.34, 1.28], [47.77, 1.08], [49, 1.32], [50.48, 1.25], [51.87, 1.21]],
     C: [[53.23, 1.02], [54.4, 0.71], [55.26, 1.05], [56.46, 0.75], [57.36, 1], [58.51, 0.86], [59.52, 1.25], [60.93, 1], [62.07, 0.91], [63.13, 1.15], [64.44, 1.02], [65.61, 1.18], [66.94, 1.13]],
   };
+  // Everything else the tables say is joined together from the pieces in this one recording: phrase -> [start, length].
+  // Voice: speaker p284 from the VCTK Corpus (CC BY 4.0, credited in the lobby), made with Piper.
+  const VOICE_CLIP = 'audio/casino/voice.m4a?v=00000000';
+  const VOICE_CUES = {
+    "1": [0.15, 0.479], "2": [0.829, 0.389], "3": [1.418, 0.299], "4": [1.918, 0.349], "5": [2.467, 0.309], "6": [2.977, 0.639], "7": [3.815, 0.519],
+    "8": [4.534, 0.439], "9": [5.173, 0.509], "10": [5.882, 0.449], "11": [6.531, 0.529], "12": [7.26, 0.419], "13": [7.88, 0.559], "14": [8.638, 0.509],
+    "15": [9.347, 0.499], "16": [10.046, 0.728], "17": [10.975, 0.768], "18": [11.943, 0.569], "19": [12.712, 0.768], "20": [13.68, 0.579],
+    "21": [14.459, 0.699], "22": [15.358, 0.709], "23": [16.266, 0.738], "24": [17.205, 0.728], "25": [18.133, 0.659], "26": [18.992, 0.878],
+    "27": [20.07, 0.788], "28": [21.058, 0.848], "29": [22.107, 0.788], "30": [23.095, 0.459], "31": [23.754, 0.639], "32": [24.593, 0.629],
+    "33": [25.421, 0.649], "34": [26.27, 0.589], "35": [27.059, 0.659], "36": [27.918, 0.868], "37": [28.986, 0.768], "38": [29.954, 0.699],
+    "39": [30.853, 0.748], "40": [31.801, 0.459], "41": [32.46, 0.639], "42": [33.299, 0.619], "43": [34.118, 0.639], "44": [34.956, 0.639],
+    "45": [35.795, 0.649], "46": [36.644, 0.818], "47": [37.662, 0.709], "48": [38.57, 0.639], "49": [39.409, 0.719], "50": [40.328, 0.449],
+    "51": [40.977, 0.629], "52": [41.805, 0.639], "53": [42.644, 0.669], "54": [43.513, 0.629], "55": [44.341, 0.659], "56": [45.2, 0.818],
+    "57": [46.218, 0.728], "58": [47.147, 0.619], "59": [47.966, 0.679], "60": [48.844, 0.689], "61": [49.733, 0.848], "62": [50.781, 0.798],
+    "63": [51.779, 0.898], "64": [52.877, 0.838], "65": [53.916, 0.818], "66": [54.934, 1.078], "67": [56.212, 0.898], "68": [57.31, 0.818],
+    "69": [58.328, 0.878], "70": [59.406, 0.629], "71": [60.235, 0.788], "72": [61.223, 0.868], "73": [62.291, 0.898], "74": [63.389, 0.808],
+    "75": [64.398, 0.858], "76": [65.456, 1.038], "77": [66.694, 0.848], "78": [67.742, 0.629], "79": [68.571, 0.808], "80": [69.579, 0.519],
+    "81": [70.298, 0.629], "82": [71.127, 0.719], "83": [72.045, 0.699], "84": [72.944, 0.679], "85": [73.822, 0.689], "86": [74.711, 0.888],
+    "87": [75.799, 0.699], "88": [76.697, 0.738], "89": [77.636, 0.748], "90": [78.584, 0.609], "91": [79.393, 0.689], "92": [80.282, 0.788],
+    "93": [81.27, 0.818], "94": [82.288, 0.709], "95": [83.197, 0.699], "96": [84.095, 0.968], "97": [85.263, 0.768], "98": [86.232, 0.778],
+    "99": [87.21, 0.828], "100": [88.238, 0.579], "200": [89.017, 0.689], "300": [89.906, 0.709], "400": [90.814, 0.619],
+    "carolina dry docks": [91.633, 1.297], "derkins": [93.13, 0.719], "diamond merkins": [94.049, 1.068], "hand-release merkins": [95.316, 1.177],
+    "incline merkins": [96.694, 1.058], "merkins": [97.952, 0.758], "peter parkers": [98.91, 0.988], "ranger merkins": [100.098, 1.058],
+    "werkins": [101.356, 0.719], "american hammers": [102.274, 1.207], "big boy sit-ups": [103.681, 1.108], "flutter kicks": [104.989, 0.808],
+    "freddy mercurys": [105.997, 1.038], "hello dollys": [107.235, 0.968], "lbcs": [108.403, 1.138], "plankorama": [109.741, 0.818],
+    "protractors": [110.759, 0.898], "rosalitas": [111.857, 1.038], "air squats": [113.095, 0.948], "al gores": [114.243, 0.728],
+    "bobby hurleys": [115.171, 0.878], "bonnie blairs": [116.249, 0.858], "hillbillies": [117.308, 0.699], "imperial stormtroopers": [118.206, 1.277],
+    "monkey humpers": [119.683, 0.998], "blockees": [120.881, 0.699], "burpees": [121.78, 0.699], "groiners": [122.678, 0.768],
+    "side straddle hops": [123.647, 1.277], "smurf jacks": [125.124, 1.108], "reps player's choice": [126.432, 1.237], "bear crawl": [127.869, 0.609],
+    "crab walk": [128.678, 0.768], "gorilla walk": [129.646, 0.848], "lunge walk": [130.694, 0.808], "murder bunnies": [131.703, 0.898],
+    "farmer carry": [132.801, 0.798], "rifle carry": [133.799, 0.908], "burpee broad jumps": [134.907, 1.068], "run a lap": [136.175, 0.569],
+    "player's choice": [136.944, 1.008], "jack": [138.151, 0.509], "queen": [138.86, 0.439], "and 4": [139.5, 0.599], "and 5": [140.298, 0.579],
+    "and 6": [141.077, 0.768], "and 7": [142.046, 0.659], "and 8": [142.904, 0.738], "and 9": [143.843, 0.649], "and 10": [144.691, 0.659],
+    "and jack": [145.55, 0.649], "and queen": [146.399, 0.609], "and king": [147.207, 0.559], "and ace": [147.966, 0.748],
+    "inside or outside": [148.915, 1.217], "right call everybody does": [150.332, 2.175], "wrong call you do": [152.707, 1.786],
+    "double burn! you do": [154.693, 1.666], "2!": [156.56, 0.389], "3!": [157.149, 0.309], "4!": [157.658, 0.349], "5!": [158.208, 0.339],
+    "6!": [158.747, 0.699], "7!": [159.646, 0.459], "8!": [160.305, 0.529], "9!": [161.034, 0.449], "10!": [161.683, 0.429], "11!": [162.312, 0.499],
+    "12!": [163.011, 0.449], "natural everybody but the shooter": [163.66, 2.465], "craps the shooter pays alone": [166.325, 2.125],
+    "point made everybody but the shooter": [168.65, 2.604], "seven out everybody pays": [171.454, 2.534], "the point is 4 everybody pays": [174.188, 2.704],
+    "the point is 5 everybody pays": [177.092, 2.714], "the point is 6 everybody pays": [180.006, 2.724],
+    "the point is 8 everybody pays": [182.93, 2.674], "the point is 9 everybody pays": [185.804, 2.644],
+    "the point is 10 everybody pays": [188.649, 2.674], "everybody hold": [191.523, 0.898], "shooter needs a 4": [192.621, 1.088],
+    "shooter needs a 5": [193.908, 1.018], "shooter needs a 6": [195.126, 1.138], "shooter needs an 8": [196.464, 1.138],
+    "shooter needs a 9": [197.801, 1.118], "shooter needs a 10": [199.119, 1.058], "hold for": [200.377, 0.559], "new hold": [201.135, 0.579],
+    "for": [201.914, 0.329], "seconds": [202.444, 0.738], "roll still holding": [203.382, 1.886], "plank": [205.468, 0.469],
+    "forearm plank": [206.137, 0.798], "side plank": [207.135, 0.679], "reverse plank": [208.014, 0.898], "merkin hold": [209.112, 0.818],
+    "one-leg plank": [210.13, 0.908], "one-arm plank": [211.238, 0.758], "long plank": [212.197, 0.748], "bear hold": [213.145, 0.699],
+    "bird dog": [214.044, 0.758], "down dog": [215.002, 0.649], "crab hold": [215.851, 0.758], "hollow hold": [216.809, 0.659],
+    "boat hold": [217.668, 0.599], "six inches": [218.467, 1.068], "superman": [219.734, 0.699], "crunch hold": [220.633, 0.689],
+    "dead bug": [221.522, 0.679], "al gore": [222.4, 0.589], "sumo squat hold": [223.189, 1.008], "catcher hold": [224.397, 0.788],
+    "lunge hold": [225.385, 0.768], "flamingo": [226.354, 0.569], "airplane": [227.122, 0.599], "calf raise hold": [227.921, 0.918],
+    "glute bridge": [229.039, 0.818], "one-leg bridge": [230.057, 1.058], "t hold": [231.315, 0.589], "front hold": [232.104, 0.659],
+    "overhead hold": [232.963, 0.868], "prayer press": [234.031, 0.838], "wall sit": [235.069, 0.699], "balls to the wall": [235.968, 0.968],
+    "dead hang": [237.136, 0.649], "chin-up hold": [237.984, 0.679],
+  };
   const clipBufs = {}, clipLoading = {};
-  function loadClips(a) {
+  function loadClips(a, urls) {
     if (!a) return;
-    [WHAMMY_CLIP].concat(fx().speak ? [CARDS_CLIP] : [], fx().speak && jokerN() ? JOKER_CLIPS : []).forEach((url) => {
+    (urls || [WHAMMY_CLIP].concat(fx().speak ? [CARDS_CLIP, VOICE_CLIP] : [], fx().speak && jokerN() ? JOKER_CLIPS : [])).forEach((url) => {
       if (clipBufs[url] || clipLoading[url]) return;
       clipLoading[url] = fetch(url).then((r) => r.arrayBuffer())
         .then((data) => new Promise((ok, bad) => a.decodeAudioData(data, ok, bad)))
@@ -1093,9 +1149,47 @@ import Base from '@shared/layouts/Base.astro';
     try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
   }
   function sndJoker() { [660, 880, 1320].forEach((f, i) => setTimeout(() => sndTone('triangle', f, f, 0.18, 0.2), i * 90)); }
-  function say(text) {
+  // Splits a line into recorded pieces, longest match first. Null if any part wasn't recorded, such as a typed-in exercise.
+  function voiceParts(text) {
+    const words = text.toLowerCase().split(/\s+/).flatMap((raw) => {
+      const w = raw.replace(/[.,?]+$/, ''), gap = /[.!?]$/.test(raw) ? 0.28 : /,$/.test(raw) ? 0.12 : 0.02;
+      const n = /^\d+$/.test(w) ? +w : 0;
+      return n > 100 && n % 100 ? [{ w: String(n - n % 100), gap: 0 }, { w: String(n % 100), gap }] : [{ w, gap }];
+    });
+    const parts = [];
+    for (let i = 0; i < words.length;) {
+      let j = words.length, cue;
+      while (j > i && !(cue = VOICE_CUES[words.slice(i, j).map((x) => x.w).join(' ')])) j--;
+      if (j === i) return null;
+      parts.push({ cue, gap: words[j - 1].gap });
+      i = j;
+    }
+    return parts;
+  }
+  function playVoice(parts) {
+    stopClip();
+    if (ac.state === 'suspended') ac.resume();
+    let t = ac.currentTime + 0.03;
+    const t0 = t, srcs = parts.map(({ cue, gap }) => {
+      const src = ac.createBufferSource(); src.buffer = clipBufs[VOICE_CLIP]; src.connect(ac.destination);
+      src.start(t, cue[0], cue[1]); t += cue[1] + gap;
+      return src;
+    });
+    const c = clip = { stop() { srcs.forEach((s) => { try { s.stop(); } catch (e) {} }); }, timer: 0 };
+    c.timer = setTimeout(() => { if (clip === c) stopClip(); }, (t - t0) * 1000 + 1000);
+  }
+  // Reads a line with the recorded voice, or the phone's own voice if part of it wasn't recorded or the recording
+  // isn't ready within 1.5 seconds.
+  function say(text, tries = 0) {
+    if (!fx().speak) return;
+    const parts = voiceParts(text);
+    if (parts && ac && clipBufs[VOICE_CLIP]) {
+      try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+      playVoice(parts); return;
+    }
+    if (parts && clipLoading[VOICE_CLIP] && tries < 15) { revealT = setTimeout(() => say(text, tries + 1), 100); return; }
     const sp = window.speechSynthesis;
-    if (!fx().speak || !sp) return;
+    if (!sp) return;
     try { sp.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 1; sp.speak(u); } catch (e) {}
   }
 
@@ -1393,7 +1487,7 @@ import Base from '@shared/layouts/Base.astro';
   $('bp-jokers').addEventListener('change', (e) => { S.jokers = e.target.checked; saveSettings(); syncExtras(); compChanged(); });
   $('bp-whammies').addEventListener('change', (e) => { S.whammiesOn = e.target.checked; saveSettings(); syncExtras(); compChanged(); });
   $('bp-sound').addEventListener('change', (e) => { S.sound = e.target.checked; saveSettings(); });
-  $('bp-speak').addEventListener('change', (e) => { S.speak = e.target.checked; saveSettings(); if (!S.speak) try { speechSynthesis.cancel(); } catch (err) {} });
+  $('bp-speak').addEventListener('change', (e) => { S.speak = e.target.checked; saveSettings(); if (!S.speak) { stopClip(); try { speechSynthesis.cancel(); } catch (err) {} } });
   const clampN = (n) => Math.max(1, Math.min(MAX_EXTRA, n));
   const setWh = (n) => { S.whammies = clampN(n); saveSettings(); syncExtras(); compChanged(); };
   const setJk = (n) => { S.jokerCount = clampN(n); saveSettings(); syncExtras(); compChanged(); };
@@ -1927,17 +2021,17 @@ import Base from '@shared/layouts/Base.astro';
 
     function roll() {
       if (g.stage !== 'ready' || !ready()) return;
-      hush(); audio() || unlockAudio(); primeSpeech();
+      hush(); loadClips(audio() || unlockAudio(), st.speak ? [VOICE_CLIP] : []); primeSpeech();
       const dice = [0, 0].map(() => 1 + Math.floor(Math.random() * 6)), sum = dice[0] + dice[1];
       const j = judge(sum, g.point), was = g.hold, hold = j.point ? drawHold() : null;
       const ex = j.key ? exOf(j.key) : hold, choice = ex === PLAYERS_CHOICE;
       const entry = { dice, sum, result: j.result, payer: j.payer, shooter: g.shooter, ex };
-      if (j.result === 'hold') Object.assign(entry, { secs: j.secs, fresh: !!was && hold !== was, say: `${sum}. ${was && hold !== was ? `New hold. ${hold}, ` : 'Hold '}for ${j.secs} seconds.` });
+      if (j.result === 'hold') Object.assign(entry, { secs: j.secs, fresh: !!was && hold !== was, say: `${sum}! ${was && hold !== was ? `New hold. ${hold}, ` : 'Hold '}for ${j.secs} seconds.` });
       else {
         const head = j.result === 'point' ? `The point is ${sum}. Everybody pays` : HEAD[j.result];
         Object.assign(entry, { reps: j.reps, who: head, main: `${j.reps} ${choice ? 'reps' : ex}`,
           sub: choice ? "Player's Choice: the shooter picks the exercise" : '',
-          say: `${sum}. ${head.replace('!', '.')}. ${j.reps} ${choice ? "reps, player's choice" : spoken(ex)}.` });
+          say: `${sum}! ${head.replace('!', '.')}. ${j.reps} ${choice ? "reps, player's choice" : spoken(ex)}.` });
       }
       g.prev = { point: g.point, dice: g.dice, hold: was };
       g.dice = dice; g.point = j.point; g.hold = hold; g.stage = j.result === 'hold' ? 'hold' : 'pay';
@@ -1950,6 +2044,7 @@ import Base from '@shared/layouts/Base.astro';
     function done() {
       if (g.stage !== 'pay' || !ready()) return;
       guard(); hush();
+      loadClips(audio() || unlockAudio(), st.speak ? [VOICE_CLIP] : []);
       if (last().result === 'seven') g.shooter += 1;
       g.stage = 'ready'; g.prev = null; saveG(); render();
       if (g.point) say(`Everybody hold. ${spoken(holdOf())}. Shooter needs ${aN(g.point)}.`);
