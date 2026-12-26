@@ -33,6 +33,7 @@ const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Geck
 const SECTIONS = [
   ['site', '🌐 Site-wide'],
   ['home', '🏠 Home'],
+  ['newhere', '👋 New Here'],
   ['gallery', '📸 Gallery'],
   ['library', '📚 PAX Library'],
   ['spotlight', '⭐ PAX Spotlight'],
@@ -44,6 +45,7 @@ const SECTIONS = [
 
 const PAGES = [
   { section: 'home', name: 'Home', url: `${BASE}/` },
+  { section: 'newhere', name: 'New Here', url: `${BASE}/new-here.html` },
   { section: 'gallery', name: 'Gallery', url: `${BASE}/gallery.html` },
   { section: 'library', name: 'PAX Library', url: `${BASE}/pax-library.html` },
   { section: 'spotlight', name: 'PAX Spotlight', url: `${BASE}/pax-spotlight.html` },
@@ -311,6 +313,20 @@ async function checkLibrary(page) {
   });
 }
 
+async function checkNewHere(page) {
+  await check('newhere', 'Day picker shows workouts for every day', page, async () => {
+    const btns = page.locator('.nh-days button');
+    const n = await btns.count();
+    if (n !== 7) throw new Error(`${n} of 7 day buttons`);
+    for (let i = 0; i < n; i++) {
+      await btns.nth(i).click();
+      const [days, aos] = [await page.locator('.nh-day:visible').count(), await page.locator('.nh-day:visible li').count()];
+      if (days !== 1 || !aos) throw new Error(`${await btns.nth(i).textContent()}: ${days} days shown, ${aos} workouts`);
+    }
+    return '7 days';
+  });
+}
+
 async function checkSpotlight(page) {
   await check('spotlight', 'Spotlight profiles and photos load', page, async () => {
     const { total, ok } = await imageStats(page, 'body > section');
@@ -446,7 +462,7 @@ async function checkYeti(page) {
 }
 
 const FEATURE_CHECKS = {
-  home: checkHome, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
+  home: checkHome, newhere: checkNewHere, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
   generator: checkGenerator, timebomb: checkTimebomb, casino: checkCasino, yeti: checkYeti,
 };
 

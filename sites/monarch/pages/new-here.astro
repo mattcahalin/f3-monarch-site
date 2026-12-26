@@ -1,0 +1,253 @@
+---
+import Base from '@shared/layouts/Base.astro';
+import { AOS, DAYS, DAY_NAMES, TYPES, mapUrl } from '../data/aos.mjs';
+
+// Approximate flow of a 45-minute Bootcamp. Times are for a 5:30 start.
+const morning = [
+  { t: '5:25', h: 'Roll in', p: "Park, walk toward the headlamps, and tell anyone you're new. They'll shake your hand and introduce you to the Q, the man leading that day." },
+  { t: '5:30', h: 'Quick welcome and warm-up', p: "We start on time. The Q says a few words: he's not a professional, know your limits, modify as needed. Then about five minutes of easy movement called Warm-a-Rama." },
+  { t: '5:35', h: 'The Thang', p: "The main workout. Expect bodyweight exercises, some short jogs (we call it a mosey), and sometimes a cinder block (a coupon). Every Q writes his own, so no two are alike." },
+  { t: '6:05', h: 'Mary', p: 'A few minutes of core work to finish. The end is in sight.' },
+  { t: '6:10', h: 'Circle of Trust', p: 'We circle up, count off, and each man says his name, age and F3 nickname. Then announcements, a short thought from the Q, and a closing word or prayer.' },
+  { t: '6:15', h: 'You get your name', p: "We ask you a few questions about yourself, then give you your F3 nickname. We end on time, so you can still make it to work. If guys are heading for coffee, go along." },
+];
+
+const swaps = [
+  ['Burpees', 'Step back and stand up instead of jumping'],
+  ['Push-ups (merkins)', 'Drop to your knees'],
+  ['Running', 'Walk it, or turn around when the group does'],
+  ['Cinder block work', 'Do the same move without the block'],
+];
+
+const kinds = [
+  ['bootcamp', 'The classic F3 workout and the best first stop. Bodyweight work, a little running, and every man goes at his own pace.'],
+  ['rucking', 'A brisk walk with a weighted backpack. Easy on the knees and great for conversation.'],
+  ['running', 'A group run. A good pick if you already run a few miles.'],
+  ['blackdiamond', 'A longer, tougher workout. Get a few Bootcamps in first.'],
+];
+
+const faqs = [
+  ["I'm out of shape. Should I get fit first?", "No. Plenty of us were in rough shape on day one. You can modify anything, and nobody gets left behind: the faster guys loop back for the men at the rear. We call that picking up the six."],
+  ['Do I need to sign up or tell anyone I’m coming?', "No. Just show up. If you'd rather have someone looking out for you, send us a message first."],
+  ['What does it cost?', 'Nothing. No dues, no trial period, no gear to buy.'],
+  ['Is this a church group?', 'No. The third F is Faith, which F3 defines as belief in something bigger than yourself. Men of every background and belief are welcome. Many workouts close with a prayer, and you can simply stand with us.'],
+  ['What if it’s raining or freezing?', 'We still go. Dress in layers you can peel off, and wear shoes that can get muddy.'],
+  ['What’s with the nicknames?', "Every man gets one at his first workout. It usually comes from your job, your hometown or a story you probably shouldn't have told. It's all in good fun."],
+  ['Can I bring my son?', 'F3 workouts are for men 18 and older. Under 18, he needs to come with his dad or male guardian. Message us and a site Q can tell you which AO is a good fit.'],
+];
+
+const lingo = [
+  ['AO', 'The workout location'],
+  ['PAX', 'The men at the workout'],
+  ['Q', 'The man leading the workout'],
+  ['FNG', 'Friendly New Guy. That’s you, once'],
+  ['Post', 'To show up for a workout'],
+  ['The Gloom', 'The dark hours before sunrise'],
+];
+
+// Bootcamps first within each day
+const rank = (ao) => (ao.type === 'bootcamp' ? 0 : 1);
+const byDay = DAYS.map((d) => ({ d, aos: AOS.filter((a) => a.days[d]).sort((a, b) => rank(a) - rank(b)) }));
+---
+<Base active="newhere">
+<Fragment slot="head">
+<title>New Here? Your First F3 Workout | F3 Monarch STL</title>
+<meta name="description" content="What to expect at your first F3 Monarch workout: how the morning goes, what to bring, how to modify, and which location to try first in Chesterfield, Wildwood and Ballwin. Free for all men.">
+<link rel="canonical" href="https://f3-monarchstl.com/new-here.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="New Here? Your First F3 Workout | F3 Monarch STL">
+<meta property="og:description" content="How your first morning goes, what to bring, and which location to try first. Free for all men.">
+<meta property="og:url" content="https://f3-monarchstl.com/new-here.html">
+<meta property="og:image" content="https://f3-monarchstl.com/images/starfish/IMG_5799.JPG">
+<meta property="og:site_name" content="F3 Monarch STL">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New Here? Your First F3 Workout | F3 Monarch STL">
+<meta name="twitter:image" content="https://f3-monarchstl.com/images/starfish/IMG_5799.JPG">
+</Fragment>
+<Fragment slot="style">
+<style is:inline>
+  .nh-h2 { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.15; color: var(--navy); }
+  .nh-panel { background: #fff; border: 1px solid var(--blue-ice); border-radius: 8px; }
+  .nh-link { color: var(--navy-mid); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .nh-photo { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; border: 1px solid var(--blue-ice); }
+  .nh-cta { display: inline-block; background: var(--off-white); color: var(--navy); font-weight: 700; padding: 14px 26px; border-radius: 6px; }
+  .nh-cta:hover { background: var(--blue-ice); }
+  .nh-step { display: grid; grid-template-columns: 4rem 1fr; gap: 0 1rem; padding-bottom: 1.75rem; position: relative; }
+  .nh-step:not(:last-child)::before { content: ''; position: absolute; left: 4.45rem; top: 1.6rem; bottom: -.2rem; width: 2px; background: var(--blue-ice); }
+  .nh-step time { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--navy-mid); font-variant-numeric: tabular-nums; }
+  .nh-step > div { padding-left: 1.25rem; position: relative; }
+  .nh-step > div::before { content: ''; position: absolute; left: -.92rem; top: .5rem; width: 12px; height: 12px; border-radius: 50%; background: var(--navy-mid); }
+  .nh-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .nh-days button { min-height: 48px; border-radius: 6px; border: 1px solid var(--navy-mid); background: #fff; color: var(--navy-mid); font-weight: 700; font-size: .9rem; }
+  .nh-days button[aria-pressed="true"] { background: var(--navy-mid); color: #fff; }
+  .nh-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border: 1px solid var(--navy); color: var(--navy); }
+  .nh-faq summary { cursor: pointer; padding: 16px 20px; font-weight: 700; color: var(--navy); }
+  .nh-faq p { padding: 0 20px 18px; }
+  .nh-page a:focus-visible, .nh-page button:focus-visible, .nh-page summary:focus-visible { outline: 3px solid var(--blue-mid); outline-offset: 2px; }
+</style>
+</Fragment>
+<Fragment slot="before-header">
+<!-- NAV -->
+</Fragment>
+
+<div class="nh-page" style="color:#1a3a5c;">
+<!-- PAGE HEADER -->
+<section style="background:linear-gradient(to bottom, #0d1b2a, #1a3a5c);">
+  <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <h1 class="font-display font-black text-4xl md:text-5xl" style="color:#e8f4f8;">Your first F3 workout</h1>
+      <p class="mt-5 text-lg leading-relaxed" style="color:#cfe2f3;">Every man here was the new guy once. It's free, there's nothing to sign up for, and you don't have to be in shape. Here's how the morning goes, so nothing catches you off guard.</p>
+      <a href="#pick" class="nh-cta mt-8">Pick your first morning</a>
+    </div>
+    <img src="images/starfish/IMG_5799.JPG" alt="A group of men standing in a circle on a grass field at dawn" class="nh-photo">
+  </div>
+</section>
+
+<!-- HOW THE MORNING GOES -->
+<section style="background:#ffffff;">
+  <div class="max-w-3xl mx-auto px-4 py-14 md:py-20">
+    <h2 class="nh-h2">How the morning goes</h2>
+    <p class="mt-3">This is a typical 5:30 Bootcamp. Some start at 5:15, and each Q runs his a little differently.</p>
+    <ol class="mt-10">
+      {morning.map((s) => (
+        <li class="nh-step">
+          <time>{s.t}</time>
+          <div>
+            <h3 class="font-bold text-lg" style="color:#0d1b2a;">{s.h}</h3>
+            <p class="mt-1 leading-relaxed">{s.p}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<!-- PICK A MORNING -->
+<section id="pick" style="background:#e8f4f8; scroll-margin-top:64px;">
+  <div class="max-w-3xl mx-auto px-4 py-14 md:py-20">
+    <h2 class="nh-h2">Pick your first morning</h2>
+    <p class="mt-3">Choose a day to see who's meeting. For your first time, go with the Bootcamp closest to home.</p>
+    <div class="nh-days mt-6" role="group" aria-label="Day of the week">
+      {DAYS.map((d) => <button type="button" data-day={d} aria-label={DAY_NAMES[d]} aria-pressed="false">{d}</button>)}
+    </div>
+    <div aria-live="polite">
+    {byDay.map(({ d, aos }) => (
+      <div class="nh-day mt-6" data-day={d} data-bootcamp={aos.some((a) => a.type === 'bootcamp') ? '' : undefined}>
+        <h3 class="font-bold text-lg" style="color:#0d1b2a;">{DAY_NAMES[d]}</h3>
+        {!aos.some((a) => a.type === 'bootcamp') && <p class="mt-1">No Bootcamps on {DAY_NAMES[d]}. You're welcome at these, or pick another day for a first workout.</p>}
+        <ul class="mt-3 space-y-3">
+          {aos.map((ao) => (
+            <li class="nh-panel p-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <div>
+                <p class="font-bold text-lg" style="color:#0d1b2a;"><span aria-hidden="true">{ao.emoji} </span>{ao.name} <span class="nh-badge ml-1">{TYPES[ao.type].label}</span></p>
+                <p>{ao.location}</p>
+              </div>
+              <div class="flex items-center gap-5">
+                <span class="font-bold whitespace-nowrap">{ao.days[d].map((s) => s.time).join(', ')}</span>
+                <a class="nh-link py-3" href={mapUrl(ao)} target="_blank" rel="noopener" aria-label={`Directions to ${ao.name}`}>Directions</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    </div>
+    <p class="mt-6">Not sure what's closest? <a class="nh-link" href="index.html#meet">Enter your address on the region map</a>.</p>
+
+    <h3 class="mt-12 font-bold text-lg" style="color:#0d1b2a;">What the workout types mean</h3>
+    <dl class="mt-4 space-y-4">
+      {kinds.map(([k, text]) => (
+        <div class="sm:grid sm:grid-cols-[9.5rem_1fr] gap-4">
+          <dt><span class="nh-badge">{TYPES[k].label}</span></dt>
+          <dd class="mt-1 sm:mt-0">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<!-- MODIFY + BRING -->
+<section style="background:#ffffff;">
+  <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 md:gap-14 items-start">
+    <div>
+      <h2 class="nh-h2">Can't do an exercise? Change it.</h2>
+      <p class="mt-3 leading-relaxed">We say "modify as needed." Nobody is counting your reps. Keep moving, and stop if something hurts.</p>
+      <dl class="mt-6">
+        {swaps.map(([a, b]) => (
+          <div class="py-3" style="border-top:1px solid #a8c8e8;">
+            <dt class="font-bold" style="color:#0d1b2a;">{a}</dt>
+            <dd>{b}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div>
+      <img src="images/starfish/IMG_5754.JPG" alt="Men working out with cinder blocks on a field before sunrise" class="nh-photo" loading="lazy">
+      <h2 class="nh-h2 mt-8">What to bring</h2>
+      <ul class="mt-4 space-y-2 list-disc pl-5">
+        <li>Running shoes and workout clothes you don't mind getting dirty</li>
+        <li>Water</li>
+        <li>Gloves, for cold ground and cinder blocks</li>
+        <li>A headlamp if you have one</li>
+        <li>A buddy, if you'd like company</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section style="background:#e8f4f8;">
+  <div class="max-w-3xl mx-auto px-4 py-14 md:py-20">
+    <h2 class="nh-h2">Questions new guys ask</h2>
+    <div class="mt-6 space-y-3">
+      {faqs.map(([q, a]) => (
+        <details class="nh-panel nh-faq"><summary>{q}</summary><p class="leading-relaxed">{a}</p></details>
+      ))}
+    </div>
+
+    <h2 class="nh-h2 mt-14">Six words you'll hear</h2>
+    <dl class="mt-5 grid sm:grid-cols-2 gap-x-10">
+      {lingo.map(([w, m]) => (
+        <div class="py-3" style="border-top:1px solid #a8c8e8;">
+          <dt class="font-bold" style="color:#0d1b2a;">{w}</dt>
+          <dd>{m}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-4">Want the rest? See the <a class="nh-link" href="pax-library.html">full glossary in the PAX Library</a>.</p>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section style="background:#1a3a5c;">
+  <div class="max-w-3xl mx-auto px-4 py-14 text-center">
+    <h2 class="font-display font-bold text-3xl" style="color:#e8f4f8;">Set the alarm. We'll see you out there.</h2>
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+      <a href="#pick" class="nh-cta">Pick your first morning</a>
+      <a href="index.html#contact" class="font-bold underline py-3" style="color:#e8f4f8; text-underline-offset:3px;">Ask us a question</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<script is:inline>
+  // Day picker: starts on the next day (from tomorrow) that has a Bootcamp. Without JavaScript every day is listed.
+  (function () {
+    const btns = document.querySelectorAll('.nh-days button');
+    const days = document.querySelectorAll('.nh-day');
+    const show = (d) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.day === d));
+      days.forEach((x) => { x.hidden = x.dataset.day !== d; });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => show(b.dataset.day)));
+    // getDay() is 0 for Sunday and the list starts on Monday, so today's getDay() is tomorrow's index.
+    let i = new Date().getDay();
+    while (!days[i].hasAttribute('data-bootcamp')) i = (i + 1) % 7;
+    show(btns[i].dataset.day);
+  })();
+</script>
+
+<!-- FOOTER -->
+</Base>

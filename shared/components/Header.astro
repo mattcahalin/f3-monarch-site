@@ -19,7 +19,7 @@ const Brand = home ? 'div' : 'a';
       <img src={site.logo} alt={`${site.name} Logo`} style={site.headerLogoStyle || 'width:36px; height:36px; object-fit:contain;'}>
       {site.wordmark && <span class="font-display font-bold text-lg tracking-tight" style="color:var(--light);">{site.wordmark.main} <span style="color:var(--accent-light);">{site.wordmark.accent}</span></span>}
     </Brand>
-    <nav class="hidden md:flex gap-6 text-sm font-semibold items-center" style="color:var(--accent-light);">
+    <nav class="hidden lg:flex gap-6 text-sm font-semibold items-center" style="color:var(--accent-light);">
       {navMain.map((item) => <a href={href(item)} class="nav-link" style={activeStyle(item)}>{item.label}</a>)}
       {site.navBadge && <a href={site.navBadge.href} class="nav-yeti"><img src={site.navBadge.img} alt={site.navBadge.alt}></a>}
       {navMore.length > 0 && (
@@ -35,8 +35,8 @@ const Brand = home ? 'div' : 'a';
       )}
     </nav>
     <div class="flex items-center gap-3">
-      {site.cta && <a href={href(site.cta)} class="hidden md:inline-block font-bold text-sm px-4 py-2 rounded btn-primary">{site.cta.label}</a>}
-      <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Menu">
+      {site.cta && <a href={href(site.cta)} class="hidden lg:inline-block font-bold text-sm px-4 py-2 rounded btn-primary">{site.cta.label}</a>}
+      <button id="menu-toggle" class="lg:hidden flex flex-col gap-1.5 p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Menu">
         <span style="display:block; width:22px; height:2px; background:var(--accent-light);"></span>
         <span style="display:block; width:22px; height:2px; background:var(--accent-light);"></span>
         <span style="display:block; width:22px; height:2px; background:var(--accent-light);"></span>
@@ -44,7 +44,7 @@ const Brand = home ? 'div' : 'a';
     </div>
   </div>
   <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-3 text-sm font-semibold" style="border-top:1px solid var(--primary);">
+  <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 flex flex-col gap-3 text-sm font-semibold" style="border-top:1px solid var(--primary);">
     {navMain.map((item) => <a href={href(item)} onclick={closeMenu(item)} class="mobile-nav-link" style={activeStyle(item)}>{item.label}</a>)}
     {site.navBadge && <a href={site.navBadge.href} class="nav-yeti mobile-nav-yeti"><img src={site.navBadge.img} alt={site.navBadge.alt}></a>}
     {navMore.map((item) => <a href={href(item)} onclick={closeMenu(item)} class="mobile-nav-link" style={activeStyle(item)}>{item.label}</a>)}

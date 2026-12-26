@@ -25,6 +25,7 @@ export default {
 
   // Links in the header bar. `home: true` links are in-page anchors on the home page.
   navMain: [
+    { id: 'newhere', label: 'New Here?', href: 'new-here.html' },
     { label: "The 3 F's", href: '#fs', home: true },
     { label: 'AOs', href: '#aos', home: true },
     { label: 'Monarch Region Map', href: '#meet', home: true },
