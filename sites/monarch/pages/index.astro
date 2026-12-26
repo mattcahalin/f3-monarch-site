@@ -1,6 +1,10 @@
 ---
 import Base from '@shared/layouts/Base.astro';
 import AoMapModal from '@shared/components/f3/AoMapModal.astro';
+import AoSchedule from '@shared/components/f3/AoSchedule.astro';
+import { AOS, DAYS, DAY_NAMES, TYPES, mapUrl, timesText } from '../data/aos.mjs';
+// What the map and distance finder scripts need from the AO list
+const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, time: timesText(a), coords: a.coords, map: a.map }));
 ---
 <Base home>
 <Fragment slot="head">
@@ -176,16 +180,14 @@ import AoMapModal from '@shared/components/f3/AoMapModal.astro';
   <div class="max-w-6xl mx-auto px-4 py-16 md:py-24">
     <div class="text-center mb-12">
       <h2 class="font-display font-black text-3xl md:text-4xl" style="color:#0d1b2a;">Find a Workout (AO)</h2>
-      <p class="mt-3 max-w-xl mx-auto" style="color:#5b8db8;">Every workout is FREE, outdoors, and open to all men. Pick a location below and just show up.</p>
+      <p class="mt-3 max-w-xl mx-auto" style="color:#1a3a5c;">Every workout is FREE, outdoors, and open to all men. Pick a location below and just show up. First time? Any Bootcamp is a great place to start.</p>
     </div>
 
-    <div class="flex justify-center">
-      <img src="images/monarch-schedule-qr-4.jpg" alt="F3 Monarch STL Region Schedule Flyer with QR Code" class="rounded-lg shadow-sm" style="max-width:100%; width:auto; height:auto; border:1px solid #a8c8e8;">
-    </div>
-
-    <!-- AO cards: filled in from the "aos" list in the page script -->
-    <h3 class="mt-12 font-display font-bold text-xl text-center" style="color:#0d1b2a;">Get to Know Each AO</h3>
-    <ul id="ao-cards" class="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3"></ul>
+    <!-- Schedule: built from ../data/aos.mjs -->
+    <AoSchedule aos={AOS} days={DAYS} dayNames={DAY_NAMES} types={TYPES} mapUrl={mapUrl} />
+    <p class="mt-6 text-center">
+      <a id="ao-flyer" href="images/monarch-schedule-qr-4.jpg" target="_blank" rel="noopener" class="inline-block py-3 font-bold underline" style="color:#1a3a5c;">View the schedule flyer to print or share</a>
+    </p>
 
     <!-- What to bring -->
     <div class="mt-14 rounded-lg p-8 max-w-2xl mx-auto shadow-sm" style="background:#ffffff; border:1px solid #a8c8e8;">
@@ -471,7 +473,7 @@ import AoMapModal from '@shared/components/f3/AoMapModal.astro';
       </div>
       <div class="rounded-lg p-8 card">
         <p class="text-sm leading-relaxed" style="color:#1a3a5c;">&ldquo;I came for the fitness, and stay for the fellowship.&rdquo;</p>
-        <p class="mt-4 font-bold text-sm" style="color:#0d1b2a;">&mdash; NippleClamps, The Trap</p>
+        <p class="mt-4 font-bold text-sm" style="color:#0d1b2a;">&mdash; NippleClamps, Mousetrap</p>
       </div>
     </div>
   </div>
@@ -482,7 +484,7 @@ import AoMapModal from '@shared/components/f3/AoMapModal.astro';
   <div class="max-w-2xl mx-auto px-4 py-16 md:py-24">
     <div class="text-center mb-10">
       <h2 class="font-display font-black text-3xl md:text-4xl" style="color:#0d1b2a;">Got Questions?</h2>
-      <p class="mt-3" style="color:#5b8db8;">Send us a message and a site Q will get back to you. First post is always free.</p>
+      <p class="mt-3" style="color:#5b8db8;">Send us a message and a site Q will get back to you. Every workout is free, always.</p>
     </div>
     <form action="https://formspree.io/f/xojowbnl" method="POST" class="rounded-lg p-6 md:p-8 space-y-5 shadow-sm" style="background:#ffffff; border:1px solid #a8c8e8;">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
@@ -501,16 +503,7 @@ import AoMapModal from '@shared/components/f3/AoMapModal.astro';
         <select id="ao" name="ao"
           class="w-full rounded px-4 py-2.5 form-input">
           <option value="">Not sure yet</option>
-          <option>The Stable</option>
-          <option>Mousetrap</option>
-          <option>Arkham</option>
-          <option>Pickle Jar</option>
-          <option>Pathfinder</option>
-          <option>Morning Wood</option>
-          <option>Zombie Ridge</option>
-          <option>The Way</option>
-          <option>Diamond Dawn</option>
-          <option>Iron Ladle</option>
+          {AOS.map((a) => <option>{a.name}</option>)}
         </select>
       </div>
       <div>
@@ -726,6 +719,7 @@ import AoMapModal from '@shared/components/f3/AoMapModal.astro';
   })();
 </script>
 
+<script is:inline set:html={`const aos = ${JSON.stringify(aoData)};`} />
 <script is:inline>
   const map = L.map('ao-map').setView([38.620, -90.590], 11);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -740,19 +734,6 @@ import AoMapModal from '@shared/components/f3/AoMapModal.astro';
     popupAnchor: [0, -10]
   });
 
-  const aos = [
-    { name: '🐴 The Stable',    loc: 'Chesterfield Elementary', time: 'Tue/Thu 0530',       coords: [38.6539, -90.6362], map: 'images/ao-maps/the-stable.webp?v=00000000' },
-    { name: '🐭 Mousetrap',     loc: 'Wildwood City Park',      time: 'Mon 0515 / Wed/Fri 0530',coords: [38.5870, -90.6482], map: 'images/ao-maps/mousetrap.webp?v=00000000' },
-    { name: '🦇 Arkham',        loc: 'Babler Elementary',       time: 'Tue/Thu 0530',       coords: [38.5993, -90.6418], map: 'images/ao-maps/arkham.webp?v=00000000' },
-    { name: '🥒 Pickle Jar',    loc: 'Vlasis Park',             time: 'Tue 0530 / Thu 0515',coords: [38.5957, -90.5403], map: 'images/ao-maps/pickle-jar.webp?v=00000000' },
-    { name: '🧭 Pathfinder',    loc: 'Pathfinder Church',       time: 'Sat 0645',           coords: [38.5922, -90.5818], map: 'images/ao-maps/pathfinder.webp?v=00000000' },
-    { name: '🌲 Morning Wood',  loc: 'Castlewood Park',         time: 'Sun 0700',           coords: [38.5526, -90.5435], map: 'images/ao-maps/morning-wood.webp?v=00000000' },
-    { name: '🧟 Zombie Ridge',  loc: 'Ridge Meadows Elementary',time: 'Tue 0515 / Sun 0500',coords: [38.5717, -90.6017], map: 'images/ao-maps/zombie-ridge.webp?v=00000000' },
-    { name: '⛪ The Way',       loc: 'Crestview Middle',        time: 'Mon/Wed 0530 / Fri 0515',coords: [38.6063, -90.5931], map: 'images/ao-maps/the-way.webp?v=00000000' },
-    { name: '💎 Diamond Dawn',  loc: 'Wildwood Middle',         time: 'Wed 0500',           coords: [38.5839, -90.6611], map: 'images/ao-maps/diamond-dawn.webp?v=00000000' },
-    { name: '🍲 Iron Ladle',    loc: 'Selvidge Middle',         time: 'Mon/Fri 0515',       coords: [38.5861, -90.5578], map: 'images/ao-maps/iron-ladle.webp?v=00000000' },
-  ];
-
   // Opens the AO's illustrated map in the AoMapModal pop-up
   const exploreLink = (ao) => {
     const name = ao.name.replace(/^\S+\s/, '');
@@ -764,13 +745,6 @@ import AoMapModal from '@shared/components/f3/AoMapModal.astro';
       .addTo(map)
       .bindPopup(`<strong>${ao.name}</strong><br>${ao.loc}<br><span style="color:#1a3a5c;">${ao.time}</span><br>${exploreLink(ao)}`);
   });
-
-  document.getElementById('ao-cards').innerHTML = aos.map(ao => `
-    <li class="rounded-lg p-4 text-center flex flex-col" style="background:#ffffff; border:1px solid #a8c8e8;">
-      <span class="font-bold leading-tight" style="color:#0d1b2a;">${ao.name}</span>
-      <span class="mt-1 text-xs flex-1" style="color:#5b8db8;">${ao.loc}</span>
-      <span class="mt-1 text-sm">${exploreLink(ao)}</span>
-    </li>`).join('');
 
   // ---- AO distance finder ----
   (function () {

@@ -15,6 +15,7 @@ export default {
     primary: '#1a3a5c',     // header bar, headings
     accent: '#5b8db8',      // header underline, buttons
     accentLight: '#a8c8e8', // nav links
+    muted: '#3d6a94',       // small text on light backgrounds
     light: '#e8f4f8',       // text on dark, card backgrounds
     pageBg: '#ffffff',
     pageText: '#1a3a5c',

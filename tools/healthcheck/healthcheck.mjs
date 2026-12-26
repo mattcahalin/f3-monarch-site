@@ -225,15 +225,15 @@ async function checkHome(page) {
   });
 
   await check(S, 'AO schedule flyer loads', page, async () => {
-    const { total, ok } = await imageStats(page, '#aos');
-    if (ok < total) throw new Error(`${total - ok} image(s) broken`);
+    const res = await page.request.get(await page.$eval('#ao-flyer', (a) => a.href));
+    if (!res.ok()) throw new Error(`flyer returned ${res.status()}`);
     return 'ok';
   });
 
   await check(S, 'Explore AO: every AO has a link and its map pops up', page, async () => {
-    const [cards, pins] = await page.evaluate(() => [document.querySelectorAll('#ao-cards a[data-ao-map]').length, aos.length]);
+    const [cards, pins] = await page.evaluate(() => [[...document.querySelectorAll('#aos a[data-ao-map]')].filter((a) => a.offsetParent).length, aos.length]);
     if (cards !== pins) throw new Error(`${cards} links for ${pins} AOs`);
-    await page.locator('#ao-cards a[data-ao-map]').first().click();
+    await page.locator('#aos a[data-ao-map]:visible').first().click();
     await page.waitForFunction(() => document.querySelector('#ao-map-modal[open]') && document.getElementById('ao-map-img').naturalWidth > 0, null, { timeout: 10000 });
     await page.click('#ao-map-close');
     return `${cards} AOs`;
