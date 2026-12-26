@@ -35,6 +35,7 @@ const SECTIONS = [
   ['home', '🏠 Home'],
   ['newhere', '👋 New Here'],
   ['events', '🗓️ Events'],
+  ['downrange', '🧳 Down Range'],
   ['botd', '📅 Beatdown of the Day'],
   ['gallery', '📸 Gallery'],
   ['library', '📚 PAX Library'],
@@ -49,6 +50,7 @@ const PAGES = [
   { section: 'home', name: 'Home', url: `${BASE}/` },
   { section: 'newhere', name: 'New Here', url: `${BASE}/new-here.html` },
   { section: 'events', name: 'Events', url: `${BASE}/events.html` },
+  { section: 'downrange', name: 'Down Range', url: `${BASE}/down-range.html` },
   { section: 'botd', name: 'Beatdown of the Day', url: `${BASE}/beatdown-of-the-day.html` },
   { section: 'gallery', name: 'Gallery', url: `${BASE}/gallery.html` },
   { section: 'library', name: 'PAX Library', url: `${BASE}/pax-library.html` },
@@ -374,6 +376,17 @@ async function checkEvents(page) {
   });
 }
 
+async function checkDownRange(page) {
+  await check('downrange', 'Next workouts list, with drive times and a leave-by time', page, async () => {
+    await page.waitForSelector('#dr-list li', { timeout: 10000 });
+    await page.fill('#dr-address', TEST_ADDRESS);
+    await page.click('#dr-form button[type="submit"]');
+    await page.waitForSelector('#dr-list .dr-leave', { timeout: 30000 })
+      .catch(async () => { throw new Error(`no drive times: "${short(await page.textContent('#dr-status'), 90)}"`); });
+    return short(await page.textContent('#dr-status'), 90);
+  });
+}
+
 async function checkBotd(page) {
   await check('botd', "Today's beatdown loads with all three parts and a demo", page, async () => {
     await page.waitForSelector('#bd-content:not([hidden])', { timeout: 10000 });
@@ -521,7 +534,7 @@ async function checkYeti(page) {
 }
 
 const FEATURE_CHECKS = {
-  home: checkHome, newhere: checkNewHere, events: checkEvents, botd: checkBotd, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
+  home: checkHome, newhere: checkNewHere, events: checkEvents, downrange: checkDownRange, botd: checkBotd, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
   generator: checkGenerator, timebomb: checkTimebomb, casino: checkCasino, yeti: checkYeti,
 };
 

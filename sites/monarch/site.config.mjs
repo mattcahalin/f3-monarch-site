@@ -34,6 +34,7 @@ export default {
   navMore: [
     { label: 'Contact', href: '#contact', home: true },
     { id: 'events', label: 'Events', href: 'events.html' },
+    { id: 'downrange', label: 'Down Range', href: 'down-range.html' },
     { id: 'botd', label: 'Beatdown of the Day', href: 'beatdown-of-the-day.html' },
     { id: 'gallery', label: 'Photo Gallery', href: 'gallery.html' },
     { id: 'spotlight', label: 'M.A.C.E. Spotlight', href: 'pax-spotlight.html' },

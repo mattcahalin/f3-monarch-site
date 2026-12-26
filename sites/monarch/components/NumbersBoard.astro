@@ -1,0 +1,64 @@
+---
+// "Monarch by the numbers" on the home page. AOs and weekly workouts come from ../data/aos.mjs.
+// The rest is ../data/numbers.json, copied by hand from PAX Vault (totals only, no names).
+import { AOS } from '../data/aos.mjs';
+import n from '../data/numbers.json';
+const weekly = AOS.reduce((t, a) => t + Object.values(a.days).flat().length, 0);
+const asOf = new Date(`${n.asOf}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+const always = [[AOS.length, 'AOs'], [weekly, 'free workouts every week']];
+const METRICS = [['posts', 'Posts'], ['workouts', 'Workouts'], ['men', 'Different men'], ['leaders', 'Men who led one'], ['new', 'New men']];
+const num = (v) => v.toLocaleString('en-US');
+---
+<section id="numbers" class="border-b" style="background:#1a3a5c; border-color:#0d1b2a;">
+  <div class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+    <h2 class="font-display font-black text-3xl md:text-4xl text-center" style="color:#e8f4f8;">Monarch by the numbers</h2>
+    <dl class="nb nb-top mt-8">
+      {always.map(([v, t]) => <div><dt>{t}</dt><dd>{v}</dd></div>)}
+    </dl>
+    <h3 class="mt-10 text-center font-bold text-lg" style="color:#e8f4f8;">All time at our AOs*</h3>
+    <dl class="nb nb-main mt-4">
+      {METRICS.map(([k, t]) => <div><dt>{t.toLowerCase()}</dt><dd>{num(n.allTime[k])}</dd></div>)}
+    </dl>
+    <h3 class="mt-12 text-center font-bold text-lg" style="color:#e8f4f8;">Year by year at our AOs*</h3>
+    <div class="nb-charts mt-6">
+      {METRICS.map(([k, t]) => {
+        const max = Math.max(...n.years.map((y) => y[k]));
+        return (
+          <figure>
+            <figcaption>{t}</figcaption>
+            <ol>
+              {n.years.map((y) => (
+                <li><span class="nb-yr">{y.year}<span class="sr-only">: </span></span><span class="nb-plot"><span class="nb-v">{num(y[k])}</span><span class="nb-bar" style={`height:${(y[k] / max * 110).toFixed(1)}px`}></span></span></li>
+              ))}
+            </ol>
+          </figure>
+        );
+      })}
+    </div>
+    <div class="mt-10 text-sm text-center max-w-2xl mx-auto space-y-3" style="color:#cfe2f3;">
+      <p>* Monarch became a region in 2026. Historical data uses AO information for what is now the Monarch region, so it includes workouts from before Monarch was formed.</p>
+      <p>A post is one man at one workout. Totals are from F3 Nation's PAX Vault as of {asOf}, and include visitors. Records for these AOs mostly start in March 2022, so 2022 is a partial year.</p>
+    </div>
+  </div>
+</section>
+<style is:inline>
+  .nb { display: grid; gap: 1.75rem 1rem; }
+  .nb > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; text-align: center; }
+  .nb dd { font-family: 'Oswald', sans-serif; font-weight: 700; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+  .nb dt { margin-top: 4px; color: #cfe2f3; }
+  .nb-top { grid-template-columns: repeat(2, minmax(0, 14rem)); justify-content: center; }
+  .nb-top dd { font-size: clamp(3rem, 8vw, 4.5rem); }
+  .nb-main { grid-template-columns: repeat(2, 1fr); padding-top: 1.75rem; border-top: 1px solid #5b8db8; }
+  .nb-main dd { font-size: clamp(2.25rem, 5vw, 3rem); }
+  .nb-main > div:first-child { grid-column: 1 / -1; }
+  @media (min-width: 768px) { .nb-main { grid-template-columns: repeat(5, 1fr); } .nb-main > div:first-child { grid-column: auto; } }
+  .nb-charts { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem 3rem; }
+  .nb-charts figure { flex: 0 1 320px; min-width: 260px; margin: 0; }
+  .nb-charts figcaption { font-weight: 700; text-align: center; color: #fff; }
+  .nb-charts ol { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 8px; }
+  .nb-charts li { display: flex; flex-direction: column-reverse; text-align: center; font-variant-numeric: tabular-nums; }
+  .nb-plot { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 138px; border-bottom: 1px solid #5b8db8; }
+  .nb-v { font-size: .875rem; font-weight: 700; line-height: 1.7; color: #fff; }
+  .nb-bar { width: 24px; border-radius: 4px 4px 0 0; background: #a8c8e8; }
+  .nb-yr { padding-top: 4px; font-size: .875rem; color: #cfe2f3; }
+</style>

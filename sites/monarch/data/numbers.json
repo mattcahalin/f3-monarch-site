@@ -1,0 +1,12 @@
+{
+  "source": "PAX Vault, F3 Monarch region page (needs an F3 Nation sign-in): /stats/region/51537?startDate=2026-01-01&endDate=2026-12-31&categoryIds=1. Category 1 is 1st F, so no QSource. All AOs now in Monarch, including their history from before Monarch was formed in 2026. posts = total events x average PAX. All time includes one 2021 workout.",
+  "asOf": "2026-12-26",
+  "allTime": { "posts": 34653, "workouts": 3504, "men": 610, "leaders": 222, "new": 307 },
+  "years": [
+    { "year": 2022, "posts": 3801, "workouts": 454, "men": 204, "leaders": 93, "new": 51 },
+    { "year": 2023, "posts": 6045, "workouts": 550, "men": 233, "leaders": 82, "new": 41 },
+    { "year": 2024, "posts": 7593, "workouts": 709, "men": 191, "leaders": 90, "new": 72 },
+    { "year": 2025, "posts": 8170, "workouts": 840, "men": 251, "leaders": 98, "new": 86 },
+    { "year": 2026, "posts": 9036, "workouts": 950, "men": 250, "leaders": 97, "new": 57 }
+  ]
+}

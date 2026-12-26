@@ -36,7 +36,7 @@ export const CALENDARS = AOS.map((ao) => {
 });
 
 // Date and time in St. Louis right now
-function localNow(now) {
+export function localNow(now = new Date()) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
     .formatToParts(now).map((x) => [x.type, x.value]));
   return { day: Date.UTC(p.year, p.month - 1, p.day), hhmm: p.hour + p.minute };

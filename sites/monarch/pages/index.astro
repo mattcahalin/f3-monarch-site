@@ -5,6 +5,7 @@ import CalendarModal from '../components/CalendarModal.astro';
 import YetiBoard from '../components/YetiBoard.astro';
 import EventsTeaser from '../components/EventsTeaser.astro';
 import CorePrinciples from '@shared/components/f3/CorePrinciples.astro';
+import NumbersBoard from '../components/NumbersBoard.astro';
 import AoSchedule from '@shared/components/f3/AoSchedule.astro';
 import { AOS, DAYS, DAY_NAMES, TYPES, mapUrl, timesText } from '../data/aos.mjs';
 import { calendarId } from '../data/calendar.mjs';
@@ -198,6 +199,7 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
     <!-- Schedule: built from ../data/aos.mjs -->
     <AoSchedule aos={AOS.map((a) => ({ ...a, cal: calendarId(a) }))} days={DAYS} dayNames={DAY_NAMES} types={TYPES} mapUrl={mapUrl} />
     <p class="mt-6 flex flex-wrap justify-center gap-x-8 text-center">
+      <a href="down-range.html" class="inline-block py-3 font-bold underline" style="color:#1a3a5c;">Visiting from out of town? Find your next workout</a>
       <a href="beatdown-of-the-day.html" class="inline-block py-3 font-bold underline" style="color:#1a3a5c;">Can&rsquo;t make it? Do the Beatdown of the Day</a>
       <a id="ao-flyer" href="images/monarch-schedule-qr-4.jpg" target="_blank" rel="noopener" class="inline-block py-3 font-bold underline" style="color:#1a3a5c;">View the schedule flyer to print or share</a>
     </p>
@@ -462,6 +464,8 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
     chevron.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
   }
 </script>
+
+<NumbersBoard />
 
 <!-- TESTIMONIALS -->
 <!--
@@ -732,6 +736,7 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
   })();
 </script>
 
+<script is:inline src="js/drive-times.js?v=00000000"></script>
 <script is:inline set:html={`const aos = ${JSON.stringify(aoData)};`} />
 <script is:inline>
   const map = L.map('ao-map').setView([38.620, -90.590], 11);
@@ -776,74 +781,8 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
 
     const setStatus = (msg) => { statusEl.textContent = msg; };
 
-    function haversineMiles(a, b) {
-      const R = 3958.8, toRad = d => d * Math.PI / 180;
-      const dLat = toRad(b[0] - a[0]), dLon = toRad(b[1] - a[1]);
-      const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
-      return 2 * R * Math.asin(Math.sqrt(h));
-    }
-
-    // US Census geocoder: precise house-number matching for US street addresses (JSONP, no key)
-    function geocodeCensus(q) {
-      return new Promise((resolve) => {
-        const cb = '__aoGeo' + Date.now();
-        const script = document.createElement('script');
-        const done = (val) => { clearTimeout(timer); delete window[cb]; script.remove(); resolve(val); };
-        const timer = setTimeout(() => done(null), 8000);
-        window[cb] = (d) => {
-          const m = d && d.result && d.result.addressMatches && d.result.addressMatches[0];
-          done(m ? { coords: [m.coordinates.y, m.coordinates.x], label: m.matchedAddress } : null);
-        };
-        script.onerror = () => done(null);
-        script.src = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=jsonp'
-          + '&callback=' + cb + '&address=' + encodeURIComponent(q);
-        document.head.appendChild(script);
-      });
-    }
-
-    // OpenStreetMap fallback: handles zip codes, towns and landmarks
-    async function geocodeOSM(q) {
-      const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us'
-        + '&viewbox=-91.2,39.0,-90.0,38.2&q=' + encodeURIComponent(q);
-      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-      if (!res.ok) throw new Error('geocode');
-      const data = await res.json();
-      if (!data.length) return null;
-      return { coords: [parseFloat(data[0].lat), parseFloat(data[0].lon)], label: data[0].display_name.split(', United States')[0] };
-    }
-
-    async function geocode(q) {
-      const looksLikeStreet = /^\s*\d+\s+\S+/.test(q);
-      if (looksLikeStreet) {
-        const c = await geocodeCensus(q);
-        if (c) return c;
-      }
-      return geocodeOSM(q);
-    }
-
-    async function driveTable(home) {
-      const pts = [home, ...aos.map(a => a.coords)].map(c => `${c[1].toFixed(5)},${c[0].toFixed(5)}`).join(';');
-      const url = `https://router.project-osrm.org/table/v1/driving/${pts}?sources=0&annotations=duration,distance`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('route');
-      const data = await res.json();
-      if (data.code !== 'Ok') throw new Error('route');
-      // OSRM's public car profile runs slower than Google on west-county roads
-      // (calibrated against Google Maps from several Chesterfield/Wildwood addresses).
-      const OSRM_TIME_FACTOR = 0.85;
-      return aos.map((_, i) => ({
-        miles: data.distances[0][i + 1] / 1609.344,
-        minutes: data.durations[0][i + 1] / 60 * OSRM_TIME_FACTOR
-      }));
-    }
-
-    function estimate(home) {
-      // Fallback: straight-line distance x 1.3 for roads, ~35 mph average
-      return aos.map(a => {
-        const miles = haversineMiles(home, a.coords) * 1.3;
-        return { miles, minutes: miles / 35 * 60 };
-      });
-    }
+    // Address lookup and drive times: public/js/drive-times.js
+    const { geocode, driveTable, estimate } = window.DriveTimes;
 
     function render(home, rows, estimated, label) {
       list.innerHTML = '';
@@ -891,8 +830,8 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
       setStatus('Calculating drive times…');
       list.innerHTML = '';
       let rows, estimated = false;
-      try { rows = await driveTable(home); }
-      catch (e) { rows = estimate(home); estimated = true; }
+      try { rows = await driveTable(home, aos); }
+      catch (e) { rows = estimate(home, aos); estimated = true; }
       render(home, rows, estimated, label);
       if (typeof gtag === 'function') gtag('event', 'ao_distance_lookup', { estimated });
     }
