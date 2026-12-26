@@ -1,5 +1,6 @@
 ---
 import Base from '@shared/layouts/Base.astro';
+import AoMapModal from '@shared/components/f3/AoMapModal.astro';
 ---
 <Base home>
 <Fragment slot="head">
@@ -181,6 +182,10 @@ import Base from '@shared/layouts/Base.astro';
     <div class="flex justify-center">
       <img src="images/monarch-schedule-qr-4.jpg" alt="F3 Monarch STL Region Schedule Flyer with QR Code" class="rounded-lg shadow-sm" style="max-width:100%; width:auto; height:auto; border:1px solid #a8c8e8;">
     </div>
+
+    <!-- AO cards: filled in from the "aos" list in the page script -->
+    <h3 class="mt-12 font-display font-bold text-xl text-center" style="color:#0d1b2a;">Get to Know Each AO</h3>
+    <ul id="ao-cards" class="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3"></ul>
 
     <!-- What to bring -->
     <div class="mt-14 rounded-lg p-8 max-w-2xl mx-auto shadow-sm" style="background:#ffffff; border:1px solid #a8c8e8;">
@@ -736,23 +741,36 @@ import Base from '@shared/layouts/Base.astro';
   });
 
   const aos = [
-    { name: '🐴 The Stable',    loc: 'Chesterfield Elementary', time: 'Tue/Thu 0530',       coords: [38.6539, -90.6362] },
-    { name: '🐭 Mousetrap',     loc: 'Wildwood City Park',      time: 'Mon 0515 / Wed/Fri 0530',coords: [38.5909, -90.6435] },
-    { name: '🦇 Arkham',        loc: 'Babler Elementary',       time: 'Tue/Thu 0530',       coords: [38.5993, -90.6418] },
-    { name: '🥒 Pickle Jar',    loc: 'Vlasis Park',             time: 'Tue 0530 / Thu 0515',coords: [38.5957, -90.5403] },
-    { name: '🧭 Pathfinder',    loc: 'Pathfinder Church',       time: 'Sat 0645',           coords: [38.5922, -90.5818] },
-    { name: '🌲 Morning Wood',  loc: 'Castlewood Park',         time: 'Sun 0700',           coords: [38.5526, -90.5435] },
-    { name: '🧟 Zombie Ridge',  loc: 'Ridge Meadows Elementary',time: 'Tue 0515 / Sun 0500',coords: [38.5717, -90.6017] },
-    { name: '⛪ The Way',       loc: 'Crestview Middle',        time: 'Mon/Wed 0530 / Fri 0515',coords: [38.6050, -90.5941] },
-    { name: '💎 Diamond Dawn',  loc: 'Wildwood Middle',         time: 'Wed 0500',           coords: [38.5839, -90.6611] },
-    { name: '🍲 Iron Ladle',    loc: 'Selvidge Middle',         time: 'Mon/Fri 0515',       coords: [38.5861, -90.5578] },
+    { name: '🐴 The Stable',    loc: 'Chesterfield Elementary', time: 'Tue/Thu 0530',       coords: [38.6539, -90.6362], map: 'images/ao-maps/the-stable.webp?v=00000000' },
+    { name: '🐭 Mousetrap',     loc: 'Wildwood City Park',      time: 'Mon 0515 / Wed/Fri 0530',coords: [38.5870, -90.6482], map: 'images/ao-maps/mousetrap.webp?v=00000000' },
+    { name: '🦇 Arkham',        loc: 'Babler Elementary',       time: 'Tue/Thu 0530',       coords: [38.5993, -90.6418], map: 'images/ao-maps/arkham.webp?v=00000000' },
+    { name: '🥒 Pickle Jar',    loc: 'Vlasis Park',             time: 'Tue 0530 / Thu 0515',coords: [38.5957, -90.5403], map: 'images/ao-maps/pickle-jar.webp?v=00000000' },
+    { name: '🧭 Pathfinder',    loc: 'Pathfinder Church',       time: 'Sat 0645',           coords: [38.5922, -90.5818], map: 'images/ao-maps/pathfinder.webp?v=00000000' },
+    { name: '🌲 Morning Wood',  loc: 'Castlewood Park',         time: 'Sun 0700',           coords: [38.5526, -90.5435], map: 'images/ao-maps/morning-wood.webp?v=00000000' },
+    { name: '🧟 Zombie Ridge',  loc: 'Ridge Meadows Elementary',time: 'Tue 0515 / Sun 0500',coords: [38.5717, -90.6017], map: 'images/ao-maps/zombie-ridge.webp?v=00000000' },
+    { name: '⛪ The Way',       loc: 'Crestview Middle',        time: 'Mon/Wed 0530 / Fri 0515',coords: [38.6063, -90.5931], map: 'images/ao-maps/the-way.webp?v=00000000' },
+    { name: '💎 Diamond Dawn',  loc: 'Wildwood Middle',         time: 'Wed 0500',           coords: [38.5839, -90.6611], map: 'images/ao-maps/diamond-dawn.webp?v=00000000' },
+    { name: '🍲 Iron Ladle',    loc: 'Selvidge Middle',         time: 'Mon/Fri 0515',       coords: [38.5861, -90.5578], map: 'images/ao-maps/iron-ladle.webp?v=00000000' },
   ];
+
+  // Opens the AO's illustrated map in the AoMapModal pop-up
+  const exploreLink = (ao) => {
+    const name = ao.name.replace(/^\S+\s/, '');
+    return `<a class="ao-explore py-2" href="${ao.map}" data-ao-map="${name}" aria-label="Explore AO: ${name}">Explore AO</a>`;
+  };
 
   aos.forEach(ao => {
     ao.marker = L.marker(ao.coords, { icon })
       .addTo(map)
-      .bindPopup(`<strong>${ao.name}</strong><br>${ao.loc}<br><span style="color:#1a3a5c;">${ao.time}</span>`);
+      .bindPopup(`<strong>${ao.name}</strong><br>${ao.loc}<br><span style="color:#1a3a5c;">${ao.time}</span><br>${exploreLink(ao)}`);
   });
+
+  document.getElementById('ao-cards').innerHTML = aos.map(ao => `
+    <li class="rounded-lg p-4 text-center flex flex-col" style="background:#ffffff; border:1px solid #a8c8e8;">
+      <span class="font-bold leading-tight" style="color:#0d1b2a;">${ao.name}</span>
+      <span class="mt-1 text-xs flex-1" style="color:#5b8db8;">${ao.loc}</span>
+      <span class="mt-1 text-sm">${exploreLink(ao)}</span>
+    </li>`).join('');
 
   // ---- AO distance finder ----
   (function () {
@@ -920,4 +938,5 @@ import Base from '@shared/layouts/Base.astro';
   })();
 </script>
 </Fragment>
+<AoMapModal />
 </Base>

@@ -230,6 +230,15 @@ async function checkHome(page) {
     return 'ok';
   });
 
+  await check(S, 'Explore AO: every AO has a link and its map pops up', page, async () => {
+    const [cards, pins] = await page.evaluate(() => [document.querySelectorAll('#ao-cards a[data-ao-map]').length, aos.length]);
+    if (cards !== pins) throw new Error(`${cards} links for ${pins} AOs`);
+    await page.locator('#ao-cards a[data-ao-map]').first().click();
+    await page.waitForFunction(() => document.querySelector('#ao-map-modal[open]') && document.getElementById('ao-map-img').naturalWidth > 0, null, { timeout: 10000 });
+    await page.click('#ao-map-close');
+    return `${cards} AOs`;
+  });
+
   await check(S, 'AO map: map tiles and all AO pins appear', page, async () => {
     await page.locator('#ao-map').scrollIntoViewIfNeeded();
     if (!(await page.evaluate(() => !!window.L))) throw new Error('Leaflet map library did not load (unpkg.com)');
