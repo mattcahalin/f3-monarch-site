@@ -29,6 +29,7 @@ const badgeStyle = (t) => (t.color ? `--badge:${t.color};` : undefined);
             </td>
             <td class="px-3 py-3 align-top">
               <a href={mapUrl(ao)} target="_blank" rel="noopener" class="ao-map-link">{ao.location}</a>
+              {ao.map && <a class="ao-explore block mt-1" href={ao.map} data-ao-map={ao.name} aria-label={`Explore AO: ${ao.name}`}>Explore AO</a>}
             </td>
             {days.map((d) => (
               <td class="px-2 py-3 text-center align-top whitespace-nowrap">
@@ -49,6 +50,7 @@ const badgeStyle = (t) => (t.color ? `--badge:${t.color};` : undefined);
           <div>
             <div class="font-display font-bold text-lg" style="color:var(--dark);">{ao.name}</div>
             <a href={mapUrl(ao)} target="_blank" rel="noopener" class="ao-map-link text-sm">{ao.location}</a>
+            <div class="text-sm">{ao.map && <a class="ao-explore py-2" href={ao.map} data-ao-map={ao.name} aria-label={`Explore AO: ${ao.name}`}>Explore AO</a>}</div>
           </div>
           <span class={`${badgeClass(types[ao.type])} flex-none`} style={badgeStyle(types[ao.type])}>{types[ao.type].label}</span>
         </div>

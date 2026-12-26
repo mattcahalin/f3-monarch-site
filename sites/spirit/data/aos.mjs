@@ -4,6 +4,7 @@
 //
 // address: street address (shown on the map and in popups). coords: [lat, lng] for the map pin
 //   and the "How far is your next AO?" drive times. siteQ: the AO's site Q. established: YYYY-MM-DD.
+// map: the illustrated AO map the "Explore AO" links open (leave out to hide the link).
 // days: Mon..Sun -> list of { label?, time } sessions that day.
 // type: 'bootcamp' | 'blackdiamond' | 'runruck' (sets the badge style and label).
 
@@ -21,6 +22,7 @@ const std = { time: '5:30–6:15 AM' };
 export const AOS = [
   {
     name: 'Bootleggers',
+    map: 'images/ao-maps/bootleggers.webp?v=00000000',
     location: 'Creve Coeur Lake Park (Tremayne Shelter)',
     address: '13725 Marine Ave, Maryland Heights, MO 63043',
     coords: [38.72465, -90.48588],
@@ -31,6 +33,7 @@ export const AOS = [
   },
   {
     name: 'Diamondback',
+    map: 'images/ao-maps/diamondback.webp?v=00000000',
     location: 'Logan Park',
     address: '1859 Schoettler Rd, Chesterfield, MO 63017',
     coords: [38.63236, -90.53455],
@@ -41,6 +44,7 @@ export const AOS = [
   },
   {
     name: 'Gates of Fire',
+    map: 'images/ao-maps/gates-of-fire.webp?v=00000000',
     location: 'Preservation Park',
     address: '12625 N Forty Dr, St. Louis, MO 63141',
     coords: [38.63894, -90.46770],
@@ -51,6 +55,7 @@ export const AOS = [
   },
   {
     name: 'Millennium Falcon',
+    map: 'images/ao-maps/millennium-falcon.webp?v=00000000',
     location: 'Millennium Park',
     address: '2 Barnes West Dr, St. Louis, MO 63141',
     coords: [38.67206, -90.46660],   // the parking lot
@@ -61,6 +66,7 @@ export const AOS = [
   },
   {
     name: 'Mothra',
+    map: 'images/ao-maps/mothra.webp?v=00000000',
     location: 'Faust Park',
     address: '15025 Faust Park, Chesterfield, MO 63017',
     coords: [38.66420, -90.54316],
@@ -71,6 +77,7 @@ export const AOS = [
   },
   {
     name: 'The Awakening',
+    map: 'images/ao-maps/the-awakening.webp?v=00000000',
     location: 'Central Park, Chesterfield',
     address: '16100 Main Circle Dr, Chesterfield, MO 63017',
     coords: [38.65221, -90.57027],
@@ -81,6 +88,7 @@ export const AOS = [
   },
   {
     name: 'The Derby',
+    map: 'images/ao-maps/derby.webp?v=00000000',
     location: 'Parkway Central High School (football field)',
     address: '369 N Woods Mill Rd, Chesterfield, MO 63017',
     coords: [38.66487, -90.50214],

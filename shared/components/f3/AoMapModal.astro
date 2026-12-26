@@ -1,0 +1,76 @@
+---
+// "Explore AO" pop-up: shows an AO's illustrated map in a dialog. Shared by every region.
+// Put <AoMapModal /> once on the page, then use links like
+//   <a class="ao-explore" href="images/ao-maps/arkham.webp" data-ao-map="Arkham">Explore AO</a>
+// anywhere, including Leaflet pop-ups. Without JavaScript the link simply opens the image.
+---
+<dialog id="ao-map-modal" aria-labelledby="ao-map-title">
+  <div class="ao-map-bar">
+    <h2 id="ao-map-title" class="font-display font-bold"></h2>
+    <button type="button" id="ao-map-zoom" aria-pressed="false">Zoom in</button>
+    <button type="button" id="ao-map-close" aria-label="Close map">&times;</button>
+  </div>
+  <div class="ao-map-scroll" tabindex="0"><img id="ao-map-img" alt="" width="1530" height="1980"></div>
+</dialog>
+<style is:global>
+  .ao-explore { display: inline-block; font-weight: 700; color: var(--primary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .leaflet-container a.ao-explore { color: var(--primary); margin-top: 6px; padding: 4px 0; }
+  #ao-map-modal { padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #fff; color: var(--dark);
+    width: min(96vw, 860px); max-width: none; height: fit-content; max-height: 94vh; max-height: 94dvh; margin: auto; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  #ao-map-modal[open] { display: flex; flex-direction: column; }
+  #ao-map-modal::backdrop { background: rgba(0,0,0,.75); }
+  .ao-map-bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; background: var(--dark); color: var(--light); }
+  .ao-map-bar h2 { flex: 1; min-width: 0; font-size: 1.15rem; }
+  .ao-map-bar button { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--accent-light); background: transparent; color: var(--light); font-weight: 700; font-size: .875rem; }
+  #ao-map-close { font-size: 1.6rem; line-height: 1; padding: 0; }
+  .ao-map-scroll { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  .ao-map-scroll img { display: block; max-width: none; width: 100%; height: auto; cursor: zoom-in; }
+  .ao-map-scroll.zoomed img { width: max(1100px, 170%); cursor: zoom-out; }
+  body.ao-map-open { overflow: hidden; }
+</style>
+<script is:inline>
+  (function () {
+    const dlg = document.getElementById('ao-map-modal');
+    const box = dlg.querySelector('.ao-map-scroll');
+    const img = document.getElementById('ao-map-img');
+    const zoomBtn = document.getElementById('ao-map-zoom');
+    let opener = null;
+
+    // fx, fy: the spot on the map (0 to 1) to keep in view
+    function zoom(on, fx = 0.5, fy = 0.4) {
+      box.classList.toggle('zoomed', on);
+      zoomBtn.textContent = on ? 'Zoom out' : 'Zoom in';
+      zoomBtn.setAttribute('aria-pressed', on);
+      box.scrollLeft = on ? img.offsetWidth * fx - box.clientWidth / 2 : 0;
+      box.scrollTop = on ? img.offsetHeight * fy - box.clientHeight / 2 : 0;
+    }
+
+    // Capture phase, because Leaflet pop-ups stop clicks from reaching the document.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[data-ao-map]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !dlg.showModal) return;
+      e.preventDefault();
+      opener = a;
+      const name = a.dataset.aoMap;
+      document.getElementById('ao-map-title').textContent = name;
+      img.alt = `Illustrated map of the ${name} AO with its key features numbered`;
+      img.src = a.getAttribute('href');
+      dlg.showModal();
+      document.body.classList.add('ao-map-open');
+      zoom(false);
+    }, true);
+
+    zoomBtn.addEventListener('click', () => zoom(!box.classList.contains('zoomed')));
+    img.addEventListener('click', (e) => {
+      const r = img.getBoundingClientRect();
+      zoom(!box.classList.contains('zoomed'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
+    document.getElementById('ao-map-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+      document.body.classList.remove('ao-map-open');
+      img.removeAttribute('src');
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    });
+  })();
+</script>

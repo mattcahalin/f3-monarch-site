@@ -25,6 +25,7 @@ const points = aos.map((ao) => ({
   siteQ: ao.siteQ || '',
   est: ao.established ? estText(ao.established) : '',
   coords: ao.coords,
+  map: ao.map || '',
 }));
 
 const icons = {
@@ -106,7 +107,8 @@ const icons = {
       .addTo(map)
       .bindPopup(`<strong>${esc(ao.name)}</strong><br>${esc(ao.loc)}<br><span style="color:var(--muted);font-size:12px;">${esc(ao.address)}</span>`
         + `<br><span style="color:var(--primary);font-weight:600;">${esc(ao.time)}</span>`
-        + (extra ? `<br><span style="color:var(--muted);font-size:12px;">${extra}</span>` : ''));
+        + (extra ? `<br><span style="color:var(--muted);font-size:12px;">${extra}</span>` : '')
+        + (ao.map ? `<br><a class="ao-explore" href="${esc(ao.map)}" data-ao-map="${esc(ao.name)}" aria-label="Explore AO: ${esc(ao.name)}">Explore AO</a>` : ''));
   });
 
   // ---- AO distance finder (same logic as Monarch's) ----

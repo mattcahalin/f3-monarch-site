@@ -10,6 +10,7 @@ import CorePrinciples from '@shared/components/f3/CorePrinciples.astro';
 import FngChecklist from '@shared/components/f3/FngChecklist.astro';
 import AoSchedule from '@shared/components/f3/AoSchedule.astro';
 import Bulletin from '@shared/components/f3/Bulletin.astro';
+import AoMapModal from '@shared/components/f3/AoMapModal.astro';
 import RegionMap from '@shared/components/f3/RegionMap.astro';
 import HeroCarousel from '@shared/components/f3/HeroCarousel.astro';
 import ContactForm from '@shared/components/f3/ContactForm.astro';
@@ -147,6 +148,7 @@ const links = [
 
 <!-- GOT QUESTIONS? (set contactFormAction in ../site.config.mjs once email forwarding is set up) -->
 <ContactForm action={site.contactFormAction} aos={AOS} />
+<AoMapModal />
 </Base>
 
 <style>
