@@ -1,9 +1,11 @@
 ---
 import Base from '@shared/layouts/Base.astro';
 import AoMapModal from '@shared/components/f3/AoMapModal.astro';
+import CalendarModal from '../components/CalendarModal.astro';
 import YetiBoard from '../components/YetiBoard.astro';
 import AoSchedule from '@shared/components/f3/AoSchedule.astro';
 import { AOS, DAYS, DAY_NAMES, TYPES, mapUrl, timesText } from '../data/aos.mjs';
+import { calendarId } from '../data/calendar.mjs';
 // What the map and distance finder scripts need from the AO list
 const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, time: timesText(a), coords: a.coords, map: a.map }));
 ---
@@ -188,7 +190,7 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
     </div>
 
     <!-- Schedule: built from ../data/aos.mjs -->
-    <AoSchedule aos={AOS} days={DAYS} dayNames={DAY_NAMES} types={TYPES} mapUrl={mapUrl} />
+    <AoSchedule aos={AOS.map((a) => ({ ...a, cal: calendarId(a) }))} days={DAYS} dayNames={DAY_NAMES} types={TYPES} mapUrl={mapUrl} />
     <p class="mt-6 text-center">
       <a id="ao-flyer" href="images/monarch-schedule-qr-4.jpg" target="_blank" rel="noopener" class="inline-block py-3 font-bold underline" style="color:#1a3a5c;">View the schedule flyer to print or share</a>
     </p>
@@ -917,4 +919,5 @@ const aoData = AOS.map((a) => ({ name: `${a.emoji} ${a.name}`, loc: a.location, 
 </script>
 </Fragment>
 <AoMapModal />
+<CalendarModal />
 </Base>

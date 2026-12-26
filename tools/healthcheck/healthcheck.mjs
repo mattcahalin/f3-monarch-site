@@ -235,6 +235,24 @@ async function checkHome(page) {
     return `${await page.locator('.yb-row').count()} PAX`;
   });
 
+  await check(S, 'Add to calendar: pop-up opens and every AO has a calendar file', page, async () => {
+    const btns = page.locator('#aos button[data-cal]:visible');
+    const ids = await btns.evaluateAll((bs) => bs.map((b) => b.dataset.cal));
+    const n = await page.evaluate(() => aos.length);
+    if (ids.length !== n) throw new Error(`${ids.length} buttons for ${n} AOs`);
+    const bad = [];
+    for (const id of ids) {
+      const res = await page.request.get(`${BASE}/calendar/${id}.ics`);
+      if (!res.ok() || !/BEGIN:VEVENT[\s\S]*RRULE:FREQ=WEEKLY/.test(await res.text())) bad.push(id);
+    }
+    if (bad.length) throw new Error(`bad calendar file: ${list(bad)}`);
+    await btns.first().click();
+    const opts = await page.locator('#cal-dlg[open] .cal-opt').count();
+    if (opts < 3) throw new Error(`${opts} choices in the pop-up`);
+    await page.click('#cal-close');
+    return `${n} AOs`;
+  });
+
   await check(S, 'AO schedule flyer loads', page, async () => {
     const res = await page.request.get(await page.$eval('#ao-flyer', (a) => a.href));
     if (!res.ok()) throw new Error(`flyer returned ${res.status()}`);

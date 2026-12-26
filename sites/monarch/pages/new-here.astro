@@ -1,5 +1,7 @@
 ---
 import Base from '@shared/layouts/Base.astro';
+import CalendarModal from '../components/CalendarModal.astro';
+import { calendarId } from '../data/calendar.mjs';
 import { AOS, DAYS, DAY_NAMES, TYPES, mapUrl } from '../data/aos.mjs';
 
 // Approximate flow of a 45-minute Bootcamp. Times are for a 5:30 start.
@@ -144,9 +146,10 @@ const byDay = DAYS.map((d) => ({ d, aos: AOS.filter((a) => a.days[d]).sort((a, b
                 <p class="font-bold text-lg" style="color:#0d1b2a;"><span aria-hidden="true">{ao.emoji} </span>{ao.name} <span class="nh-badge ml-1">{TYPES[ao.type].label}</span></p>
                 <p>{ao.location}</p>
               </div>
-              <div class="flex items-center gap-5">
+              <div class="flex flex-wrap items-center gap-x-5">
                 <span class="font-bold whitespace-nowrap">{ao.days[d].map((s) => s.time).join(', ')}</span>
                 <a class="nh-link py-3" href={mapUrl(ao)} target="_blank" rel="noopener" aria-label={`Directions to ${ao.name}`}>Directions</a>
+                <button type="button" class="nh-link py-3" data-cal={calendarId(ao)} data-cal-day={d} aria-label={`Add ${ao.name} on ${DAY_NAMES[d]} to your calendar`}>Add to calendar</button>
               </div>
             </li>
           ))}
@@ -232,6 +235,7 @@ const byDay = DAYS.map((d) => ({ d, aos: AOS.filter((a) => a.days[d]).sort((a, b
 </section>
 </div>
 
+<CalendarModal />
 <script is:inline>
   // Day picker: starts on the next day (from tomorrow) that has a Bootcamp. Without JavaScript every day is listed.
   (function () {
