@@ -43,6 +43,7 @@ const SECTIONS = [
   ['generator', '💪 Beatdown Generator'],
   ['timebomb', '💣 Burpee Timebomb'],
   ['casino', '🎰 Monarch Casino'],
+  ['porky', '🐷 Porky Hole'],
   ['yeti', '❄️ Yeti Challenge (yeti.f3-monarchstl.com)'],
 ];
 
@@ -58,6 +59,7 @@ const PAGES = [
   { section: 'generator', name: 'Beatdown Generator', url: `${BASE}/beatdown-generator.html` },
   { section: 'timebomb', name: 'Burpee Timebomb', url: `${BASE}/burpee-timebomb.html` },
   { section: 'casino', name: 'Monarch Casino', url: `${BASE}/monarch-casino.html` },
+  { section: 'porky', name: 'Porky Hole', url: `${BASE}/porky-hole.html` },
   { section: 'yeti', name: 'Yeti Challenge', url: YETI },
 ];
 
@@ -525,6 +527,19 @@ async function checkCasino(page) {
     missingClips.length ? `missing: ${list(missingClips)}` : `${CASINO_CLIPS.length}/${CASINO_CLIPS.length}`);
 }
 
+async function checkPorky(page) {
+  await check('porky', 'Poke button works: finger goes in and the counter goes up', page, async () => {
+    const tip = () => +document.getElementById('hand').getAttribute('transform').match(/-?[\d.]+/)[0];
+    const before = await page.evaluate(tip);
+    await page.click('#poke');
+    await page.waitForFunction((x) => +document.getElementById('hand').getAttribute('transform').match(/-?[\d.]+/)[0] < x - 80, before, { timeout: 5000 })
+      .catch(() => { throw new Error('button pressed, but the finger did not move'); });
+    const count = await page.locator('#count').textContent();
+    if (count !== '1 poke') throw new Error(`counter says "${count}"`);
+    return count;
+  });
+}
+
 async function checkYeti(page) {
   await check('yeti', 'Hero art and images load', page, async () => {
     const { total, ok } = await imageStats(page, 'body');
@@ -535,7 +550,7 @@ async function checkYeti(page) {
 
 const FEATURE_CHECKS = {
   home: checkHome, newhere: checkNewHere, events: checkEvents, downrange: checkDownRange, botd: checkBotd, gallery: checkGallery, library: checkLibrary, spotlight: checkSpotlight,
-  generator: checkGenerator, timebomb: checkTimebomb, casino: checkCasino, yeti: checkYeti,
+  generator: checkGenerator, timebomb: checkTimebomb, casino: checkCasino, porky: checkPorky, yeti: checkYeti,
 };
 
 /* ---------------- site-wide checks ---------------- */
