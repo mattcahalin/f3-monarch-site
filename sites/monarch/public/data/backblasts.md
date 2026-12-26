@@ -1,5 +1,6698 @@
 # F3 Backblasts (workout only)
 
+## A Game of Christmas Chance
+
+### Q
+
+Sandtrap
+
+### Warmup
+
+1. SSH x25 IC
+2. Grass Grabbers x10 IC
+3. High Knees x10 IC
+4. LBAC/Reverse/Seal/OH/Pretzel x10 IC
+
+### Thang
+
+Wheel of Names. 11 exercises (4 of each), will be removed when chosen
+
+1. Spin wheel, do exercises alternate travel between rifle carry and farmer carry to light, 10 SSH.
+
+### Mary
+
+1. Stretches
+
+---
+
+## Angel, Second Class
+
+### Q
+
+Slippin' Jimmy, Ratigan
+
+### Warmup
+
+- SSH, Learning to Clarence, LBACs, Seal Claps, OH Claps
+
+### Thang
+
+- Run, Run Roudolph - Jail break to 100, and back to flag
+- 5 cones set up ~12 yds apart. PAX did 5 exercises and first cone, and added 5 at each subsequent cone. Travels varried by round. Exercises included: Curls, Left handed lawnmowers, Right handed lawnmowers, merkins, halos. Travels included: rifle carry, right handed farmers carry, left handed farmers carry, lunges, free style. Also mixed in some bear crawls and Deons.
+
+---
+
+## Death by pickle eve
+
+### Q
+
+5 on 2
+
+### Warmup
+
+- Willy mayes hays
+- SSH
+- Grass grabbers
+- Trunk twists
+- 3 buildup sprints
+
+### Thang
+
+- "Pickle torture chamber"
+- Everyone starts in a line and proceeds continuously in the pickle chamber
+- 5 heavy squats <-> 5 diamond merkins (switch every other cycle)
+- Run up hill
+- Bear crawl down hill
+- 15 merkins
+- Sprint back to pickle chamber
+- 25 Cactus jack squats
+- Entire time until 5:48
+
+### Mary
+
+- 8 minute plank hold (alternate between high and low)
+- Every time you drop 5 merkins and resume
+
+---
+
+## Last Chance to be nice
+
+### Q
+
+Fish Fry
+
+### Warmup
+
+FF stretches
+Learning to Phelps
+Arm circles
+
+### Thang
+
+There will be 4 cones set upnin a square with 1 cone in the middle and another outside the square.
+
+PAX will start at a Cone and perform the exercise while one PAX will be the trigger man pushing the sled with a 60 pound sandbag from the middle cone to the cone outside the square and back.   When the trigger man is back all will rotate to the next cone.  Movement between cones will be bear trap.
+
+Cone 1
+
+1. Curl
+2. OH Press
+3. Bent over Row
+
+Cone 2
+
+1. BBSU
+2. Hollow tuck
+3. Oblique crunch
+
+Cone 3
+
+1. Blockee
+2. Man Maker Merkin
+3. Navy Seal Burpee
+
+Cone 4
+
+1. Goblet Squat
+2. Forward Lunge
+3. Reverse Lunge
+
+End at 6:10
+
+### Mary
+
+None did during cone 2
+
+---
+
+## This Is The Way
+
+### Q
+
+Rock Ride
+
+### Warmup
+
+SSH
+Abe Vigodas
+Willy Mays Hayes
+Learning to Phelps
+
+### Thang
+
+Round 1
+P1 Blockies or Sandies
+P2 Murder Bunny out, 3 burpees,  Resurrection Bunny back
+Switch
+
+Round 2
+P1 Alternating Merkins
+P2 Bear Crawl out, 3 burpees, Crawl Bear Back
+Switch
+
+Round 3
+P1 Coupon or Sandbag Squats
+P2 Jailbreak down, 3 burpees, jailbreak back
+Switch
+
+Round 4
+P1 Bent over rows
+P2 Deion Sanders to 1st light, 3 burpees, Deion back
+Switch
+
+One group is always traveling around the track with heavies. On return, next group takes the heavies.
+
+---
+
+## Climbing the chimney with St Nick
+
+### Q
+
+Wet N Wild
+
+### Warmup
+
+Old man stretch Open
+WMH
+Open the gate
+Arm circles
+
+### Thang
+
+Partnered up on the track
+One partner ran a lap while other did various exercises
+Exercises: OH press, curls, sandees, big boys, skull crushers, dead lift, toss overs
+Completed 7 rounds
+Moseyed around school doing various exercises along the way
+Did sand bag tosses from the cones down to circle
+Ran 4 hill sprints while partner did merkins x2 and high plank x2
+
+### Mary
+
+Various stretches
+Flutter kicks
+
+---
+
+## The Christmas Poetry Slam
+
+### Q
+
+Rock Chalk
+
+### Warmup
+
+stretching, more stretching, 4-1 motivators
+
+### Thang
+
+The Grinch beat down rhyme
+
+CHAPTER 1: THE GRINCH GETS READY
+’Twas the night before Christmas, and all through the town,
+The Whos were asleep, not a soul was around.
+Was a grumpy old fellow, the infamous Grinch.
+He needed to get strong, unlike those happy Whos.
+First, he dropped to the ground, his heart full of spite,
+25 MERKINS to get his upper body right!
+His legs needed strength for the climb up ahead,
+40 COUPON SQUATS before he went to bed!
+He needed a core that was solid as stone,
+30 LBCs before leaving his home!
+He flexed both his arms, preparing to fight,
+20 OVERHEAD PRESSES with all of his might!
+ONE MINUTE LOW PLANK — let’s see if he can finish!
+CHAPTER 2: THE GREAT ESCAPE
+He climbed out his cave, with a sneaky old grin,
+30 MOUNTAIN CLIMBERS to get him moving again!
+He crept down the mountain, avoiding the snow,
+30 ALTERNATING LUNGES, nice and low!
+10 BURPEES before heading downhill!
+40 YARD BEAR CRAWL around each house!
+25 MERKINS — Christmas was near!
+CHAPTER 3: STEALING CHRISTMAS
+30 JUMP SQUATS to get out of the way!
+40 BONNIE BLAIRS to keep on his toes!
+30 PLANK JACKS — let those abs really sing!
+1 TRAP HILL RUN — now the real work begins!
+He raced up the mountain, his legs burning bright,
+30 ALTERNATING LUNGES to finish the flight!
+CHAPTER 4: THE GRINCH GETS CAUGHT
+His heart started growing, he couldn’t deny.
+He had one more workout to finish with glee!
+50 CURLS — for the strength of the heart!
+40 SKULL CRUSHERS — give it a fresh start!
+30 BICYCLES — don’t slow down now!
+45 SECONDS OF PLANK — show them all how!
+And finally, the Grinch, with a heart full of cheer,
+20 CHEST PRESSES to finish the year!
+And joined all the Whos for a Christmas feast.
+His heart grew three sizes, his spirit took flight,
+MERRY CHRISTMAS TO ALL, AND TO ALL A GOOD NIGHT!
+
+### Mary
+
+Miniature 12 Days of Christmas, competed 6 days
+
+1 Burpee
+2 Jump Squats
+3 Merkins
+4 Shoulder Taps (each side)
+5 Big Boy Situps
+6 Mountain Climbers (each leg)
+
+---
+
+## Arkham Bootcamp
+
+### Q
+
+Drizzle
+
+### Warmup
+
+jog, high knees, deion sanders, asskickers around track
+
+### Thang
+
+PAX got in a circle and did a 50/10 tabata with 3 exercises: 25 merkins, 20 bbsu, and 25 dips. Each round 1 PAX took the bag and did curls, then passed to the left until it made it around. Then alternated to rows, then back to curls...
+38 rounds total (13 sets each of merkins and sit ups, 12 of dips). 885 total reps done
+
+### Mary
+
+none
+
+---
+
+## Vestivus! For the Rest Of Us
+
+### Q
+
+Goldschläger, BBQ
+
+### Warmup
+
+SSH
+Windmills
+Willie Mays Hayes
+Arm Circles (Extended Cut)
+Learning to Phelps
+
+### Thang
+
+1. Airing of Grievances.  PAX circled up and took turns explaining what has pissed them off this year, and we did exercises to heal ourselves.  A few examples from today (with cleansing exercise):
+
+b. Toilet Paper put on upside down (Break Dances)
+c. Ending Beatdown 10 min early (Jillian Michaels)
+d. Stable moving to Tues from Mon to increase PAX attendance (curls)
+
+2. Feats of Strength.  Split into 2 teams.  PAX did exercises towards team totals, while each team sent champion to participate in feats of strength.  See feats cards in reply.
+
+a. Team Exercises - 150 blockees, 250 man maker merkins, 350 cactus jack, 450 flutter kicks.   Finish and repeat.  Most teams finished and just did whatever the F they wanted.
+
+---
+
+## Who’s A Naughty Boy
+
+### Q
+
+Rock Chalk
+
+### Warmup
+
+stretching, lil more stretching, 4-1 motivators
+
+### Thang
+
+NAUGHTY VS NICE BOYS
+A few competitions to earn Nice List Points
+
+5 minute trigger man
+
+- 1 man running up hill, 5 burpees, run down hill
+- other man planking or mountain climbing
+- team with most trips up and down wins one nice list point
+- winners PAX PAX
+
+- 2 minute max merkins, winners PAX PAX
+- next 3 minutes 10 squats, hill run, 10 squats
+
+- 2 min max thrusters, winners PAX PAX
+- 3 min rotate 10 curls, 10 OHP, 10 dips
+
+5 minute trigger man
+
+- bear crawl 15 yards to hill, run up, run down, bear crawl back
+- partner LBCing or flutter kicking
+- winners PAX PAX
+
+Finisher: 5 burpees, 10 merkins, 15 curls, run hill, 5 burpees, 10 merkins, run down
+
+Nice list winners PAX PAX
+NAUGHTY BOYS by way of losing, and PAX’s love of a tight peter (yikes), PAX and PAX
+
+---
+
+## Backblast
+
+### Q
+
+Neymar
+
+### Warmup
+
+- baby arm circles
+- Old man
+- Grass grabbers
+
+### Thang
+
+- 6 rounds of different workouts 25-50 reps. Focused on form. After every round we mosey around the east parking lot
+
+---
+
+## A workout with good company
+
+### Q
+
+Sandtrap
+
+### Warmup
+
+1. SSH x25 IC
+2. Grass Grabbers x10 IC
+3. High Knees x10 IC
+4. LBAC/Reverse/Seal/OH/Pretzels
+
+### Thang
+
+Exercise & travel every 3 parking spots (lights) - Add 5 reps every round
+
+1. Start: 5 Thrusters, Lunge Walk
+2. 5 Lunges HW, Burpee Broad Jump
+3. 5 Burpees, Duck Walk
+4. 5 Air Squats, Bear Crawl
+5. 5 Bonnie Blair’s, jailbreak to start
+
+### Mary
+
+1. Old man stretch x15
+2. R/L, L/R x15 per leg
+3. Wide stance toe touch x15
+4. Quad stretch x12 per leg
+
+---
+
+## The Mousetrap: rob your neighbor, dirty swap, yabkee swap, cutthroat Christmas, steal-a-gift beatdown
+
+### Q
+
+Criss-cross
+
+### Warmup
+
+5-1 motivators
+Body waves
+Arm circles
+Learning to Phelps
+Totally inoffensive music
+
+### Thang
+
+Stations:
+
+- 20 chest presses / 20 flutter kicks (block stays in the air)
+- 20 curls / 20 RDLs
+- Lunges
+- Dos Errors until failure / 10 monkey humpers
+- Lawnmowers
+- Run to the rumble strip and back
+- Child’s pose / butterfly / world’s greatest stretch
+- Burpees
+- Bent-over rows
+- 20 skull crushers / 20 Carolina dry docks
+- Taint scrapers
+- 20 monkey humpers / 20 pickle pounders / 20 pickle pointers
+
+Trigger was iPad in the middle:
+
+---
+
+## Lure
+
+### Q
+
+Fish Fry
+
+### Thang
+
+Start at the track.
+One PAX will strong man a sand bag and walk/run while remaining PAX complete 25 reps of an exercise.
+
+When PAX is done with the exercise they run with coupon/sandbag to PAX strong man carrying the bag.
+
+Q called out exercises until all PAX carried the bag then the PAX carrying the bag called out rep.count and exercise.  Once we reached 6 am rep count was limited to 5 reps.
+
+End at 6:04
+
+### Mary
+
+LBC
+Right Oblique
+Left Oblique
+Hollow tuck
+
+Repeated for rep count of 12 then 10 then 8.
+
+---
+
+## Bonus 11s
+
+### Q
+
+Bucky
+
+### Warmup
+
+SSH
+Broga stuff
+
+### Thang
+
+11s with two exercises on each end.
+East End: Clean and Jerk Thrusters + OH press
+West End: Mike Tysons and Squat Jumps
+Group wall sit while pax took turns performing stair sprints.  3 rounds.
+
+### Mary
+
+Imperial Walkers
+More Broga
+
+---
+
+## Gonna have us some fun!
+
+### Q
+
+Rock Ride
+
+### Warmup
+
+Goofballs 20 IC
+Abe Vicodas 10 IC
+Willy Mays Hayes 8 IC
+Learning to Phelps 8 IC
+
+### Thang
+
+Round 1
+P1 Blockies or Sandies
+P2 Murder Bunny out, Resurrection Bunny back
+Switch
+
+Round 2
+P1 Alternating Merkins
+P2 Bear Crawl out, Crawl Bear Back
+Switch
+
+Round 3
+P1 Coupon or Sandbag Squats
+P2 Jailbreak down, 3 burpees, jailbreak back
+Switch
+
+Round 4
+P1 Bent over rows
+P2 Run to the hill, Bernie up, 3 burpees, mosey back
+Switch
+
+Round 5
+P1 Curls, 2nd time OH Press
+P2 Deion Sanders down and back
+Switch
+
+One group is always traveling around the perimeter of the field with heavies. On return, next group takes the heavies.
+
+---
+
+## Burpee Poker & Weird Carries.
+
+### Q
+
+Goldschläger
+
+### Warmup
+
+SSH, Arm Circles, Learning to Phelps, Imperial Walkers
+
+### Thang
+
+Burpee Poker -
+
+- Tested out new app on Monarch site.
+- Circle up, each PAX takes turns drawing a card from the deck.
+- Group performs exercise on the card (suits dictate exercise) and specified reps (face card =10, Ace = 15, rest are the number on the card).
+- 4 jokers = Bear Crawl
+- 4 Whammies = Carry something heavy 100ish yards.  items included full kegs, heavy bags, iron suitcases, sandbags, etc.
+- Total Rep Count -
+- 42 cards drawn
+- 79 Air Squats
+- 71 Burpees
+- 58 BBSUs
+- 54 Player's Choice (various)
+- Bear Crawl x4
+- Heavy Shit Carry x4
+
+### Mary
+
+- High Plank
+
+---
+
+## Backblast
+
+### Q
+
+pillow-fight
+
+### Warmup
+
+Parking Lot Lap / Old Man Stretch
+
+### Thang
+
+100 Navy Seals & ~ 800 Facts & The American Classic: The Cask of Amontillado
+
+### Mary
+
+Mike Tysons & Parking Lot Lap.
+
+---
+
+## Backblast
+
+### Q
+
+Olav
+
+### Thang
+
+House #1 – Down the Chimney
+10 Burpees
+15 Merkins
+20 Mountain Climbers (2-count)
+Travel: Run 1 lap then Rifle carry 100 Yards
+
+Reindeer Games
+10 Bobby Hurleys
+20 Alternating Reverse Lunges
+Big Boys
+Travel: Run One lap the Coupon Bear Hug Carry straight away
+
+Coal for Christmas
+15 Coupon Deadlifts
+15 Coupon Squats
+15 Coupon Bench Presses
+Travel: Run one lap and Mosey with Coupon to start
+
+The Naughty List
+5 Blockees
+10 Hand-Release Merkins
+15 Bonnie Blairs hard way
+20 Plank Jacks
+Travel: Run a lap
+
+### Mary
+
+1 12 Burpees
+2 25 Coupon Squats
+3 25 Merkins
+4 12 Burpees
+5 25 Coupon Squats
+6 25 Merkins
+7 Maximum burpees for 60 seconds
+
+---
+
+## Tour de Vlasis
+
+### Q
+
+Bushwood
+
+### Warmup
+
+- 9 to 5 Motivators
+- Old Man Stretch - Straight
+- Old Man Stretch - Left over Right
+- Old Man Stretch - Right over Left
+- Grass Grabbers
+- Willie Mays Hayes
+
+### Thang
+
+- Rifle Carry from Circle/Flag to bottom of really Long Hill from Bottom Lake to Top of Hill by Guard Rails towards gas Station
+
+- Bear Crawl from Bottom Lake to Top of Hill by Guard Rails
+- 20 - Four Count Monkey Humpers at Top of Hill, in cadence
+- Mosey Down the Hill
+- Bear Crawl from Bottom Lake to Top of Hill by Guard Rails
+- 20 - Four Count Monkey Humpers at Top of Hill, in cadence
+- Bear Trap from Bottom Lake to Top of Hill by Guard Rails
+- 20 - Four Count Monkey Humpers at Top of Hill, in cadence
+- Mosey Down
+
+- Rifle Carry as a Pax around the Large Lake = 0.18 miles.
+- Every time someone needed a break, the entire Pax stopped and did 10 Overhead Press in cadence
+- PAX brought a 60 # Sandbag and shared that with the group
+
+- Bernie Sanders up Gherkin Hill
+- 20 - Four Count Air Squats in cadence
+- Mosey Down
+- Bear Crawl up Gherkin Hill
+- 10 - Four Count Monkey Humpers in cadence
+- Mosey Down
+
+### Mary
+
+- 26 - Four Count Chest press with Flutter Kicks in cadence
+
+---
+
+## The Stable
+
+### Q
+
+Hacksaw
+
+### Warmup
+
+30 POGO, 30 Body Waves, 60 Body Twist
+
+### Thang
+
+20 push ups
+20 squats
+20 block swings
+20 rows each arm,
+Lunge down, sprint back
+Jog down and back
+20  Seconds of breathwork
+Repeat and repeat
+
+### Mary
+
+10 Push ups and and plank hold
+
+---
+
+## Backblast
+
+### Q
+
+FlyBoy
+
+### Warmup
+
+Music Mix P
+4-1 motivators, Bucky’s Golf Swings, 4-1 Motivators, Batwings w/Pretzels skipping up top, you guessed it, 4-1 motivators
+
+### Thang
+
+1. Tabata with 14 exercises - 45 on, 15 off
+
+Elf on a Shelf (L/R)
+Goblet squats
+Plank Jacks
+Blockees
+LBC’s
+4-Count Merkins, 10 IC, then OYO
+Curls
+Coupon Press (OH Press or Shoulder Press pax choice)
+Lawn Mowers L/R
+Lieutenant Dans (Lunge L/R, Squat)
+Bonnie Blairs
+Burpees
+Monkey Humpers for the cameras
+Mountain Climbers
+
+2. Tabata with 15 exercises - Pax Choice, Name an Exercise - with person calling out the exercise Rifle Carry to the stairs and back in 45 seconds. Various exercises
+
+### Mary
+
+4-1 motivators to close out 4 years of F3, 14 box Cutters - Recover/Recover
+
+---
+
+## The Snow Trash Lottery
+
+### Q
+
+BrownOut
+
+### Warmup
+
+Side Straddle Hops (SSH): 20 IC
+Imperial Walkers: 20 IC
+Windmills: 10 IC
+Little Baby Arm Cricles: 10 forward, 10 reverse IC
+Learning to Phelps (10 OYO)
+Good Mornings: 10 IC
+Slow Squats: 10 IC
+
+### Thang
+
+Trash lottery - rotated picking tiny hard to read slips of paper with wet gloves from a paper bag.
+
+1. The Dora: Partner A 100yd hustle out/back, Partner B Coupon Thrusters (75 total)
+2. The Block Thrash: 50 Standing Chest Presses, 50 Swings, 50 Curls
+3. Suitcase Deadlifts: 50 R / 50 L
+4. Block Step-Overs: 50 Burpee Block Step-Overs (hands on block)
+5. Standing Coupon Mary: 40 Halos (20/way), 40 Woodchoppers (20/side)
+6. Jack Webbs (Standing): Ladder 1–8 (Incline Block Merkins / 4x Front Raises)
+7. Curls for the Girls: 100 Strict Curls (5-squat penalty per rest)
+8. Standing Tricep Extensions: 100 reps behind the head
+9. Snow Man Makers: 25 OYO (Block Merkin, Row L/R, Stand & Clean to chest)
+10. Heavy Tempo Squats: 60 OYO (3-count lower, 1-sec pause)
+11. Good Mornings & Side Bends: 50 Good Mornings, 50 Side Bends (25/side)
+12. Block Swings: 100 KB-style swings
+13. Goblet Squat Pulse: 100 Pulses, 25 Squats, 50 Pulses
+14. The Shoulder Burner: 75 Upright Rows (10-lunge penalty per rest)
+15. Bent Over Rows: 100 reps
+16. Heavy March: 50yd bear-hug march, 20 Incline Merkins, march back (x2)
+17. Rifle Carry Loop: 50yd rifle carry, 15 Block Merkins, Farmer's carry back,
+
+15 Squats (x2)
+
+18. March & Farmer's: 50yd R-shoulder carry, 20 Curls, 50yd L-hand Farmer's carry back (x2, switch sides)
+19. Elevate & Grind: 50 Incline Merkins, 50 Goblet Squats, 50 Bent Over Rows
+20. Sumo Deadlift High Pulls: 75 OYO
+21. Coupon Lunge & Carry: 50yd bear-hug lunge walk, 50yd shoulder carry back (x2)
+22. Lunging Convoy: 100yd single-file lunge walk (block on shoulders)
+23. The 4-5-6: 40 Goblet Squats, 50 Incline Block Merkins, 60 Swings
+24. Coupon Indian Run: 400m controlled loop with blocks
+25. Farmer's Walk: 100yd R-hand, 20 Squats, 100yd L-hand back
+26. Bear Hug Carry: 200yd (100 out/back; 5-squat penalty if dropped)
+27. The Snow Grinder: 100yd bodyweight lunges, jog back, 25 Block Curls
+28. Around the Horn: Al Gore + Bear Hug hold while each PAX sounds off (Name, Age, F3 Name, Why he posted)
+29. Pass the Rock: Al Gore circle, pass blocks right for 10 full revolutions (5-squat penalty if dropped)
+30. Block Step-Ups (or Calf Raises): 100 alternating step-ups (or 100 weighted calf raises)
+31. Hold the Line: High plank on blocks while each PAX knocks out 15 Incline Merkins around the circle
+32. The Cinder Relay: 2 teams, 50yd out/back, 4 legs per man
+33. The 100-Piece: 100 Block Squats-to-Chest-Press
+34. Block Webbs (Reverse): Ladder down 10–1 (Incline Merkins / 4x Curls or Front Raises)
+
+### Mary
+
+Block Plank + Shoulder Taps: 15 IC.
+
+---
+
+## Calm Before the Storm
+
+### Q
+
+Dowry
+
+### Warmup
+
+SSH IC x 20
+Willy Mayes Hayes IC x 8
+Grass Grabbers IC x 10
+Old Man Stretch
+Learning to Phelps IC x 10
+
+### Thang
+
+Partner up
+Laps around the outside of the parking lot (400 meters +/-)
+
+Lap 1
+Partner 1 - Farmer carry two coupons
+Partner 2 - 5 Burpees, jailbreak to catch partner, switch
+
+Lap 2
+Partner 1 - Rifle Carry
+Partner 2 - 10 Overhead Press, coupon mosey to catch partner, switch
+
+Lap 3
+Partner 1 - Broad Jump
+Partner 2 - 15 Jump Squats, jailbreak to catch partner, switch
+
+Lap 4
+Partner 1 - Duck walk
+Partner 2 - 20 SSH, jailbreak to catch partner, switch
+
+Lap 5
+Partner 1 - Bearcrawl
+Partner 2 - 10 Merkins, jailbreak to catch partner, switch
+
+---
+
+## DECONSTRUCTION & MOTIVATION
+
+### Q
+
+Hamburglar
+
+### Warmup
+
+- Goofballs
+- 5to1 Motivators
+- Wily Mayes Hayes
+- Grass Grabbers
+- Old Man Stretch
+- LBACs
+- Seal Claps
+- Pretzels
+
+### Thang
+
+Completed Two rounds: Start with 5ton1 motivators followed by 3 separate complex exercises deconstructed into 3 different movements for 5to1 motivator style followed by a lap around the parking lot. Lots of reps on the same muscle groups this morning to fatigue and exhaust those arms .
+
+CPRs->Curl +Press->Curls
+Blockees->Deadlifts->Merkins
+WWIII Sit-Ups->Big Boy Sit-Ups->LBCs
+
+---
+
+## You must choose, but choose wisely...and the PAX did!!!
+
+### Q
+
+Slippin' Jimmy
+
+### Warmup
+
+SSH, Imperial Walkers, LBACs, Pretzels, Old Man
+
+### Thang
+
+As a group, grab your coupons and take the loop around the Trap. Eight stations set up each ~220 yds from each other, and at each station there is cardboard with one set of exercises on the front and one set of exercises on the back. The PAX, as a group, can chose to do the exercise that is face up, or, choose to flip (or just touch) the cardboard and do that exercise (even if everyone has agreed to do the face up exercise ). Everyone then completes the exercise, and heads to the next station.
+
+Once we finished the loop, we went back to the last station, did 20 Pillow-Fight “I Go, You Go” burpees and then burpee broad jumps back to the flags.
+
+### Mary
+
+25 of each of the following: LBCs, BBSU, Right Oblique crunches, Left Oblique crunches, Supermen, Freddy Mercury’s (IC)
+
+---
+
+## After Climbing a great hill, one only finds there are many more hills to climb.
+
+### Q
+
+Freshman
+
+### Warmup
+
+5 to 1 motivators
+Willie Mayes Hayes
+Grass grabbers
+Baby arm circles
+
+### Thang
+
+Part 1: "The Uphill Ladder"
+Start at the bottom of the hill. Perform the exercise at the bottom, sprint/run up the hill, do 5 Burpees at the top, and mosey back down.
+Bullet Round 1: 10 Merkins at bottom → Hill sprint → 5 Burpees at top
+Bullet Round 2: 20 Squats at bottom → Hill sprint → 5 Burpees at top
+Bullet Round 3: 30 LBCs (Little Baby Crunches) at bottom → Hill sprint → 5 Burpees at top
+Bullet Round 4: 40 Mountain Climbers (2-count) at bottom → Hill sprint → 5 Burpees at top
+
+Part 2: "Hill Dora"
+Pair up (even numbers; if odd, make a 3-man team and rotate cleanly).
+Bullet Partner A runs up the hill and back down (touch the top).
+Bullet Partner B accumulates total team reps at the base of the hill, then flapjack (switch):
+Bullet 100 Carolina Dry Docks
+Bullet 150 Monkey Humpers
+Bullet 200 Flutter Kicks (4-count)
+
+---
+
+## The Oklahoma (State) Drill
+
+### Q
+
+Bill Nye
+
+### Warmup
+
+Cobra and downward dog
+Willy magahee
+Inchworms
+10 burpees - PAX s catfish counted.
+
+### Thang
+
+Rounds of the following. Down by 3 reps each time.
+
+Sandees
+Crawl bear up hill
+Bear crawl down
+5bbsu on hill
+Thruster
+
+### Mary
+
+Part of bd
+
+---
+
+## Arkham Bootcamp reindeer games
+
+### Q
+
+Porky
+
+### Warmup
+
+mosey around parking lot, old man stretch, butterfly stretch, downward dog to worlds greatest, finished with cobra.
+
+### Thang
+
+Thang 2 crab walk soccer.  Pretty sure team 2 won this round as well.
+
+Thang 4 teams shot hoops and if your team didn’t make it you did pushups rd1, bbsu, round 2, or Lt dans round 3.
+
+We finished off in wall sits while PAX took shots making baskets
+
+---
+
+## Akward Tennis Court Corporate Christmas Party
+
+### Q
+
+pillow-fight
+
+### Warmup
+
+SSH, Tabata WGS/ Push-Ups. 3 Lake Laps
+
+### Thang
+
+91 Navy Seals on 20s intervals with PAX choice for the rest period.
+
+### Mary
+
+NA. Stopped with (-4) minutes left.
+
+---
+
+## Make sure to set your Alarm
+
+### Q
+
+Fish Fry
+
+### Warmup
+
+FF stretches
+
+### Thang
+
+DT hero WOD. USAF Staff Sargent Timothy P Davis
+
+With a vest
+1/4 mile run
+12 sandbag deadlifts
+9 sandbag cleans
+6 sandbag thrusters
+12 sandees
+9 merkins
+6 sandbag squats
+
+Repeat 5 times
+
+Finish with a mile run
+
+Ended thang at 5:50
+
+### Mary
+
+Did 10 of each and then 8 until 5:56
+BBS
+LBC
+Keys Tappers
+Oblique Crunch
+Hollow Tuck
+
+---
+
+## Christmas Sweater Beatdown - Santa’s Helpers
+
+### Q
+
+Goldschläger
+
+### Warmup
+
+- SSH
+- Toy Soldiers
+- Learning to Phelps
+- Arm Circles
+
+### Thang
+
+Part 1: Santa's Workshop
+PAX split into Team Red Sweater and Team Green Sweater. Each team had its own sleigh and its own 5 toy stations. Complete reps to build toys.  Totals were team totals. Once a toy was built, the team Murder Reindeered to the sleigh to load it, then Reverse Murder Reindeered to the next station.
+
+1. Rocking Horse
+
+- 175 Big Boy Sit-ups
+- 350 Mountain Climbers (hard way)
+- 175 Air Squats
+
+2. Toy Train
+
+- 175 Merkins
+- 350 Flutter Kicks (hard way)
+- 70 Burpees
+
+3. Teddy Bear
+
+- 175 Lunges (hard way)
+- 350 Plank Shoulder Taps (hard way)
+- 175 LBCs
+
+4. Jack-in-the-Box
+
+- 350 SSH
+- 175 Jump Squats
+- 175 Plank Jacks (hard way)
+
+5. Nutcracker
+
+- 175 Toy Soldiers (hard way)
+- 175 V-Ups
+- 140 Hand-Release Merkins
+
+Part 2: Sleigh Ride
+Each team loaded cinder block toys onto their sleigh (a furniture roller) and raced it up the hill (~½ mile) with a tow rope. Team completed 10 burpees at top of hill, then rode rollers down to the toy station. Completed 5 stations once, then station 1 a second time.
+
+---
+
+## WWVWW
+
+### Q
+
+Bushwood
+
+### Warmup
+
+- Old Man Stretch - Straight, Left over Right, Right over Left
+- Baby Arm Circles - Forward and Reverse
+- Grass Grabbers
+- Willie Mays Hayes
+
+### Thang
+
+Three Square (see diagram)
+Outer Square - Rifle Carry 40 yards between each corner
+
+- 30 Chest Press
+- 30 No Cheat Merkins
+- 30 Overhead Press
+- 30 Curls
+- Jailbreak around the Outer Square
+
+Middle Square - Bear Trap 30 yards between each corner
+
+- 20 Goblet Squats
+- 20 Bent Over Rows
+- 20 Upright Rows
+- 20 Thrusters
+- Jailbreak around the Outer Square
+
+Inner Square - Iron Crab Travel 20 yards between each corner
+
+- 10 Blockbusters
+- 10 Blockees
+- 10 CPRs
+- 10 WWIIIs
+- Jailbreak around Outer Square
+
+### Mary
+
+- 25 Four Count Chest Press with Flutter Kicks
+- 25 Four Count Panic Attacks
+
+---
+
+## Carrying Our Burdens
+
+### Q
+
+B and E
+
+### Warmup
+
+SSHs x 20, Learning to Phelps x10, LBACs x12, mosey to track
+
+### Thang
+
+Pax complete various upper body exercises (rows, curls, extensions, etc.). Meanwhile, two PAX farmer carry suitcases to SECOND light (~66m), signal the group, and get into a low plank. Pax run, pick up the two, return to coupons, and rifle carry to weights. Rinse repeat. Mixed in a weighted lunge travel towards the end.
+
+### Mary
+
+American Hammer x10 oyo, Flutter kicks with coupon extension x20, Worlds greatest Stretch
+
+---
+
+## Manniversary Beatdown
+
+### Q
+
+Room Service
+
+### Warmup
+
+- Old man stretch
+- Willy Mays Hays
+- Grass Grabbers
+- LBAC
+- SSH
+
+### Thang
+
+Partnered up with 2 stations
+Station 1 - carried both coupons farmer Bernie up hill, 5 blockees at top, farmer carried back down. Repeat until partner 2 was done with station 2.
+Station 2 - 5 lights and at each light was the below exercises. 10 of each and bear crawled to each light. Once the 5 exercises were complete, jail break to top of hill to switch with partner.
+
+- merkens
+- Jump squats
+- Burpees
+- Lunges hard way
+- Carolina dry docks
+
+### Mary
+
+no Mary
+
+---
+
+## MJ or Newton? Time will tell…
+
+### Q
+
+Sandtrap
+
+### Warmup
+
+1. SSH x20 IC
+2. Grass Grabbers x10 IC
+3. High Knees x10 IC
+4. LBAC/Reverse/Seal/OH/Pretzel x10 IC
+
+### Thang
+
+AMRAP/EMOM
+Start reps at 10 and add 5 each round (except Hurley); every 3 minutes - 3 Blockees
+
+1. Curls
+2. OH Press
+3. Merkins
+4. Rows
+5. Coupon Squats
+6. Bonnie Blair’s HW
+7. Travel to light, 10 Bobby Hurley’s
+
+a. Mosey
+b. Bear Crawl
+c. Murder Bunny
+d. Lunge Walk
+
+(45/15)
+
+1. Burpees
+2. Thrusters
+3. Blockees
+4. Smurf Jacks
+5. Bonnie Blair
+
+### Mary
+
+1. Plank :45
+2. Freddie Mercury x12 IC
+3. Superman’s x10 IC
+
+---
+
+## Let’s Start The Week Together!
+
+### Q
+
+Jed
+
+### Thang
+
+5-1 Motivators
+Willie Mayes Hayes
+Grass Grabbers
+Old Man Stretch
+Arm Circles
+Seal Claps
+
+15 Minutes
+
+Parking Lot:
+5 Blockees
+Mosey to top and perform5 Burpees
+Back to coupon
+5 WW3
+Mosey to top to perform 10 big boys
+Run back to coupon
+Rinse and repeat for 15 minutes
+
+15 Minutes
+
+TABATA 45/40 - Pax Choice
+Performed 10 rounds of movement. After each movement, 40 seconds of rest BUT all Pax completed 3 burpees during “rest” period.
+
+---
+
+## At Dawn [They] Slept...
+
+### Q
+
+Slippin' Jimmy, 5 on 2
+
+### Warmup
+
+Dive bombers (downward dog into cobra several times OYO).
+
+### Thang
+
+Attack on Wheeler Airfield
+Mosey from flag to pavilion hallway, where PAX led a series of close quarter workouts, mimicking the crowded airfield runways of Wheeler where US planes were being kept to prevent “sabotage,” and provided fertile targets for Japanese bombers. Exercises included: air squats, burpees, wall squats, merkins, merkins with fee on guy behind you’s shoulders, jillian michaels, and probably others.
+
+Battleship Row
+
+- USS Pennsylvania - 10 Carolina Dry Docks, Jump Squats
+- USS California - 15 thrusters, low plank
+- USS Maryland - 15 sandbag squats, hand release merkins
+- USS Oklahoma - 15 bucky bar deadlifts (4 coupons), BBSUs
+- USS Tennessee - 15 grave diggers, flutter kicks
+- USS West Virginia - 10 bucky bar OH presses (2 coupons), Mt. Climbers
+- USS Arizona - 20 taint scrappers, sandbag OH tosses
+- USS Nevada (the only ship that got underway during the battle) - double suitcase carries (50 yds out and back), WWIII situps (completed 2 times before going to USS Pennsylvania)
+
+### Mary
+
+No time to recover.
+
+---
+
+## Pathfinder- Mount Krumpet
+
+### Q
+
+RoadRage
+
+### Warmup
+
+stretching on your own. Followed by an Indian run to the base of Mt. saganaki.
+
+### Thang
+
+The expedition was divided into two groups.
+While  one traveler from each group sprinted up Mt. Saganaki, the remaining expedition party stayed down in the gloom and tackled BLIMPS:
+5 Burpees
+10 Lunges (HW)
+15 Imperial Walkers
+20 Merkins
+25 Plank Jacks
+30 Squats
+Upon reaching the summit, the traveler faced the ultimate challenge: Flip Cup with the Chalice of Dixie!
+Each failed attempt required the traveler to complete one Jillian Michaels before attempting again.
+The cycle continued, with travelers rotating between the mountain and the gloom, until the entire BLIMPS workout was completed.
+
+### Mary
+
+BBS for 5 Min at various levels of difficulty. Followed by a wrestling match between PAX , PAX, and PAX. Winner ?
+
+---
+
+## Hustle and bustle
+
+### Q
+
+Matchbox
+
+### Warmup
+
+5-1 M, Batwings, L2P, Grassgrabbers, Piano tappers
+
+### Thang
+
+25 Curls
+24 lawnmowers
+25 dips
+25 supermans
+25 shrugs
+Do 150 reps (your choice which one you do twice), then pick your travel.
+Travel:
+Bear crawl
+Lunge walk
+Run a lap
+Dion half a lap
+Repeat.
+10min alone, 10 min with a partner, 10 min groups of 4
+
+### Mary
+
+Flutter Kicks ic, Penguin Tappers ic
+
+---
+
+## FRIDAY at The Way - Only 4 more left in 2026
+
+### Q
+
+Bushwood
+
+### Warmup
+
+- Baby Arm Circles - front and back
+- 9 to 5 Motivators
+- Seal Claps
+- Old Man Stretch - straight, left over right, right over left
+- Grass Grabbers
+- Willie Mays Hayes
+
+### Thang
+
+Increased exercise reps by 5 each subsequent round
+80-yard travel to lights between each exercise
+Round #1
+15 - No Cheat Merkins
+Jailbreak
+15 - Chest Press
+Bear Crawl
+15 - Overhead Press
+Crabwalk
+15 - WWIII Sit-Ups
+Murder Bunny
+15 Coupon Squats
+Rifle Carry
+15 Blockees
+Farmer’s Carry
+Start over at the top and add 5 reps to each exercise
+
+---
+
+## 5 Core Principals with One Principal
+
+### Q
+
+Keys
+
+### Warmup
+
+Learning to Phelps, Grass Grabbers, Arm Circles
+
+### Thang
+
+10 curls, lunge walk straight, 20 dips, mosey curve, 30 big boy sit ups, reverse lunge walk straight, 40 air squats, mosey curve.  Rinse and repeat.
+
+### Mary
+
+Penguin tappers
+
+---
+
+## Backblast
+
+### Q
+
+Bucky
+
+### Warmup
+
+1000 Monkey Humpers (or 22)
+1000 Gorilla Humpers (or 22)g
+Gaga Pit Stretching
+
+### Thang
+
+Perform 1st exercise on West, jailbreak 11 parking spots, perform 1st exercise on East side, jailbreak back to West Sit of lot and perform next exercise. Repeat until complete.
+
+West
+22 curls
+22 skull crushers
+22 OH press
+22 CPRs
+22 Taintscrappers
+22 Thrusters
+22 Taintscrappers
+22 CPRs
+22 Oh press
+22 skull crushers
+22 Curls
+
+East
+22 Merkins
+22 Diamond Merkins
+22 Archer Merkins (r)
+22 Carolina Dry Docks
+22 Mike Tyson Merkins
+22 Burpees
+22 Mike Tyson Merkins
+22 Carolina Dry docks
+22 Archer Merkins (l)
+22 Diamond Merkins
+22 Merkins
+
+### Mary
+
+Backwards lap around the track
+
+---
+
+## The Italian Job - Christmas Heist
+
+### Q
+
+Goldschläger
+
+### Warmup
+
+SSH Accelerators
+Arm Circles
+Learning to Phelps
+Leg Stretches OYO, while Q explains Thang
+
+### Thang
+
+CHRISTMAS HEIST
+Two crews robbed the same vault. Crack the safe, steal the loot, make the getaway. Most points wins.
+
+- Cone = 1
+- Sandbag (60 lb) = 2
+- Keg (60 lb) = 3
+- Block (90 lb) = 4
+- Other heavy item = 3
+
+Phase 1: Rob the Vault
+Every PAX on their own, no waiting:
+
+1. Crack the safe at base: 10 Blockees · 20 Thrusters · 30 Bonnie Blairs · 40 BBSU
+2. Bear crawl to midfield
+3. Grab 1 cone or 1 heavy item
+4. Run a lap (0.2 mi) carrying it
+5. Drop it at base. Repeat.
+
+Phase 2: Take They Loot!
+Crews took turns, fewer points went first:
+
+- One runner grabbed any item from the other crew’s base or midfield
+- Other crew did 1 Blockee, then everybody chased
+- Runner ran around the parking lot back to crew base
+- Runner’s crew planked until the steal was over
+- Made it back = keep it. Tagged = chasers get it, and the runner’s crew does 5 Blockees.
+
+Final Score
+Crew 1 got away with the loot.
+Crew 2 paid the price: 10 Blockees while the winners counted them out. Crew 1 did 10 Blockees too, because of PAX’s questionable tactics.
+
+---
+
+## Backblast
+
+### Q
+
+5 on 2
+
+### Warmup
+
+Willy Mayes hays
+Learning to Phelps
+Goofballs
+
+22 motivators
+
+### Thang
+
+11 WW3 sit-ups
+Lunge walk with sand bag/coupon up hill
+Roll down the hill
+Sprint up
+Bear crawl drag coupon down
+
+Decrease by one each time, try to get to 1 situp
+
+Hand release merkins
+Superman holds
+Planks
+BBSUs
+Rolling down the hill and more
+
+### Mary
+
+21-1 motivators
+Stairs
+22 Freddy mercuries
+22 monkey humpers
+
+---
+
+## Time to lift heavy things
+
+### Q
+
+Wet N Wild
+
+### Warmup
+
+Old man stretch
+Shoulder stretches
+Willie Mayes Hayes
+
+### Thang
+
+Went down to the track and partnered up
+
+We threw sandbags to hit a cone with exercise and travel
+
+1st round
+Travel:Lunge walk 100 yards and mosey back
+Exercise: sandees
+2nd round
+Travel- run 1 lap
+Exercise- curls
+3rd round
+Travel- sprint 200 yards
+Exercise: taint scrapers
+4th round
+Travel: rifle carry the straights and walk the curves
+Exercise: squats
+5th round
+Travel: went to the big hill and did 4 sprints
+Exercise: skull crushers
+6th round
+Travel: Bear crawl 100 yards and mosey back
+Exercise: chest press
+
+We grabbed our sand bags, did 20 dips and 20 OH
+Walked around the school back to circle
+
+### Mary
+
+Penguin tappers
+Merkins in cadence
+Monkey humpers in cadence
+
+---
+
+## Mid Beatdown
+
+### Q
+
+Dowry
+
+### Warmup
+
+Side Straddle Hops
+Willy Mayes Hayes
+Grass Grabbers
+Old Man Stretch
+Learning to Phelps
+
+### Thang
+
+Line up on the goal line
+13 Minute Timer
+OYO
+20 Incline Merkins
+20 Curls
+Run 100 yards and back
+20 Skull Crushers
+20 Bent Over Rows
+Run 100 yards and back
+20 Upright Rows
+20 Overhead Press
+Run 100 yards and back
+20 Thrusters
+20 Goblet Squats
+Run 100 yards and back
+20 Bonnie Blairs (Hard way)
+20 Jump Squats
+Run 100 yards and back
+20 Air Squats
+20 Smurf Jacks
+Run 100 yards and back
+
+EMOM - Repeat 3 times
+Minute 1 - 10 Burpees
+Minute 2 - 15 CPRs
+Minute 3 - 20 Knee Tucks Jumps
+Minute 4 - 25 yard bear crawl, mosey back
+Minute 5 - 30 Mountain Climbers (Hard way)
+
+### Mary
+
+Freddy Mercurys IC x 12
+Plank Jacks IC x 12
+Flutter Kicks IC x 12
+Mountain Climbers IC x 12
+High Low Planks IC x 12
+
+---
+
+## Run it back
+
+### Q
+
+Criss-cross
+
+### Thang
+
+Partner or group of 3
+Running to the rock and back was the trigger
+4 exercises but for different reps counts seen below
+
+Round 1
+5 Merkens
+25 BBSU
+45 Rows
+60 OH Push Press
+Round 2
+5 OH Push Press
+25 Merkens
+45 BBSU
+60 Rows
+Round 3
+5 Rows
+25 OH Push Press
+45 Merkens
+60 LBCs
+Round 4
+5 BBSU
+25 Rows
+45 OH Push Press
+60 Merkens
+Round 5
+5 Merkens
+25 BBSU
+45 Rows
+60 OH Push Press
+Round 6
+5 OH Push Press
+25 Merkens
+45 BBSU
+60 Rows
+
+---
+
+## King of the Hill
+
+### Q
+
+Bucky
+
+### Warmup
+
+- Walk/mosey 25%/mosey50%/mosey75%/Jailbreak
+- Old man stretch
+- Harry Flamingos
+
+### Thang
+
+#1-King of the Hill
+2 teams-10 rounds
+1 blockee at the base of the hill. Sprint to the light and perform 10 SSH/10 Air squats/10 Merkins. One team member chucks the propane tank. Repeat increasing number of blockees by one for each round.
+#2-Sabans
+10 Perfect 15 yard sprints.  (2 offsides and 1 false start)
+
+### Mary
+
+- Flutter kicks
+- LBCs
+- Reverse LBCs
+- Flutter kicks
+
+---
+
+## IronPax Throwback -=- Mary Anne's Mayhem 2021 - Week 4
+
+### Q
+
+BrownOut
+
+### Warmup
+
+Side Straddle Hops (SSH): 20 In Cadence (IC)
+Imperial Walkers: 15 IC
+Grass Grabbers: 10 IC
+Arm Circles: 10 IC Forward, 10 IC Reverse
+Learning to Phelps: 15 IC
+
+### Thang
+
+MARYANNE’S MAYHEM – IP2021 W4
+Repeat when done inverted (900 in set)
+Every 25…Run 25 yards, 3 Burpees…run back.
+Exercises
+200 curls
+175 squats
+150 Overhead Press
+125 Kettlebell Swings
+100 Merkins
+75 Thrusters
+50 Bonnie Blairs HW
+25 Blockees
+
+### Mary
+
+Little Baby Crunches (LBCs): 30IC
+American Hammers: 20 OYO
+
+---
+
+## Back again
+
+### Q
+
+Freshman
+
+### Warmup
+
+5 to 1 motivators
+Baby arm circles
+Grass grabbers
+Willie Mayes Hayes
+Lap around the pond
+
+### Thang
+
+2 tibata work outs, hills in between.
+
+### Mary
+
+bring sally up
+
+---
+
+## Selvidge Bootcamp- Cyber Monday
+
+### Q
+
+Porky
+
+### Warmup
+
+5 to 1 motivators, old man stretch, Willy Mayes Hayes
+
+### Thang
+
+Round 1: 3 rounds, mosey to the far cone and back between each exercise
+
+- Squats x60
+- Apply coupon: Coupon Curls x30
+
+Round 2: Partner up (l
+One partner works while the other holds a Wall Sit. Switch after each set, 2 rounds each.
+
+- Lunges x30 (15 per leg)
+- Apply coupon: Coupon Curls x30
+
+Round 3: 3 rounds, no rest (10 min)
+
+- Jump Squats x30
+- Bulgarian Split Squats x30 (15 per leg)
+- Apply coupon: Coupon Curls x30
+
+### Mary
+
+60 LBC’s, 20 BBSU, 20 keys tappers
+
+---
+
+## The Way
+
+### Q
+
+Chief
+
+### Warmup
+
+- 30 sec — SSH
+- 30 sec — Arm circles
+- 30 sec — Air squats
+
+### Thang
+
+40 seconds work / 20 seconds rest. Use one coupon/block per PAX when indicated.
+3:00–8:00 — CHEST
+
+- 40 sec — Merkins
+- 40 sec — Coupon chest press
+- 40 sec — Wide-grip merkins
+- 40 sec — Coupon chest press
+- 20 sec rest between exercises
+
+8:00–13:00 — SHOULDERS
+
+- 40 sec — Coupon overhead press
+- 40 sec — Pike push-ups
+- 40 sec — Coupon front raises
+- 40 sec — Plank shoulder taps
+- 40 sec — Coupon overhead press
+- 20 sec rest between exercises
+
+13:00–18:00 — TRICEPS
+
+- 40 sec — Diamond merkins
+- 40 sec — Coupon skull crushers
+- 40 sec — Bench/coupon dips
+- 40 sec — Close-grip merkins
+- 40 sec — Coupon skull crushers
+- 20 sec rest between exercises
+
+18:00–23:00 — LEGS
+
+- 40 sec — Coupon goblet squats
+- 40 sec — Reverse lunges, alternating
+- 40 sec — Coupon thrusters
+- 40 sec — Jump squats
+- 40 sec — Coupon goblet squats
+- 20 sec rest between exercises
+
+23:00–28:00 — BACK
+
+- 40 sec — Coupon bent-over rows
+- 40 sec — Renegade rows
+- 40 sec — Coupon high pulls
+- 40 sec — Superman
+- 40 sec — Coupon bent-over rows
+- 20 sec rest between exercises
+
+28:00–33:00 — BICEPS
+
+- 40 sec — Coupon curls
+- 40 sec — 21s: 7 bottom-half, 7 top-half, 7 full curls
+- 40 sec — Alternating coupon curls
+- 40 sec — Coupon curls — max reps
+- 20 sec rest between exercises
+- Finish with a 10-second hold at 90° on the final
+
+### Mary
+
+- 30 sec — LBC
+- 30 sec — oblique crunches L/R
+- 30 sec — penguin tappers
+- 30 sec — cobra stretches
+- 30 sec — Recover / circle up
+
+---
+
+## 1st Mousetrap Hunger games
+
+### Q
+
+5 on 2
+
+### Warmup
+
+SSH
+Willy Mayes Hayes
+Harry rockets
+Learning to Phelps
+Worlds greatest stretch
+
+### Thang
+
+Pre-games training:
+Pull-ups
+Merkins
+Squats
+
+Hunger Games:
+Everyone puts a shirt behind their back in their pants. Start in a circle, goal is to pull out everyone’s shirt.
+Once your shirt is pulled - burpees
+You are only dead once your shirt is in “the pile” at the cornucopia
+There is only one winner
+Losers lead the other fallen tributes in IC exercises
+
+---
+
+## TABATA TAKEDOWN
+
+### Q
+
+D2
+
+### Warmup
+
+SSH IC
+Imperial Walker IC
+Arm Circles IC
+Hillbillies IC
+Old Man Stretch Q Count
+
+### Thang
+
+Tabata 45s/15s
+16 different Workouts
+
+- 4 Legs
+- 4 Chest & Shoulder
+- 4 Full Body
+- 4 Core
+
+Made it through the Circuit about 1.5x
+
+### Mary
+
+- LBCs - 1 min
+- Oblique Crunches - both sides - 2 min
+- Plank Hold - 1 min
+
+End at 7:30
+
+---
+
+## Black Friday football
+
+### Q
+
+Criss-cross, Rock Chalk
+
+### Thang
+
+football
+
+---
+
+## Thanksgiving Ski Mountain Rescue
+
+### Q
+
+Goldschläger
+
+### Warmup
+
+Willie Mays Hayes (bad choice in slick snow)
+Grass Grabbers (bad choice is slick snow)
+Arm Circles
+
+### Thang
+
+One guy pulls sled loaded with heavy sandbag (ski crash victim) up to middle playground and back as fast as they can without eating shit.
+
+Other guys stays and does as many reps as possible until first guy comes back.  PAX choice all day.
+
+Exercises
+-OH Press
+-Curls
+-Coupon Squats
+-Incline Merkins
+-Thrusters
+
+- Lunges
+- Bent Rows
+
+-Skull Crushers
+-Deadlifts
+-Other stuff
+
+### Mary
+
+-Snow Angel Tappers
+
+---
+
+## Arkham Bootcamp
+
+### Q
+
+Bangkok
+
+### Warmup
+
+THE THANGs:
+
+### Thang
+
+Maximum Tension
+30s holds followed by 30s work and 20s rest
+
+- Merkin hold → push the floor away → max merkins
+- Horse stance → drive floor apart → max squats
+- Finger pulls → pull elbows apart → coupon row
+- Hollow body hold → elbows to knees → flutter kicks
+- Split squat hold (L&R) → lunges
+
+Static Hold (15s) ,  Control (30s) - 3 cnt down and up reps, Explode (15s) - fast reps
+
+- Goblet squats
+- Single-arm coupon rows (L & R)
+- RDLs (L&R)
+- Split squats (L&R)
+- Curls
+- Back Squats
+- Good mornings
+
+The Destroyer (7 minutes)
+1 minute each of:
+
+- Thrusters
+- Lt. Dans
+- Monkey humpers
+- Taint scrapers
+- Burpees
+- CPRs
+- Horse stance
+
+Sledding! Pulled a deer sled one man in, two men pulling, another ran behind. Rotated 4x. Snowballs were involved.
+
+### Mary
+
+Hardstyle Plank 1 minute
+Squeeze the glutes, quads, brace your core. Then pull the elbows toward the toes. Generate as much tension as possible.
+
+---
+
+## Eat your Dessert!
+
+### Q
+
+Ratigan
+
+### Warmup
+
+Bucky’s table tops
+Cows or cats or dogs or cobras. Whatever zodiac animal it was!
+Windmills? Abes? Who can say!
+Learning to fly
+
+### Thang
+
+Run up the hill to the crosswalk, do 25 BBSU, run back to base for next exercise. Repeat.
+Exercises at base included:
+100 monkey humpers IC
+100 SSH IC
+100 plank jacks IC
+50 flutter kicks IC
+50 merkins
+Maybe some more stuff
+
+---
+
+## The Way - One Day Before Turkey Day
+
+### Q
+
+Bushwood
+
+### Warmup
+
+- 9 to 5 Motivators
+- Old Man Stretch - Straight
+- Old Man Stretch - Left over Right
+- Old man Stretch - Right over Left
+- Grass Grabbers
+- Willie Mays Hayes
+
+### Thang
+
+- Mosey to the Long Hill
+
+ELEVENs
+
+- Burpees at the Bottom
+- Bernie Sanders Up the Hill
+- No Cheat Merkins at the Top
+- Crawl Bear Down the Hill
+
+Walk back to the Parking Lot, Burpee every 20 Steps
+
+### Mary
+
+- Hold a plank and then hold leg lift
+- Pax each took turns sharing
+
+---
+
+## It’s Been A While
+
+### Q
+
+Jed
+
+### Warmup
+
+5-1 Motivators
+Willie Mayes Hayes
+Grass Grabbers
+Old Man Stretch
+Arm Circles
+Seal Claps
+In Cadence
+Accountability Burpees
+
+### Thang
+
+15 Minutes
+Line up at far end of the field - 5 Blockees
+Mosey to bottom of hill - 5 Burpees
+Bear Crawl to top of hill - 5 Big Boys
+Crawl Bear down - 5 Burpees
+Mosey back to start
+Rinse and repeat
+
+TABATA - Pax Choice 45/15 - 15 Minutes
+
+---
+
+## Turkey Day Grid Iron Prep
+
+### Q
+
+Emilio
+
+### Warmup
+
+- Jog to pavilion and back
+- Pretzels
+- Seal claps
+- Grass grabbers
+- Willie Mays Hays
+
+### Thang
+
+Station 1:  Calisthenics drills x5 minutes
+
+- Ladder foot work
+
+Station 2: Cone work x5 minutes
+
+- Four square cone drill
+- Three cone quickness drill
+
+Station 3:  Partners relay coupon carries x5 minutes
+
+- Lunge out to cone while partner dead lifted both coupons with bar.
+
+Station 4:  Partners Wall Squat variations x5 minutes
+
+- One partner wall squats while other Mike Tyson Merkins
+
+### Mary
+
+- Freddie Mercuries IC
+
+---
+
+## The Stable
+
+### Q
+
+BBQ
+
+### Warmup
+
+5-1 Motivators / old man, lil baby arm circles / willie mays hays
+
+### Thang
+
+as a group we execute the exercise aligned with the landjng area of the nag toss:
+Zone 1 - 30 blockees
+ZONE 2 - 25 thrusters
+Zone 3 - 25 lunges (hw)
+Zone 4 - 20 merkins
+1 minute plank in between each thrower
+
+### Mary
+
+multiple 1 minute planks
+
+---
+
+## It’s a brand new week
+
+### Q
+
+5 on 2
+
+### Warmup
+
+Learning to Phelps
+Willy Mayes hays
+Lunges
+90-90s
+
+### Thang
+
+10 cactus Jack squats
+Sprint down and back (total 100 meters)
+
+Repeat 10 times
+
+10 Blockees
+Sprint down and back
+
+Repeat 10 times
+
+10 navy seal burpees
+Sprint down and back
+
+Repeat 5 times
+
+10 taint scrapers
+Sprint down and back
+
+Or something like that….
+
+### Mary
+
+Rosalitas
+
+---
+
+## Monday at The Way
+
+### Q
+
+Bushwood
+
+### Warmup
+
+- Old Man Stretch - straight legs
+- Old Man Stretch - left over right
+- Old Man Stretch - right over left
+- Bat Wings
+- Grass Grabbers
+- Willie Mays Hayes
+
+### Thang
+
+ROUND 1 - CURLS and RIFLE CARRY
+10 Curls - 100 Yard Rifle Carry
+15 Curls - 100 Yard Rifle Carry
+20 Curls - 100 Yard Rifle Carry
+25 Curls - 100 Yard Rifle Carry
+200 Yard Mosey/Jailbreak
+ROUND 2 - WWIII SIT UPS and BEAR TRAPS
+10 WWIII - 100 Yard Bear Crawl
+15 WWIII - 100 Yard Bear Crawl
+20 WWIII - 100 Yard Bear Crawl
+25 WWIII - 100 Yard Bear Crawl
+200 Yard Mosey/Jailbreak
+ROUND 3 - NO CHEAT MERKINS and CRAB WALKS
+10 No Cheat Merkins - 100 Yard Crab Walk
+15 No Cheat Merkins - 100 Yard Crab Walk
+20 No Cheat Merkins - 100 Yard Crab Walk
+25 No Cheat Merkins - 100 Yard Crab Walk
+200 Yard Mosey/Jailbreak
+ROUND 4 - THRUSTERS and MURDER BUNNIES
+10 Thrusters - 100 Yard Murder Bunnies
+15 Thrusters - 100 Yard Murder Bunnies
+20 Thrusters - 100 Yard Murder Bunnies
+25 Thrusters - 100 Yard Murder Bunnies
+200 Yard Mosey/Jailbreak
+
+### Mary
+
+- 15 - 4 count Chest Press with Flutter Kicks
+- Circle of Gratitude while holding a High Plank
+
+---
+
+## Balls of Steel 11 - return of the dong
+
+### Q
+
+5 on 2
+
+### Warmup
+
+Goofballs
+Willy Mayes hays
+90-90s
+Learning to Phelps
+100 SSH
+
+### Thang
+
+At field
+The 10 commandments of the dong
+
+1. Point your pickle - 100 sandbag pickle pointers
+2. Wipe your butt - Sandbag toss dog wipers across the entire field
+3. Crawl your bear - bear crawl sandbag drag
+4. No 10 counts - sandbag arm complex IC
+
+a. Curls, OHP, reverse, until everyone’s arms fall off
+
+5. Hard all the time - 50 meter sprints on Q
+6. Legs deserve to be hit - squats IC until everybody fails ~200 squats
+
+a. Immediate monkey humpers
+
+7. Thou shalt not not bagee -  50 bagees IC
+8. Thou shalt not surrender - 100 No surrenders IC
+9. Thou shalt not monkey hump thy neighbor’s monkey - 100 monkey humpers IC
+10. Thou shalt not covet thy neighbor’s balls of steel
+
+a. Partner Taint scrapers (pass it to the other guy at top of arc)
+The greatest commandment:
+Always roll down the hill ~ 10 rolls down and 10 sprints up
+
+### Mary
+
+PAX 6 inch hold and raise
+5 minute plank with periodic merkins
+
+---
+
+## Pathfinder 1000 cal turkey
+
+### Q
+
+RoadRage
+
+### Warmup
+
+5:1 motivators
+Arm circles of various varieties
+Tin man’s accompanied by variations of leg swings.
+
+### Thang
+
+Cardio 4-rounds
+15 Burpees
+30 sec. Mountain climbers
+1 min.  high jumps
+Strength.  3- rounds
+15 Merkins
+20 block squats
+15 hw. Block lungs
+1 min plank
+HIIT.  4 rounds.
+Jail breaks w/ 30sec rest
+20 jump squats
+30 sec. Plank Jack
+20 Freddy Mercury’s
+15 American Hammers
+15 Heals to Heaven
+
+---
+
+## Training with Timothy
+
+### Q
+
+Bucky
+
+### Warmup
+
+- Hops IC
+- Table Top Toe Touches IC (fail)
+- Butterfly
+- Hollywoods
+
+### Thang
+
+Split into two platoon each with 4 sandbags and a suitcase set.
+One HIM took the suitcases and farmers carried until tapped out by a member of the platoon.  Those two riffled carried a suitcase to pick up the platoon 6.  Established platoon exercises, tap out HIM than farmer carried.  Each PAX had time under the suitcase and sandbags.  If under a sandbag do that specific exercise.  Made it a #ao_mousetrap mile.
+
+Exercise sets:
+12 Merkins/12 SB chest press
+12 Carolina Dry Docks/12 SB OH press
+12 Jump Squats/ 12 SB Squats
+12 Jullian Michaels/ 12 SB toss overs
+6 burpees/ 6 Sandies
+6 big boy sit ups/ 6 WW3 sit ups
+repeated 3 times.
+
+### Mary
+
+8 minute crunch
+
+---
+
+## Fri-yay! @ The Way
+
+### Q
+
+Bushwood, Cleareyes
+
+### Warmup
+
+- Old Man Stretch - 10 Count
+- Old Man Stretch - Left Over Right - 10 Count
+- Old Man Stretch - Right Over Left - 10 Count
+- Squatting Butterflies - 10 Count
+- Runner’s Stretch Right Leg - Forward - 10 Count
+- Runner’s Stretch Right Leg - Backward - 10 Count
+- Runner’s Stretch Left Leg - Forward - 10 Count
+- Runner’s Stretch Light Leg - Backward - 10 Count
+
+### Thang
+
+60 Seconds on each Exercise
+10 Second Break in Between each Exercise
+
+- Mountain Climbers
+- Low Plank with Alternating Wide Toe Taps
+- Right Side Plank
+- Left Side Plank
+- Right Side Crunches
+- Left Side Crunches
+- High Plank
+- Shoulder Taps
+- American Hammers
+- Dead Bugs
+- Heels to Heaven
+- Boats & Canoes
+- Little Baby Crunches
+- Big Boy Sit-Ups
+- Plank Jacks
+
+REPEATED 2 ROUNDS OF ALL EXERCISES
+
+### Mary
+
+PAX led Mary
+
+- Penguin Tappers - 10 - 4 Count
+- Q can’t remember the second exercise
+- Rick Flair - 1 Count
+
+---
+
+## Mighty Mox
+
+### Q
+
+Keys
+
+### Warmup
+
+5x1 Motivators, Learning to Phelps, Grass Grabbers, Piano Tapppers
+
+### Thang
+
+11 rounds of a run and alternating  sets of 20 LBCs or and Supermans.
+
+### Mary
+
+Hamstring stretch
+
+---
+
+## 11 19’s aka Beav’s 5 year maniversary
+
+### Q
+
+TheBeav
+
+### Warmup
+
+Mosey around pond warmup cardio at each wooden structure. Ended up at the top of the hill by gas station Monkeyhumpers with cheeks to the streets. Mosey back to flags
+
+### Thang
+
+11 19s
+Pax picked an exercise on the 11’s side, pax picked travel to 19’s side (approx 40ish yards) 11 reps on one side stacking each exercise per set. 19 side was only 19 reps.
+11s (stacked each exercise per round)
+Overhead press
+Thrusters
+Curls
+Taint scrappers
+Dips
+
+Travel
+Rifle carry
+Fork lift carry
+Bear traps
+Dog wipes with coupon
+Crab walk
+
+19’s
+Rows
+Lbs
+Navy seal burpees
+Dips
+
+---
+
+## Pegasus
+
+### Q
+
+BrownOut
+
+### Warmup
+
+- SSH: x20 IC (In Cadence)
+- Imperial Walkers: x15 IC
+- Grass Grabbers: x10 IC
+- Arm Circles: 15 forward, 15 backward IC
+- Mosey to awning and back
+
+### Thang
+
+F45 Pegasus, 30 seconds first, 20 seconds burnout second exercise, 15 seconds rest…repeat each station 3 times
+The Stations:
+
+1. Legs: Coupon Goblet Squats --> Burnout: Jump Squats
+2. Chest/Push: Merkins --> Burnout: Mountain Climbers
+3. Shoulders/Push: Coupon Overhead Press --> Burnout: High Knees
+4. Legs/Cardio: Bonnie Blairs--> Burnout: Plank Jacks
+5. Back/Pull: Coupon Rows (Bent over) --> Burnout: Burpees
+6. Shoulders/Push: Carolina Dry Docks --> Burnout: Side Straddle Hops
+7. Biceps/Pull: Curls for the Girls --> Burnout: Flutter Kicks
+8. Glutes/Legs: Monkey Humpers --> Burnout: LBCs
+9. Triceps/Push: Coupon Skull Crushers--> Burnout: American Hammers
+10. Hinge/Full Body: Taint scrapers --> Burnout: Bobby Hurleys
+
+### Mary
+
+- LBCs (Little Baby Crunches): x20 IC
+- Keys tappers: x20
+
+---
+
+## Backblast
+
+### Q
+
+Bliss
+
+### Warmup
+
+- 5:1 Motivators
+- Goofballs
+- Willie Mays Hayes
+- Lil Baby Arm Circles
+- Grass Grabbers
+
+### Thang
+
+1. Curls/Skull Crushers
+2. Squats/Mountain Climbers
+3. Lawn Mowers
+4. American Hammers
+5. Merkins/Big Bois
+6. Side Straddle Hops/Cactus Jacks
+7. Burpees/Dead Bugs
+8. Thrusters/Dead Lifts
+
+### Mary
+
+Did plenty during the Thang
+
+---
+
+## Kingpin! Pumpkin Bowling at the Trap
+
+### Q
+
+Goldschläger
+
+### Warmup
+
+- SSH Accelerator Style
+- Arm Circles Accelerator Style
+- Imperial Walkers Accelerator Style
+- Lower Back Stretch OYO while Q explains THANG
+
+### Thang
+
+The setup
+Two teams, two lanes, 6 pins each, and pumpkins for balls. Each team had a 60lb keg, a 90lb block and standard coupons. Every frame, the team had to finish a buy-in to earn a roll.
+
+- Buy-in: team totals. 1 PAX on the keg, 1 PAX on the big block, everyone else on the body reps.
+- First team done picks the pumpkins the other team has to bowl with.
+- Bowl: new bowler each frame, 2 rolls. The rest of the team does plyometric holds until the 2nd roll stops.
+- Frame Loser - Fewer pins: travel to the pins, rack both lanes, sprint back. Winners continue to perform plyo holds while losers travel and rerack.  Tie = both teams travel
+- Strike: the other team owes 20 burpees before the next buy-in.
+
+F1: Squats ×20 / Deadlifts ×20 / Merkins ×100 · Forearm plank · Bear crawl
+F2: Clean & press ×20 / Bent rows ×20 / Cinder curls ×100 · Al Gore · Crawl bear
+F3: Thrusters ×20 / Shrugs ×20 / Air squats ×100 · Hollow body · Murder bunny
+F4: Lunges ×20 / Bear-hug squats ×20 / Burpees ×25 · Back-to-back wall sit · Reverse murder bunny
+F5: OH press ×20 / Chest press ×20 / Skull crushers ×100 · High plank · Burpee broad jumps
+F6: Squats ×20 / Deadlifts ×20 / Monkey humpers ×100 · Side plank · Bear crawl
+F7: Clean & press ×20 / Bent rows ×20 / Jump squats ×100 · Bear hover · Crawl bear
+F8: Thrusters ×20 / Shrugs ×20 / Cinder chest press ×100 · LBC hold · Murder bunny
+F9: Lunges ×20 / Bear-hug squats ×20 / Burpees ×25 · Glute bridge · Reverse murder bunny
+F10: OH press ×20 / Chest press ×20 / Merkins ×100 + Air squats ×100 · Low merkin · Burpee broad jumps
+
+Final score: Team 1 -[10] – Team 2 [6]
+Frames completed: [9] of 10
+The losing team Team 2 paid 50 burpees.
+
+---
+
+## ゴジラ・プラスワン
+
+### Q
+
+Ratigan
+
+### Warmup
+
+Quick intro+disclaimers, Hairy Flamingos, Fire Hydrants, Butterflies, then right into the thang!
+
+### Thang
+
+Godzilla through the Atomic Age
+
+Thang 1—Bomb Drills:
+Trivia: School children often practiced bomb drills throughout the 50s, popularized by Bert the Turtle. While drills offered some protection at distances, it won’t save you near the explosion.
+
+Thang 2—Castle Bravo:
+
+Action: 10 sandbag clean presses at top of the front hill, sandbag drag  downhill, sandbag toss to opposite hill, 10 sandbag clean presses at the top of the opposite hill, drag back to start.
+
+Thang 3—Arms Race:
+Trivia: The Arms race began before WWII and continued after; a competition for technological superiority and nuclear deterrence between the Soviet Union and the USA.
+
+Action: All PAX held a “bomb” (sandbag) in a circle, except 1 HIM. The bag-less HIM did 1 burpee, then the bag to the left was tossed to him, rinse and repeat around the circle. Each round increase burpee by 1, for 3 rounds.
+
+Thang 4—Disarmament:
+Trivia: Disarmament has a complicated history. Many test bans and treaties were signed (or attempted), some never being enforced: LTBT (1963), NPT (1970), CTBT (1996), New START (which expired February 5, 2026).
+
+Action: 1 PAX (nation state) runs with the sandbag 100 m away from other nation states (HIMS) while hims do 10 burpees, 10 merkins, 10 BBSU and run to catch up. Swap HIM (nation state) until all do a 100m run.
+
+Thang 5—Kaiju Killer 11s:
+
+Action: Killer 11s.
+Top of the hill: Bomb Jacks - Kaiju crawl to the middle of the hill
+Middle of the hill: 5 decline merkins down/5 incline merkins up - human sausage roll down the hill
+Bottom of the hill: Airplanes - Run to the middle of the hill and Kaiju crawl up
+
+---
+
+## OBLIVIONTROPY / Clothing Drive
+
+### Q
+
+pillow-fight
+
+### Warmup
+
+SSH and stretches
+
+### Thang
+
+1. “The stupidest distance between 2 points” & burpees
+2. 90 Merkin squat round table
+3. 3 Lake laps w Bench sets
+4. Wall sit and Mountain Climber
+
+---
+
+## Arkham Bootcamp
+
+### Q
+
+Bangkok
+
+### Warmup
+
+Circle run, inch worm merkins, squat complex, arm circles.
+
+### Thang
+
+AMRAP 12 minutes
+5 pull-ups
+10 coupon Single Leg RDLs HW
+15 hand release merkins
+20 lunges hw
+
+12 minutes, AMRAP
+Run a lap
+20 lt dans
+Run a lap
+20 burpees
+Run a lap
+20 broad jumps
+Run a lap
+
+10 minute Descending Ladder
+Pull ups 5 by 1
+Burpees 10 by 2
+Thrusters 15 by 3
+
+### Mary
+
+45 second plank - yes it seemed longer
+
+---
+
+## The Stable - Plank Road
+
+### Q
+
+Fazoli
+
+### Warmup
+
+5-1 motivators
+Willy Mayes Hayes
+Downward dog to pigeon
+Learning to Phelps
+
+### Thang
+
+15 burpees in homage to broken coupon
+Ran 2 miles thru grey stone and across the road sprinkling in 1-1.5 min planks of all shapes and varieties.
+
+### Mary
+
+15 High to low plank in cadence followed by 20 dead bugs
+
+---
+
+## Selvidge Bootcamp - Last Chance Q
+
+### Q
+
+FlyBoy
+
+### Warmup
+
+16 motivators, Batwings + Raise the Roof and Morrocan night clubs=16 IC, Abe Vigodas=16
+
+### Thang
+
+Rifle carry to the track staying on the sidewalk and using the stairs to first light. 16 exercises, 16 reps per, 4 exercises and ~400 meters around the track to the next light, next 4 exercises. After 3 rounds through the “Porky Hole” back to the front of the school for 4 more exercises then to the flags
+Taint Scrapers, CPR’s, Squats (w/ or w/o), OH Press (mosey)
+Monkey Humpers, Dry Docks, Shoulder Taps, Bobby Hurley’s (mosey)
+Dips, Plank Jacks, Jungle Boi’s, Cactus Squats (mosey + farmer carry to front)
+Blockees, No Surrenders, Thrusters, HR Merkins
+
+### Mary
+
+Box Cutters = 16 IC, Spartan Hammers (dumpster), Hello Dolly’s = IC 16
+
+---
+
+## Time to Wake Up!
+
+### Q
+
+Dowry
+
+### Warmup
+
+Side Straddle Hops
+Willy Mayes Hayes
+Grass Grabbers
+Old Man Stretch
+Learning to Phelps
+
+### Thang
+
+Thang #1 -20 Minute Timer
+Run 400 m
+50 Merkins
+Run 400 m
+40 Thrusters
+Run 400 m
+30 CPRs
+Run 400 m
+20 Bonnie Blairs (Hard way)
+Run 400 m
+10 Blockees
+Run 400 m
+
+EMOM
+Minutes 1-3:
+Bearcrawl 25 yards
+Mosey Back
+
+Minutes 4-6
+Rifle Carry 50 yards and back
+
+Minutes 7-9
+Jailbreak 100 yards and back
+
+---
+
+## Return of the Rock
+
+### Q
+
+Bobbit
+
+### Warmup
+
+willy, piano, grass, skin cats, arm circles
+
+### Thang
+
+Coupon stays with entire time
+Travel mosey back then exercise. Then travel another way mosey back and do exercise AGAIN
+David Goggins motivation played most of bd until battery ran out
+
+5 0yrds
+Travel murder bunny, murder rabbit. Lunge walk with coupon, rifle carry. Bear trap, bear crawl drag, manmaker drags
+10 yrds blockies coupon comes with each time do each station exercise twice
+20  manmaker merkins hw twice
+30 grave diggers twice
+40 taint scrapers twice
+50 thrusters
+
+### Mary
+
+PAX did 30 flutter kicks
+
+---
+
+## Tree to Tree
+
+### Q
+
+Bucky
+
+### Warmup
+
+copper head squats x10IC
+Copper head Squirrels x10IC
+Imperial blockers x10IC
+Small loop mosey (form two lines behind the cones)
+
+### Thang
+
+Bear Crawl Hold/Indian bear crawl run. First cone 5 hand release merkins. Increase by 5 the next 3 cones. Switch exercise to Carolina Dry docks (5) at 5th cone, increasing by 5 each cone until 8th cone switch to Squat hold/lung walk with jump squats at the remaining cones in increasing intervals of 5.
+
+### Mary
+
+Mosey to flag from 100
+
+---
+
+## Pathfinder Tetris Time
+
+### Q
+
+Porky
+
+### Warmup
+
+Indian run around the campus
+
+### Thang
+
+split into two teams and took turns rolling dice.  Dice had a key(key in comments) and each team performed exercise  before placing piece on Tetris board.  Losing team had to bear crawl up to the next parking island and back.
+
+We did two rounds  before moving to speed round 5 burpees avg per team then place a block, we performed another speed round with 20 monkey humpers
+
+### Mary
+
+10 burpees for everyone making the more challenging than it should have been. Cough cough PAX PAX
+
+---
+
+## Simple exercises
+
+### Q
+
+5 on 2
+
+### Thang
+
+Merkins
+68 Squats
+Big boy sit ups
+
+A few:
+Mike Tyson merkins
+Mountain climbers
+Monkey humpers
+Hindu squats
+Coke Zero side squat
+LBCs
+
+Repeat
+
+---
+
+## Exercise with glow in the dark frisbees
+
+### Q
+
+SledDogg
+
+### Warmup
+
+Old man stretch, 5-1 motivators, Learning to Phelps, Jog around the school to the Thang.
+
+### Thang
+
+PAX split into two teams and competed in Frisbee Golf with light up discs. Sandbag had to be carried at all times by one PAX.
+
+Reps of exercises chosen by PAX performed after every shot (1st shot - 10 reps, 2nd - 20, etc.).
+
+Travel had to vary every shot as well (team’s choice of any type of travel but can’t be repeated 2x in a row)
+
+### Mary
+
+flutter kicks, side obliques, crunches, box cutters, accountability burpees
+
+---
+
+## Clue - A Murder Mystery at the Stable
+
+### Q
+
+Goldschläger
+
+### Warmup
+
+SSH
+Downward Dog and some Yoga Poses
+
+### Thang
+
+Teams rolled 2 dice at the Cellar (Basketball Courts) to find out where to go. Every station had a workout, and the whole team finished every rep before opening the bag and checking out the clue cards inside. Doubles opened a Secret Passage (any station)  A wrong accusation sent a team to the Slammer for 15 burpees.
+
+Stations (Rooms) - PAX runs to station from Cellar.
+
+- The Hill: Run to the bottom, 5 Burpees, run to the top, 20 Merkins. Repeat 2x
+- Greystone Path: 500 ft on the trail to the lake, 10 Burpees, run back
+- Basketball Courts: 2 suicides
+- The Back Lot: 40 BBSUs, 60-sec High Plank, 10 Burpees
+- Rain Overhang: 60-sec Wall Sit, 50 Calf Raises, 10 Burpees
+- The Track: 1 lap, 10 Burpees
+- The Playground: 20 Pull-ups, 40 Dips, 10 Burpees
+- Front Lot: 10 Burpees, 40 Mountain Climbers HW
+- Bus Lanes: 50-yd sprint, jog back x3, 10 Burpees
+
+The verdict: PAX in the Stable Rain Overhang with the Poison Fireball Shot. Solved by Team ONE.  Team TWO did loser burpees.
+
+Total mileage on the morning: ~3 miles, and a lot of burpees.
+
+---
+
+## We’ll figure something out
+
+### Q
+
+Forrest
+
+### Warmup
+
+40 SSH
+Willie Mayes Hayes
+Arm circles
+Old man stretch
+
+### Thang
+
+PAX performed the following exercises (HW) to the music of KISS
+
+20 Reverse Lunge
+2 burpees
+20 CPR’s
+2 burpees
+20 Big Boy Sit Ups
+2 burpees
+20 Thrusters
+2 burpees
+20 American Hammers (with coupon)
+2 burpees
+20 Lawn Mowers
+2 burpees
+20 Flutter Kicks
+2 burpees
+20 Overhead Press
+2 burpees
+20 Apollo Ohno’s
+2 burpees
+20 Merkins
+2 burpees
+
+During the set, each man took turns running from the flag to the awning and back.
+
+Repeated 2x
+
+### Mary
+
+Shoulder stretches
+Hanging stretch
+
+---
+
+## It's Not About You Beatdown & GTE 72 Patching
+
+### Q
+
+Rock Ride
+
+### Warmup
+
+SSH 20 IC
+Abe Vigodas 10 IC
+Learning to Phelps 10 IC
+Willy Mays Hayes 10 IC
+Goofballs 20 IC
+
+### Thang
+
+Run to Ries road and back, line up in order finished. Last guy pair with first guy, that’s your battle Buddy. You may not ever leave your battle buddy.
+
+Base of the hill:
+
+Round 1
+
+- 40 Sandies or Blockees team total
+- Bear crawl drag 1 sandbag up hill. (Leave other sandbag or coupon)
+- At sidewalk, run clockwise with sandbag around to the far side of park and up the big steps.
+- Hook sandbag to rope and drag the bag back to base of the hill.
+
+Round 2
+
+- 50 burpee bag jumpovers team total
+- Burpee front bag toss up the hill
+- Sandbag lap up the big steps
+- Hook sandbag to rope and drag the bag back to base of the hill. (Other guy drags this time)
+
+Round 3
+
+- 40 thrusters team total
+- ~Dog wipe up hill dragging sandbag~
+- ~Sandbag lap around park up big hill.~
+- ~Hook sandbag to rope and drag the bag back to base of the hill.~
+
+Pick up the 6
+
+---
+
+## Speed Work -25 Hard Minutes
+
+### Q
+
+Stage Fright
+
+### Thang
+
+speed work:
+2 laps of 100m sprint followed by 100m jog
+2 laps of 200m sprint followed by 200m jog
+1 lap of 400m sprint followed by 400m jog
+2 laps of 200m sprint followed by 200m jog
+2 laps of 100m sprint followed by 100m jog
+
+### Mary
+
+nope
+
+---
+
+## The Way - on Veterans Day - There may be some 11’s involved
+
+### Q
+
+FlyBoy
+
+### Warmup
+
+11-1 Motivators, Abe Vigodas IC-11, Batwings-Fwd/Rev/Sm/Big/Top/Front-11
+
+### Thang
+
+11's - lights 50 yards apart, pick Left or Right, Pax chose right. Burpees, Karaoke out and back facing the field, Man-Maker Merkins (pull through)
+
+11 exercises, 11 rep’s per, some IC : Taint Scrapers, CPR’s, Squats w/ or w/o coupon, OH Press, Monkey Humpers (IC), Dry Docks, Shoulder Taps, Bobby Hurley’s, Dips, Plank Jacks (IC)
+
+Did not have time for 11's R- HR Merkins, Bear Crawl/Mosey, Cactus Jacks
+
+### Mary
+
+Box cutters IC-11, LBC’s -11 4 count
+
+---
+
+## 2nd Manniversary BD
+
+### Q
+
+BBQ, SledDogg
+
+### Warmup
+
+5-1 motivators, inch worm, downward dog, cobra, old man, mountain., goofballs
+
+### Thang
+
+PAX split into two even groups and pushed the sleds with 2 coupons each in opposite directions around the paved paths (~1 mile). The poopy Brown sled won the race but there’s an open investigation into potential foreign substance on the bottom of Yellow’s sled.
+
+Same teams took turns on continuous mini sled loops around the parking lot.
+
+### Mary
+
+Side / hip stretches, flutter kicks, penguin tappers, hello dollies, BBSU.
+
+---
+
+## Arkham Bootcamp
+
+### Q
+
+Drizzle
+
+### Warmup
+
+7-1 accelerators, broga, butterfly and toe touches
+
+### Thang
+
+ladder up, then ladder down, then up again
+10 blockbusters
+1 burpee
+20 upright rows
+2 burpees
+30 taint scrapers
+3 burpees
+40 merkins
+4 burpees
+50 big boy sit-ups
+5 burpees
+60 overhead press
+6 burpees
+70 squats
+7 burpees
+80 curls
+8 burpees
+90 lawnmowers ew
+9 burpees
+100 Bonnie blairs hw
+10 burpees
+
+### Mary
+
+none
+
+---
+
+## Backblast
+
+### Q
+
+Bangkok
+
+### Warmup
+
+SSH, Inch Worm Merkins, Navy Seal Burpees.
+
+### Thang
+
+1 mile Fartlek Run
+
+AMRAP
+5 pull-ups
+10 merkins
+15 lunges HW
+20 coupon press
+25 jumping squats
+
+25 yard sprint
+low crawl return
+farmer carry out and back
+25 yard sprint
+low crawl return
+
+Big Boys
+Mt. Climbers
+Flutter Kick
+Planks
+Burpees
+Merkins
+
+### Mary
+
+Crawlbear from sidewalk up the hill to school
+
+---
+
+## The Pickle Jar
+
+### Q
+
+FlatTire
+
+### Warmup
+
+Side Straddle Hops x 30
+Grass Grabbers
+Baby Arm Circles
+Willie Mays Hayes
+
+### Thang
+
+Gathered near the flags in the park lot and began doing a series of exercises x 20, while PAX took turns running to the pullup tree to do 5 pullups. Continued until time for Mary.
+
+Exercises:
+Elevated Coupon Merkins - Left
+Elevated Coupon Merkins - Right
+Coupon Squats
+WWIII Sit-Ups
+Lawn Mowers - Left
+Lawn Mowers - Right
+Skull Crushers
+Bent Over Rows
+Overhead Press
+Curls
+Cactus Jumps
+Merkin Pull Throughs - HW
+Dips
+Taint Scrapers
+
+### Mary
+
+Flutter Kicks in Cadence x 40
+2-Minute Plank
+
+---
+
+## Case of the Mondays
+
+### Q
+
+Stage Fright
+
+### Warmup
+
+Bear Crawl Hold, SSH, LBACs, learning to Phelps, 5 act burpees, grass grabbers
+
+### Thang
+
+Partnered up to travel to back pavilion. One partner farmer carried while other partner did 5 no cheat burpees (hand release on bottom).
+Once in back of park pax circled up around the circle and did following:
+-Circle Merk - High Plank while pax took turns doing a Merkin did 53 times
+-10 hand release Merkins OyO
+-Circle Flutter Kicks - Pax held feet 12 inches in air while everyone around circle took turns doing IC Flutter Kicks. Did 100
+-Flutter Kicks IC 20
+-Circle Thrusters - pax started in low squat hold when their time came around went into an overhead press. 50ish reps
+-10 Thrusters
+-Circle Chest Press - 100. Started high came down to elbows right above the ground
+-20 Chest Presses
+High Plank 60s, 30s right plank, 30s left plank, 20 IC shoulder taps
+
+- pickle pointers
+
+Indian run back to flags.
+
+### Mary
+
+PAX led Superman’s, PAX led LBCs, and PAX closed us out with monkeyhumps in cadence
+
+---
+
+## RACE DAY pt. III
+
+### Q
+
+Rock Chalk
+
+### Warmup
+
+stretching, SSHs, more stretching
+
+### Thang
+
+Complete the circuit, move your teams block one parking space:
+
+- 20 merkins
+- 20 OHP
+- 20 shoulder taps HW
+- 25 curls
+- 25 squats
+- 1 down and back
+
+AMRAP 10 minutes:
+
+- 10 blockees
+- 20 bonnie blairs
+- 30 LBCs
+- 2 down and backs
+
+### Mary
+
+- 45 sec low plank
+- 45 sec high plank
+- 20 weird frog reverse crunch things
+- 21 penguin tappers IC
+
+---
+
+## Wrastling opening day
+
+### Q
+
+Freshman
+
+### Warmup
+
+Five to one motivators
+Grass grabbers
+Willie Mayes Hayes
+Baby arm circles
+
+### Thang
+
+Round 1 45 sec on 15 off, 3 sets
+Merkins
+Bobby hurleys
+Mountain climbers
+Reverse lunges
+Burpees
+
+Round 2 45 seconds to complete each workout
+
+10 burpees
+20 reverse lunge
+15 big boys
+10 thrusters
+20 yd bear crawls
+
+Round 3 one minute to complete each workout
+
+20 yd bear crawl
+10 burpees
+20 jump squats
+10 sprawls
+Max merkins
+
+---
+
+## Saturday Rotating at Pathfinder- Going on a bear hunt
+
+### Q
+
+Porky
+
+### Warmup
+
+mosey to the new tail w/ coupons, old man stretch, butterfly stretch, mosey down the trail and back
+
+### Thang
+
+Bear starts to crawl
+Pax load up with 50 curls
+Catch bear take a shot rock paper scissors.
+1st pax to bear get to take shot
+If Pax win they turn into bear and start crawling everyone else 10 burpees that is in your hunt.
+Previous Bear goes to get his gun.
+Bear wins , bear keeps going while pax does 10 burpees.
+Shooter goes back to reload.
+Most wins as bear wins.
+
+### Mary
+
+30 BBSU
+
+---
+
+## Pathfinder -
+
+### Q
+
+Dubble Bubble
+
+### Warmup
+
+5 Minutes
+
+- Old Man Stretch
+- Open the Gate
+- 5 to 1 Motivators
+- Grass Grabbers
+- Arm Circles
+
+### Thang
+
+30 Minutes
+Station #1 - Coupon Crusher (Parking Lot) - 9 Minutes
+
+- Coupon Thrusters	-15
+- Blockees - 10
+- Farmer Carry - 30 yards
+- Murder Bunnies - 20 yards
+
+Station #2 - Playground Punisher - 9 Minutes
+
+- Pull Ups/Negatives/Scapula Shrugs	- 5-10
+- Derkins - (Merkin with feet on elevated surface) - 15
+- Carolina Dry Docks - 15
+- Big Boy Sit Ups - 20
+
+Station #3 - Soccer Field Sufferfest - 9 Minutes
+
+- Bear Crawl - 25 yards
+- Bonnie Blairs - 20
+- Broad Jump Burpees - 10
+- Sprint - Width of Field - 50 yards
+
+### Mary
+
+Core & Stretch - 5 Minutes
+
+- Freddie Mercuries
+- Superman Stretch
+
+---
+
+## Game-day at Lafayette HS
+
+### Q
+
+Wet N Wild
+
+### Warmup
+
+Old man stretch
+Willie Mayes Hayes
+Arm circles
+Butterfly
+Runners stretch
+
+### Thang
+
+Split into two teams and competed in ultimate football
+PAX managed to avoid everything
+
+---
+
+## The Way
+
+### Q
+
+Chief
+
+### Warmup
+
+SSH IC
+Upper body stretch
+Lower body stretch
+
+### Thang
+
+Trigger Man Relay
+
+- Partner up. One PAX stays at the home station and continuously performs the assigned station exercise.
+- The other PAX is the Trigger Man: run to the designated cone, complete the assigned exercise and rep count, then run back to the home station.
+- When the Trigger Man returns, partners immediately switch roles. The returning runner starts the home-station exercise; the partner who was working becomes the new Trigger Man.
+- Continue alternating until the leader calls the next station. Both the home-station exercise and the cone exercise change at each new station.
+
+5–10 MIN — LEGS
+
+- Home station: Bodyweight squats
+- Trigger Man: Run to cone, complete 10 burpees, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+10–15 MIN — CHEST
+
+- Home station: Merkins
+- Trigger Man: Run to cone, complete 20 SSH, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+15–20 MIN — BACK + BICEPS
+
+- Home station: Coupon rows (or bent-over rows)
+- Trigger Man: Run to cone, complete 10 mountain climbers per side, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+20–25 MIN — SHOULDERS
+
+- Home station: Coupon overhead presses (or pike push-ups)
+- Trigger Man: Run to cone, complete 10 jump squats, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+25–30 MIN — TRICEPS
+
+- Home station: Close-grip merkins (or block dips on a stable, safe surface)
+- Trigger Man: Run to cone, complete 10 lunges per leg, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+30–35 MIN — FULL-BODY FINISH
+
+- Home station: Alternating reverse lunges
+- Trigger Man: Run to cone, complete 5 burpees and 10 SSH, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+### Mary
+
+- Easy walk or mosey together
+- Stretch quads, hamstrings, calves, chest, and shoulders
+
+---
+
+## Pull pull pull + balls of flesh
+
+### Q
+
+5 on 2
+
+### Warmup
+
+Jog around lot, side shuffles, high kicks, some hops
+
+### Thang
+
+10 pull-ups each (5, 3 or 1)
+10 curls
+10 skull crushers
+10 Blockees
+
+Repeato ~ 5 minutes
+
+8 pull ups (4, 2, or 1)
+8 manmaker merkins
+8 WWIII sit-ups
+8 Jillian Michaels
+
+Repeato ~ 5 minutes
+
+100 cactus Jack squats IC
+
+Balls of flesh
+90-90s
+Child’s pose
+Scorpion pose
+T-pose on ground
+Hairy flamingos
+Downward dog
+Pigeon
+Cobra
+Splits each way
+
+Tricep stretch
+Shoulder backwards pull
+Ironman stretches
+Willy Mayes Hayes
+
+---
+
+## Days of Thunder - NASCAR at the Stable
+
+### Q
+
+Goldschläger
+
+### Warmup
+
+- Ran around the track and went though BD
+
+### Thang
+
+- split into two teams to race the track
+- Track has 5 stations including pit row
+- Team races around track completing exercises at each station.  One pax must push the coupon at all times while others run.
+- Station exercises done as team in aggregate (100 HR merkins, 100 jump squats, 100 bbsu, 100 Bonnie Blair’s HW) can’t advance coupon until team finishes.
+- At pit row each pax completes exercises individually (10 blockees, 20 keg clean lifts, 20 cactus jacks, 20 lawnmowers each arm) cant advance coupon until all finish.
+- completed 2 full laps with 2 turns through pit row.
+
+### Mary
+
+- run around track and perform an workouts at each station. (Flutter kicks, LBC, high plank, Freddie mercury)
+
+---
+
+## Arkham Bootcamp ++
+
+### Q
+
+DOS - Monarch
+
+### Warmup
+
+stretches
+
+### Thang
+
+Indian run with coupon tail to trail
+Bonnie Blairs IC, Dips IC
+Indian run with coupon tail back
+8 minute AMRAP of
+2 pull-ups, 4 Merkins, 8 air squats
+
+### Mary
+
+Flutter kicks IC
+1-arm presses in hollow-hold position
+
+---
+
+## Pre-BD Hill EMOM
+
+### Q
+
+Ratigan
+
+### Thang
+
+10 minute hill EMOM while listening to Christmas tunes
+Burpee bag toss up top / kraken burpees at the bottom
+
+---
+
+## A little of this and a little of that
+
+### Q
+
+Wet N Wild
+
+### Warmup
+
+Old man stretch
+Willie mays Hayes
+Arm circles
+Butterfly
+Sprinter stretch
+
+### Thang
+
+Completed two laps tossing sandbags on the straights on the side  and rifle carry the curve
+Complete another lap tossing the bags in front of us and a burpee at the bag
+Between each lap we completed 30 skull crushers, 20 chest press and 10 big boys
+Completed one lap of Indian Run
+Headed back to flag where did variety of exercises to finish
+
+### Mary
+
+none
+
+---
+
+## WWVWW
+
+### Q
+
+Freshman
+
+### Warmup
+
+Five to one motivators
+Grass grabbers
+Willie Mayes Hayes
+Baby arm circles
+
+### Thang
+
+Round 1 HIIT Circuit (20 minutes)
+40 seconds work / 20 seconds rest
+Complete 4 rounds of the following 5 exercises.
+
+Weighted Vest Merkins
+Weighted Squats
+Mountain Climbers
+Weighted Reverse Lunges
+Burpees
+
+Round 2: Completed 2 rounds of these three minutes:
+
+10 burpees + sprint 100 yards
+20 weighted squats + 10 merkins
+20 walking lunges + 100-yard run
+Finish the assignment before the next minute starts. Remaining time is recovery.
+
+Round 3
+1 round:
+
+- 30-second plank
+- 15 weighted merkins
+- 20 weighted jump squats
+- 15 weighted lunges (each leg)
+
+---
+
+## 1000 yards of fun
+
+### Q
+
+Criss-cross
+
+### Thang
+
+1000 yards of fun, 10 100 yard exercises
+Murder bunny
+Reverse murder bunny
+Rifle carry
+Lunges w/coupon
+Bear crawl
+Reverse bear crawl
+Frog jumps
+Duck walks
+Walking dos-error
+Reverse lunge
+Victory lap
+
+### Mary
+
+obliques and plank
+
+---
+
+## Tracking the Polls
+
+### Q
+
+Bucky
+
+### Warmup
+
+- SSH
+- Elephant Walk
+- World Greatest Stretch with variations
+
+### Thang
+
+4 lights set up on the track with suitcases and exercises.
+Each HIM runs or farmers carries around the track.  They can stop at a light to perform exercise BUT only if unoccupied, otherwise he must keep going.  If you set the coupons down while in farmer carry 20 gorilla rows to re-start.
+
+Light 1
+
+SC-15 Curls to press
+SC-20 OH press
+20 Hand Release Merkins
+20 Mike Tyson’s
+
+Light 2
+SC-20 High Rows
+SC-20 bent rows
+15 Carolina Dry Docks
+5 Jillian Michaels
+
+Light 3
+Sc-15 Sc Lifts
+SC-10 Alt SC lift
+15 Squats
+10 Squat Jumps
+
+Light 4
+10 Big Boy Sit Ups
+20 Flutter Kicks
+30 LBC
+40 Penguin tappers
+
+### Mary
+
+- Driving Ms. Dos
+- Dos Error Twists
+
+---
+
+## The Big Dill
+
+### Q
+
+Dowry
+
+### Warmup
+
+Side Straddle Hops
+Willy Mayes Hayes
+Grass Grabbers
+Learning to Phelps
+
+### Thang
+
+OYO Continuous
+Line up at base of hill
+100 Incline Merkins
+Bernie Sanders up hill
+5 Double tap jump squats
+5 Bonnie Blairs (Hard way)
+5 Knee tuck jumps
+Mosey down hill
+Jailbreak 75 yards across field
+5 Burpees
+Jailbreak back to base of hill
+
+100 Curls
+Bernie Sanders up hill
+5 Double tap jump squats
+5 Bonnie Blairs (Hard way)
+5 Knee tuck jumps
+Mosey down hill
+Jailbreak 75 yards across field
+5 Burpees
+Jailbreak back to base of hill
+
+100 Dips
+Bernie Sanders up hill
+5 Double tap jump squats
+5 Bonnie Blairs (Hard way)
+5 Knee tuck jumps
+Mosey down hill
+Jailbreak 75 yards across field
+5 Burpees
+Jailbreak back to base of hill
+
+100 Bent Over Rows
+Bernie Sanders up hill
+5 Double tap jump squats
+5 Bonnie Blairs (Hard way)
+5 Knee tuck jumps
+Mosey down hill
+Jailbreak 75 yards across field
+5 Burpees
+Jailbreak back to base of hill
+
+100 Overhead Press
+Bernie Sanders up hill
+5 Double tap jump squats
+5 Bonnie Blairs (Hard way)
+5 Knee tuck jumps
+Mosey down hill
+Jailbreak 75 yards across field
+5 Burpees
+Jailbreak back to base of hill
+
+100 Goblet Squats
+Bernie Sanders up hill
+5 Double tap jump squats
+5 Bonnie Blairs (Hard way)
+5 Knee tuck jumps
+Mosey down hill
+Jailbreak 75 yards across field
+5 Burpees
+Jailbreak back to base of hill
+
+100 Mountain Climbers
+Bernie Sanders up hill
+5 Double tap jump squats
+5 Bonnie Blairs (Hard way)
+5 Knee tuck jumps
+Mosey down hill
+Jailbreak 75 yards across field
+5 Burpees
+Jailbreak back to base of hill
+
+---
+
+## The Stable
+
+### Q
+
+BBQ
+
+### Warmup
+
+principles/ mission / credp
+5-1 motivators / hamstring / willie mays Hays / grass grabbers / lil baby arm circles then chase balls blown by the wind through the parking lot.
+
+### Thang
+
+2 teams and each member does a circuit: 20 merkins / 20 shoulder taps / 20 OH Press / 20 curls / 25 squats then run a fldown & back to the cones
+
+Once complete move coupon 1 parking space forward.  Each team member moves coupon until the finish line
+
+After a racers completes 3 sets of merkins they can fire a stell (Dodgeball) at the opposing team to send them back 1 space.
+
+### Mary
+
+ran out of time
+
+---
+
+## The Way
+
+### Q
+
+5 on 2
+
+### Warmup
+
+5-1 motivators
+Learning to Phelps
+Willy Mayes hays
+LBAC
+Worlds greatest stretch
+
+### Thang
+
+“Plus one” - Sisyphusian effort
+Run straight away down
+1 burpee
+Run straight away back
+1 blockee
+
+Add 1 rep each time; AMRAP for 20 minutes
+
+“How long can you plank?”
+Low plank max holds - once failure hits then 20 cactus Jack squats
+Goal of an aggregate hold of 10 minutes
+
+### Mary
+
+Freddy mercury’s
+V-ups
+Hello Dollie’s
+Rosalitas
+LBCs
+
+---
+
+## Selvidge Bootcamp- A horse with no name
+
+### Q
+
+Porky
+
+### Warmup
+
+mosey around the parking lot, old man stretch, Willy Mayes Hayes
+
+### Thang
+
+Station 1 mosey to staff parking
+20 40 60 40 20
+Curls
+Lawn mowers EW
+
+Station 2
+Pax took turns rolling black black Betty up the hill, while group alternated burpees and airsquats
+
+Station 3
+PAX chose a workout for the group to do and then ran a lap, while the rest of the group performed the exercise.
+
+SSH PAX
+Boxcutters PAX
+little baby crunches PAX
+Bernie the hill PAX
+Superman’s PAX
+
+### Mary
+
+pax held squat as we went through nomination for names.
+
+PAX presented the popular vote.
+
+---
+
+## Race Day
+
+### Q
+
+Rock Chalk
+
+### Warmup
+
+- old man stretch
+- 5-1 motivators
+- willie mays hays
+- calf stretch
+- cobra
+
+### Thang
+
+BLOCK RACK
+Split into two teams, you work individually to score points for your team
+Each pax completes a circuit of:
+
+- 20 merkins
+- 20 OHP
+- 20 shoulder taps HW
+- 25 curls
+- 25 squats
+- 1 parking lot suicide
+
+Once you do a circuit, move your team's coupon down lot by 1 parking stall stripe
+Team that moved their block all the way down first won
+Team 1 won round one - Losers 10 burpees, winners 2 burpees
+
+Round 2
+Same format,
+
+- 10 blockees
+- 20 bonnie blairs
+- 30 skull crushers
+- 1 down and back
+- move your block
+
+Went for time, ended in a tie
+
+### Mary
+
+- 45 sec low plank
+- 45 sec high plank
+- 25 penguin tappers
+- 25 LBCs
+
+---
+
+## Backblast
+
+### Q
+
+Sandtrap
+
+### Warmup
+
+1. SSH x20 IC
+2. Grass Grabbers x10 IC
+3. LBAC/Reverse/Seal/OH/Pretzels x10 IC
+
+### Thang
+
+1. 12 minutes
+
+a. 5 Blockees
+b. 10 OH Press
+c. 16 Curls
+d. Run hill - 1 Bobby Hurley
+
+1. 12 minutes (at flag)
+
+a. 5 Burpees
+b. 10 Coupon Squats
+c. 16 BO Rows
+d. Run Bleachers
+
+1. Finisher
+
+a. 1 minute Thrusters
+
+### Mary
+
+1. Old Man Stretch
+2. Left/Right, Right/Left
+
+---
+
+## Halloween 2.0 Beatdown
+
+### Q
+
+Goldschläger, Porky, SledDogg
+
+### Warmup
+
+Mummy Bends
+Batwings
+Flutter monsters
+
+### Thang
+
+Cemetery run - Pax did laps around cemetery and various spooky exercises at stations
+
+Pumpkin Relay - 2 teams race to side of field to retrieve pumpkins.
+Heat One - Fastest to grab 5 wins.
+Heat Three - skeleton hand pumpkin carry relay across field. Dropped pumpkin = 5 burpees
+
+---
+
+## How hard could this BD be?
+
+### Q
+
+Fish Fry
+
+### Warmup
+
+FF stretches
+
+### Thang
+
+Started at the flag then ran to the top parking lot where there were 4 cones and a sandbag.
+Got in a line and the second person in line called the travel to go around the cones then first person bear hugged the sandbag and ran to the start of the line.  When got to the start switch off and then go to the back of the line.
+
+Repeat through all PAX twice
+
+Return back to the track
+
+Perform following exercises for 10 reps
+Curl
+Bent over row
+Lawn Mower (HW)
+Squat
+Calf Raise
+
+Run 50 meters
+
+Perform following exercises for 10 reps
+LBC
+Forward Boat
+Reverse Boat
+Left Oblique
+Right Oblique
+
+Repeat until time called
+
+Ended thang at 5:54
+
+### Mary
+
+Did during BD
+
+---
+
+## Backblast
+
+### Q
+
+Bucky
+
+### Warmup
+
+- Little baby arm circles
+- Toe touches
+- Standing Pigeons
+
+### Thang
+
+3 lights set up. Middle light at the base of the hill. 12s at far lights with 6 ww3 set ups every time you hit the middle light.
+Light 1-CPRS. Riffle carry to middle light.
+Light 2-6 WW3. Leave coupon. Jailbreak up the hill.
+Light 3-Mike Tyson Merkins. return to light 2
+
+### Mary
+
+- Coupon flutter kicks 10
+- Coupon Flutter kicks 15
+- Coupon flutter kicks 20.
+
+---
+
+## Saw 2
+
+### Q
+
+5 on 2
+
+### Warmup
+
+start in the hallway
+
+SSH
+Goofballs
+Hip thrusters
+Lunges
+Running in place
+
+### Thang
+
+Pair up into groups of 3-4
+Game 1:
+“Wall sit of fun”
+One PAX wall sits as long as possible w/ sandbag
+Other pax must touch other pax’s foot in plank
+
+Game 2:
+All pax line up in a line:
+“Ball pincher”
+Sandbag taint scraper pass between legs (all sandbags must pass through)
+Do this 2 times (just have everyone flip around)
+
+Game 3:
+
+“Don’t lose your head”
+
+10 Partner Skull crusher (head to head)
+20 back to back corpse pass arounds (sandbag)
+30 cactus Jack squats (partner is in a table top position)
+
+Game 4:
+
+~50~ 27ish 8 counts burpees IC
+40 jump squats IC
+30 Bonnie Blair’s IC
+20 OHP IC
+10 curls IC
+
+Game 6: it’s only ~60 30~ seconds
+5 seconds hold, 10, 15, 20, 25, break, 30 sec hold (3 sec rest between)
+
+### Mary
+
+Game 7: 31 flutter kicks IC
+20 BBSUs IC
+51 LBCs IC
+
+---
+
+## The Klink
+
+### Q
+
+Drizzle
+
+### Warmup
+
+7-1 accelerators, broga, hollywoods
+
+### Thang
+
+for 3.5 min, PAX works on the workout below while one PAX duck walks with the bag. At the end of the time, PAX did 5 pullups or 10 swing shoulder pulls, then the bag got passed around
+Workout:
+10 blockees
+15 coupon jacks
+20 v ups
+25 derkins
+30 dips
+
+### Mary
+
+shoulder taps
+
+---
+
+## Tick…Tock…
+
+### Q
+
+Goldschläger
+
+### Warmup
+
+SSH 3 ways
+Arm circles
+Mayes Hayes
+Phelps
+Old man
+
+### Thang
+
+Burpee time bomb game - see blast report attached.
+
+Burpee Timebomb (22 rounds, 853 sec under the fuse)
+Travels (40 yds each)
+
+- Farmer Carry: 2 trips, 80 yds
+- Bear Crawls: 2 trips, 80 yds
+- Rifle Carry: 1 trip, 40 yds
+- Lunge Walks: 1 trip, 40 yds
+- Burpee Broad Jumps: 1 trip, 40 yds
+- Total: 280 yds
+
+Burpees
+
+- Group Burpees (includes AMRAP burpees during round) - 66
+- Solo Burpees (bomb holders): 42
+- More burpees during solo burpee wait
+- More burpees in burpee broad jump
+
+AMRAPs while the fuse burned
+
+- Bobby Hurleys: ~52 (52 sec)
+- Hello Dollys: ~37 (74 sec)
+- Flutter Kicks: ~35 (70 sec)
+- Imperial Stormtroopers: ~32 (63 sec)
+- Side Straddle Hops: ~32 (32 sec)
+- Monkey Humpers: ~29 (29 sec)
+- Ranger Merkins: ~28 (56 sec)
+- Diamond Merkins: ~26 (52 sec)
+- Air Squats: ~25 (50 sec)
+- Incline Merkins: ~25 (49 sec)
+- Peter Parkers: ~20 (40 sec)
+- Groiners: ~18 (36 sec)
+- Hillbillies: ~17 (34 sec)
+- Protractor: ~16 (47 sec)
+- Rosalitas: ~11 (22 sec)
+- Freddy Mercurys: ~11 (21 sec)
+- Al Gore: 38 sec hold
+
+While the bomb holder burpeed: Burpees, Curls, Squats, Thrusters, Side Straddle Hops (untimed)
+
+### Mary
+
+Pull Ups while we did counts
+
+---
+
+## Ghouls! Ghouls! Ghouls!
+
+### Q
+
+Bucky
+
+### Warmup
+
+- Accountability Burpees
+- Hops
+- Dead Arms
+- Torso Twist
+
+### Thang
+
+1.) Partner up bars. Overhead carry to gate. If Bar comes below head, 10 partner curls and continue to gate.
+2.) Partner one performs exercise, Partner two moseys to light.  Switch. Second set, advance to second light.  Third set, advance to third light.  Distance and reps increase each set.
+
+- Deadlifts
+- Chest Press
+- Plank
+
+3.) Partner carry back to flag.
+
+---
+
+## Backblast
+
+### Q
+
+FlyBoy
+
+### Warmup
+
+28 Motivators, 10 Bat Wings (Little/Big/Forward/ Backwards/Seal Claps/Up Top)
+
+### Thang
+
+Rifle Carry between Stations
+Pt 1 -10's at Bleacher Hill -CPRS, No Surrenders, Bernie Up, Crawl Bear down
+Pt 2 - 10 BO Rows, Centipede on Long Jump runway - Bricks and Bags from light to light while seated, 28 BO Rows
+Pt 3- Back to Bottom of Bleacher Hill - 28 BO Rows then Rifle Carry all to Top of Steps
+
+### Mary
+
+Box Cutters 10 , Flutter Kicks 28 IC, 28 LBCs OYO
+
+---
+
+## Celestial Wanderings
+
+### Q
+
+Slippin' Jimmy
+
+### Warmup
+
+- Fish Fry stretches while we went through intro, disclaimers, mission, principles, credo, etc.
+- 15 PAX Monsters (Toy Soldiers) IC
+- "Time Warp" - SSHs with a burpee every time Time Warp is said for duration of song.
+
+### Thang
+
+Cassiopeia 11s - After a brief lesson about how to find Polaris (The North Star) in case you get lost in the woods, cones set up on the hill mirroring the shape of the constellation Cassiopeia (the "M" or "W" in the sky).  HR Merkins at base of hill, WWIII situps at top. Pick up six when you finish.
+
+Classical Planet Circuit - The ancient world recognized 7 "planets" (objects that moved across the sky with regularity) - Mercury, Venus, Mars, Jupiter, Saturn, the Moon, and the Sun.  This morning, 4 of those classical "planets" were visible in the sky - Mars, Jupiter, Saturn, and the Moon.  Cones set up at the corners of the track, and PAX ran to first cone, did 10 merkins (for Mars), ran to second cone, did 20 BBSUs (for the gas giant Jupiter), ran to third cone, did 30 squats (for Saturn), and ran to fourth cone, did 40 chest presses (for gravitational pull of the Moon). PAX completed three full laps around the track and picked up the six.
+
+Orion the Hunter. After admiring the main stars making up the constellation Orion (Rigel, Betelgeuse, Saiph, Alnitak, Alnilam, and Mintaka), PAX became the hunters. 1 PAX bear crawled while the rest did 5 IC burpees and chased the bear. Rotated through so all PAX got to be hunted.
+
+### Mary
+
+PAX choice - barrel roll down the hill and stagger back to flag or 10 burpess!
+
+---
+
+## You’re It…
+
+### Q
+
+Olav
+
+### Warmup
+
+5 to 1 Motivators
+Old man stretches
+Grass Grabbers
+Willy Mays Hayes
+Hollywoods
+
+### Thang
+
+5 Rounds
+10 Burpees
+20 Air Squats
+10 Hand released merkins
+20 Coupon Straight legged sit-ups
+20 coupons snatches
+Run to the rock and back
+
+### Mary
+
+Penguin Tappers
+Flutter Kicks
+
+---
+
+## Club Goin Up on a Tuesday
+
+### Q
+
+Rock Chalk
+
+### Warmup
+
+old man stretches, more stretches, SSHs
+
+### Thang
+
+Tennis Court Block Race
+Split into two teams, you work individually to score points for your team
+Each pax completes a circuit of:
+
+- 10 merkins
+- 10 OHP
+- 10 shoulder taps HW
+- 15 curls
+- 15 squats
+- 1 tennis court suicide
+
+Once you do a circuit, move your team's coupon down the court  1 interval (either half court, or sideline)
+Team that moved their block down the whole complex and back won
+In a close race...
+
+### Mary
+
+PAX showed up for some ripped abs
+
+- 20 Freddie Mercs
+- 30 sec low plank
+- 30 sec high plank
+- 20 penguin tappers
+
+---
+
+## The Stable
+
+### Q
+
+BBQ
+
+### Warmup
+
+5-1 motivators / lil baby arm circles / chest stretch / willie mays hats / old man stretch
+
+### Thang
+
+4 corners (SLOB):
+1-S... 50 squat, sprint to next corner
+2-L... 60 lunge hard way bear crawl to next corner
+3-O 70 overhead press, dion to next corner
+4-B 20 burpees
+Add 10 reps to each corner and repeat
+
+### Mary
+
+Each pax gives rep, then next is exercise.  Do them till all have participated.
+(Boats &canoes / dead bugs / dolly partons / Superman's)
+
+---
+
+## Monday fun day
+
+### Q
+
+Freshman
+
+### Warmup
+
+Warm up :
+Five to one motivators
+Grass grabbers
+Willie Mayes Hayes
+Baby arm circles
+
+### Thang
+
+3 rounds
+
+---
+
+## Morning Grinder
+
+### Q
+
+Otter
+
+### Warmup
+
+Mosey around parking lot
+Old Man Stretch
+Abe Vigot's IC
+Arm Circles IC
+Grady Corn IC
+
+### Thang
+
+11's at base of the hill
+Thrusters - Jail break to top - Merkins
+
+4 Corners at the Track
+
+1. 30 lawnmowers HW
+2. 30 lunges HW
+3. Shoulder taps HW
+4. American Hammer's HW
+
+Completed two laps, one as a Pax and one OYO.
+
+---
+
+## An F3 take on the game...Stratego
+
+### Q
+
+BrownOut
+
+### Warmup
+
+- Side Straddle Hops: 20 IC
+- Imperial Walkers: 15 IC
+- Grass Grabbers: 10 IC
+- Arm Circles: 10 IC forward/reverse
+
+### Thang
+
+3.25 rousing rounds of F3 Stratego!
+Each team was given 12 cardboard tiles (game pieces) and 3 minutes to arrange them face-down in a 3x4 grid. The rules of engagement were simple:
+
+1. Simultaneous Chaos: No turns. Both teams sent a runner across No Man’s Land at the same time to steal an enemy tile, bring it back, and reveal the exercise.
+2. The Column Trench: Runners could only steal a tile if it was completely exposed from the front. They had to carve straight paths through the columns to reach the back row.  One round was played in chaos mode...and maybe part of the first game (everyone declared loser due to rule breaking).
+
+- PAX (Rank 10): 75 LBCs Per PAX
+- General (Rank 9): 50 Squats Per PAX
+- Colonel (Rank 8): 40 Carolina Dry Docks Per PAX
+- Major (Rank 7): 40 Bobby Hurleys Per PAX
+- Captain (Rank 6): 25 Big Boy Sit-ups Per PAX
+- Scout (Rank 2): Double Field Sprint (Whole Team)
+- Spy (Rank 1): 15 Hand-Release Merkins Per PAX (Banked to instantly assassinate/cancel a pulled PAX)
+- Miners [x2] (Rank 3): 15 Merkins Per PAX (Banked to instantly defuse/cancel a Bomb)
+- Bombs [x2]: 25 Burpees Per PAX
+- The Flag: GAME OVER.
+
+Loser runs hill.  Winners run lap.  Always pick up the 6.
+
+### Mary
+
+Out of time/included.
+
+---
+
+## Glow Disc Golf Scramble!
+
+### Q
+
+Goldschläger, BBQ
+
+### Warmup
+
+5:1 motivators
+Arm Circles
+Bicep and Tricep pulls
+Old Man Stretch while Q's explain Thang
+
+### Thang
+
+Glow Disc - Disc Golf - 9 holes
+HOW EACH HOLE WORKS
+— one PAX throws.
+Jailbreak
+the whole team to where the disclands (every hole, tee shot only).
+Exercise
+— whole team knocks out the hole'sexercise and reps.
+— next PAX in the throwing orderthrows.
+Travel
+to the disc using the hole's travel, thendo the exercise again.
+Repeat
+shot → travel → exercise until the discis in the basket.
+
+Teams ties both +3 over.  Total exercise per PAX below:
+
+Reps per PAX
+
+- Burpees (Holes 1 & 9): 67
+- Bonnie Blairs, hard way (Hole 2): 67
+- Jump Squats (Hole 3): 100
+- Merkins (Hole 4): 133
+- Monkey Humpers (Hole 5): 167
+- Air Squates, (Hole 6): 200
+- SSH (Hole 7): 233
+- Imperial Walkers E/W (Hole 8): 266
+
+TOTAL: ~1,232 reps
+
+Travel Distance
+
+- Jailbreaks (all 9 holes): 675 yd
+- Lunge Walk (Holes 1 & 5): 150 yd
+- Bear Crawl (Holes 2 & 6): 150 yd
+- Broad Jump (Holes 3 & 7): 150 yd
+- Duck Walk (Holes 4 & 8): 150 yd
+- Hole 9 (no travel exercise): 75 yd
+
+TOTAL: ~1,350 yd (~0.77 mi), not counting the recovery to the flags
+
+---
+
+## Terminal Velocity
+
+### Q
+
+Olav
+
+### Warmup
+
+Old Man Stretches
+Imperial Walkers
+Learning to Phelps
+Little Baby Arm Circles
+
+### Thang
+
+Seven Stations (apparently all shoulders)
+
+Station 1- 20 Hand Release Merkins
+Station 2 - 20 Bonnie Blair’s
+Station 3 - 10 Burpees
+Station 4 - 20 WWIII sit ups
+Station 5 - 20 Carolina Dry Docks
+Station 6 - 20 Bobby Hurleys
+Station 7 - 25 Thrusters
+
+Start at station 1 complete the exercise and move to station 2. Complete that stations exercise. Deion Sanders back to Station 1.  Repeat 1 and 2 & move to 3. Deion back. And so on to station 7.  Pick up the six.
+
+### Mary
+
+none today
+
+---
+
+## The Way
+
+### Q
+
+Chief
+
+### Thang
+
+Trigger Man Relay
+
+- Partner up. One PAX stays at the home station and continuously performs the assigned station exercise.
+- The other PAX is the Trigger Man: run to the designated cone, complete the assigned exercise and rep count, then run back to the home station.
+- When the Trigger Man returns, partners immediately switch roles. The returning runner starts the home-station exercise; the partner who was working becomes the new Trigger Man.
+- Continue alternating until the leader calls the next station. Both the home-station exercise and the cone exercise change at each new station.
+
+5–10 MIN — LEGS
+
+- Home station: Bodyweight squats
+- Trigger Man: Run to cone, complete 10 burpees, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+10–15 MIN — CHEST
+
+- Home station: Merkins
+- Trigger Man: Run to cone, complete 20 SSH, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+15–20 MIN — BACK + BICEPS
+
+- Home station: Coupon rows (or bent-over rows)
+- Trigger Man: Run to cone, complete 10 mountain climbers per side, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+20–25 MIN — SHOULDERS
+
+- Home station: Coupon overhead presses (or pike push-ups)
+- Trigger Man: Run to cone, complete 10 jump squats, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+25–30 MIN — TRICEPS
+
+- Home station: Close-grip merkins (or block dips on a stable, safe surface)
+- Trigger Man: Run to cone, complete 10 lunges per leg, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+30–35 MIN — FULL-BODY FINISH
+
+- Home station: Alternating reverse lunges
+- Trigger Man: Run to cone, complete 5 burpees and 10 SSH, and run back
+- On return, switch roles; repeat until the 5-minute station ends
+
+### Mary
+
+- Easy walk or mosey together
+- Stretch quads, hamstrings, calves, chest, and shoulders
+
+---
+
+## Arkham Bootcamp
+
+### Q
+
+Drizzle
+
+### Warmup
+
+5-1 motivators, stretches
+
+### Thang
+
+took turns running with the bag, stopping and doing various leg exercises on the way to Lafayette HS
+11s on the football field (navy seal burpees and knee tucks)
+Indian run back
+
+### Mary
+
+dips and merkins in awkward positions (you had to be there)
+
+---
+
+## Pickle Jar Bootcamp
+
+### Q
+
+FlatTire
+
+### Warmup
+
+5:1 Motivators
+Willie Mays Hayes
+Baby Arm Circles
+Old Man Stretches
+10 Accountability Burpees
+
+### Thang
+
+Lined up at the base of the hill with coupons. Coupons exercises at the bottom, travel to the top, Jailbreak back down to the cones in the middle of the field, then back to the base of the hill to start over.
+
+Coupon Exercises x 30:
+Coupon Squats
+Curls
+Chest Press
+Thrusters
+Lawn Mowers the HW
+Dips
+Overhead Press
+Skull Crushers
+
+Travels Up The Hill:
+Bernie Sanders
+Bear Crawl
+Lunge Walk
+
+Exercises at the Top of the Hill x 20:
+Bonnie Blairs
+Jump Squats
+Monkey Humpers
+Big Boy Sit-Ups
+Jungle Boy Squats
+Oblique Crunch Left
+Oblique Crunch Right
+Baby Crunches
+
+### Mary
+
+Flutter Kicks x 40
+
+---
+
+## The Stable
+
+### Q
+
+BBQ
+
+### Warmup
+
+school lap / Stretch Q's count: Bicep / tricep / cross chest / in cadence little baby arm circles/ willie mays hays
+
+### Thang
+
+as a group 250 merkins / lap around school / 300 thrusters / lap around school / 350 overhead press / lap around school / 400 curls / lap around school.
+
+### Mary
+
+1 person pick reps other pick exercise.  Everyone takes a round.
+
+---
+
+## The Mousetrap
+
+### Q
+
+Fazoli
+
+### Warmup
+
+10 burpees
+5-1 motivators
+Willy Mayes Hayes
+Down dog
+Worlds greatest
+Pigeon
+
+### Thang
+
+4 rounds:
+10 plyo jump squats
+10 steps ups HW
+10 alternating leg glute bridge
+10 thrusters
+10 Apollo onos
+
+Run- Alternated between first parking lot and hill to cross walk
+
+Plank or wall sit for 6
+
+### Mary
+
+10 plank up downs
+10 side plank hairy clams
+10 Plank twists
+30 dead bugs
+
+---
+
+## Hills? Stretching? Chick Fil A??
+
+### Q
+
+Rock Chalk
+
+### Warmup
+
+lil movement, lil stretching
+
+### Thang
+
+Mini Thang 1 - 8 min
+
+- 10 merkins, 10 wide merkins, 10 diamond merkins
+- run 100m
+- 20 freddie mercuries, 20 flutter kicks, 20 heels to heaven
+- repeat
+
+Mini Thang 2 - 8 min
+
+- 15 curls
+- 15 skull crushers
+- 15 reverse crunches
+- run loop up hill and down stairs, dodge mud
+
+Mini Thang 3 - 45/15 Tabata
+
+- Bonnie Blairs
+- Mtn climbers
+- SSHs
+- Plank jack
+- No surrenders
+- Burpees
+- Reverse Lunges
+
+---
+
+## Gotta go the full 60
+
+### Q
+
+Criss-cross
+
+### Warmup
+
+check
+
+### Thang
+
+Round 1
+5 Merkens
+25 BBSU
+45 Rows
+60 OH Push Press
+Round 2
+5 OH Push Press
+25 Merkens
+45 BBSU
+60 Rows
+Round 3
+5 Rows
+25 OH Push Press
+45 Merkens
+60 LBCs
+Round 4
+5 BBSU
+25 Rows
+45 OH Push Press
+60 Merkens
+Round 5
+5 Merkens
+25 BBSU
+45 Rows
+60 OH Push Press
+Round 6
+5 OH Push Press
+25 Merkens
+45 BBSU
+60 Row
+
+90 yard run after each round
+
+a push press and/or squat in every parking spot at wildwood middle
+
+### Mary
+
+lots of it
+
+---
+
+## Kickball Minus Kickball
+
+### Q
+
+Pierce Morgan (STL-Meramec)
+
+### Warmup
+
+Willy Mayes Hayes
+Abe Vigodas
+5-1 Motivators
+
+### Thang
+
+Two Teams on a diamond, one on offense, one on defense.  Offense starts at Home plate with no coupons, defense is in the middle of the diamond with coupons. Coupons only for the defense. One inning is complete when both teams take turns on offense and defense.
+
+To advance a base, each team completes an exercise, then a travel to the next base. Score a run every time you travel back to home plate.  Different exercises are prescribed per inning:
+
+1st Inning
+Home - 5 burpees, jailbreak
+1st - 10 Merkins, jailbreak
+2nd - 10- LBC, jailbreak
+3rd - 10 Jump squats, jailbreak
+Rinse & Repeat until defense gets 3 outs.
+
+2nd Inning
+Home - 5 bonnie blairs, deion
+1st - 10 Carolina dry docks, deion
+2nd - 10- plank jacks, deion
+3rd - 10 Freddie Mercurys, deion
+Rinse & Repeat until defense gets 3 outs.
+
+3rd Inning
+Home - 5 HR Merkins, bear crawl
+1st - 5 no surrenders, bear crawl
+2nd - 10 monkey humpers, bear crawl
+3rd - 10 smurf jacks, bear crawl
+Rinse & Repeat until defense gets 3 outs.
+
+While offense does exercises, defense does a set of coupon exercises to record an out. Defense shouts for every out recorded.
+
+1st Inning:
+1 out = 25 Coupon Merkins, 20 OH Press, 30 coupon Squats. Complete set three times for three outs.
+
+2nd Inning:
+1 out = 25 Mountain climbers, 20 American Hammers, 10 Thrusters. Complete set three times for three outs.
+
+3rd Inning:
+1 out = 25 Coupon Press Flutter Kicks, 15 Coupon Merkins, 20 CPR. Complete set three times for three outs.
+
+Got through close to 3 innings...
+
+### Mary
+
+Flutter Kicks
+Ric Flair
+
+---
+
+## The Alarm is set
+
+### Q
+
+Bangkok
+
+### Warmup
+
+Circle run, inch worms into merkins, SSH.
+
+### Thang
+
+Leg day
+
+- 10 Thrusters
+- Farmer Carry – Left (½ distance)
+- 10 Lt. Dans
+- Farmer Carry – Right (½ distance)
+- 10 RDLs HW with coupon
+
+Repeat.
+
+Cindy
+
+- 5 Pull-ups
+- 10 Merkins
+- 15 Squats
+
+Repeat until time.
+
+The Finisher:
+
+- 20 Broad Jump Burpees
+- 40 Lunges with coupons
+- 80 Leg Lifts
+
+Total or until time.
+
+### Mary
+
+Crawlbear up the hill
+
+---
+
+## Worm's Traveling Circus
+
+### Q
+
+Worm
+
+### Warmup
+
+- 5-1 Motivators
+- Learning to Phelps
+
+### Thang
+
+Partner up and get after it:
+
+- 100 Merkins
+- 150 Big Boy Sit-ups
+- 200 Squats
+- 300 Curls (coupon)
+
+The travel was rifle carry your coupon to the first set of lights, mosey out to the second set and back to the first, then rifle carry home to the baseline. Shoulders found out quick that "mosey" doesn't mean "rest."
+
+Also dug a hole with a sledgehammer
+
+Also threw is some kraken burpees for good measure.
+
+### Mary
+
+PAX’s favorite song
+
+---
+
+## Low impact, working out
+
+### Q
+
+5 on 2
+
+### Warmup
+
+SSH
+5 burpees
+Running in place
+Merkins
+Willy Mayes hays
+Goofballs
+
+### Thang
+
+50 Cactus Jack squats IC
+10 squats IC
+X 3
+
+Jog around parking lot
+
+Coupon Good mornings in cadence (8-10ish)
+Overhead marches IC 8-10ish
+X6
+
+Coupon RDLs 8-10ish
+Single leg thruster hold (30s each side)
+X3
+
+Jog around parking lot
+
+Pickle pounders 15-20ish
+Pickle pointers 15-20ish
+X2
+
+Hindu squats 10-12ish
+Static lunge holds (20 sec each side)
+X2
+
+### Mary
+
+10 overhead coupon v-ups
+10 v-ups
+20 static toe touches
+25 BBSUs
+30 penguin tappers
+
+---
+
+## Where's the Tylenol?
+
+### Q
+
+Fish Fry
+
+### Warmup
+
+FF stretches
+
+### Thang
+
+Start at the bottom of the hill where the following exercises will be done.
+
+5 Thrusters
+10 Merkins
+15 Goblet squats
+20 bent over rows
+25 Calf Raise
+30 curls
+
+Set up will have lights going up the hill.  Always bear crawl to first light then run to the light.
+
+Once at the light perform 5 burpees
+
+Return back to start but once get to the 1st light reverse bear crawl
+
+Repeat but there are more lights going up the hill so keep going to the next light.
+
+Ended thang at 5:48
+
+### Mary
+
+BBS
+Hollow tuck
+Keys tappers
+Plank
+
+10-8
+
+---
+
+## The Epitome of Maturity
+
+### Q
+
+Sandtrap
+
+### Warmup
+
+1. SSH x20 IC
+2. Grass Grabbers x10 IC
+3. LBAC/Reverse/Seal/OH/Pretzel x10 IC
+
+### Thang
+
+Start at 10, travel, 5 burpees at light, mosey back; add one rep each round
+
+1. Curls
+2. OH Press
+3. Squat
+4. BO Row
+5. Chest Press
+6. BBSU
+7. Travel
+
+a. Duck Walk
+b. Deion
+c. Bear Crawl
+d. Lunge Walk
+
+### Mary
+
+1. Leg Raise x10 IC
+2. Freddie Mercury x10 IC
+
+---
+
+## Saturday Morning Extravaganza
+
+### Q
+
+D2
+
+### Warmup
+
+Old Football Lineman Pregame Warmups: from stance: get offs, high knees, buttkickers, skips, shuffle, karaoke, backwards jog, more get offs
+
+### Thang
+
+11’s
+Station 1 - Smurf Jacks
+Travel - PAX Choice
+Midpoint - 5 Mountain Climbers
+Station 2 - Carolina Dry Docks
+
+2 laps around East Parking Lot, single file.  7 minutes.
+
+---
+
+## Four Corners of Pain
+
+### Q
+
+Zero Turn-STL County Line
+
+### Warmup
+
+SSH
+Willie Mays
+Piano Tappers
+Grady Corn
+SSH
+
+### Thang
+
+Track run to each 4 corners:  partner
+Alt btw:
+Station 1:
+1-Rifle Hold
+2-20 OH Press swap
+1-Rifle Hold
+2-10 Lawn Rows each
+Station 2:
+1-Plank Hold
+2-20 HR Merkins
+1-low plank hold
+2-20 mike tysons
+Station 3:
+1-Chair Pose
+2-20 Copper squats
+1-Chair Pose
+2-10 side lunges each
+Station 4:
+1-Forklift Hold
+2-20 Curls
+1-Forklift Hold
+2-20 Tricep Extensions
+
+Do better:  not enough coupons
+
+### Mary
+
+Imperial Walkers
+Stretches
+
+---
+
+## The Mousetrap: ??
+
+### Q
+
+Drizzle
+
+### Warmup
+
+10-1 motivators, downward dog, tabletop, shoulder stretch
+
+### Thang
+
+5 blockees/sandees
+10 coupon/bag jacks
+15 upright rows
+20 curls
+25 overhead press
+30 bbsus
+35 swimmers
+40 American hammers ew
+45 merkins
+50 squats
+
+5 navy seal burpees
+10 thrusters
+15 Carolina drydocks
+20 overhead press
+25 Bulgarian squats hw
+30 curls
+35 bo rows
+40 lunges ew
+45 derkins
+50 LBCs
+
+Mosey
+
+5 kraken burpees
+10 yerkins
+15 thrusters
+20 lawnmowers hard way
+25 bbsus
+30 curls
+35 jungle bois
+40 mountain climbers hw
+45 merkins
+50 oblique crunches hard way
+
+Mosey
+
+---
+
+## Sustain and Consistency
+
+### Q
+
+Hanz n Franz(STL County Line)
+
+### Warmup
+
+5 to 1s
+PAX Picks
+.5 mile Indian run
+
+### Thang
+
+Sustain: 18 min AMRAP: on basket ball court... sand bag foward toss, lunge to bag, at bag 4 burppees with jumping jack at top, repeat until hit end of court...
+
+now sandbag clean behind you, crawl bear to it, 5 mike tyson push ups, repeat until you hit other end of court... keep repeating for time
+
+Stair way to heaven: 10 sandbag RDL, 10 rows, 10 halos, 10 OHP... repeat.. this was done in a circle.. had pax take turns counting each movement... 3 rounds
+
+### Mary
+
+PAX Choice
+
+---
+
+## Oktoberfest at the Stable
+
+### Q
+
+Goldschläger
+
+### Warmup
+
+SSH accelerators
+Goofballs
+Arm circles
+Pretzels
+OYO stretch while Q explains thang
+
+### Thang
+
+1. Wave Dora w/ Keg Carry 100 yds. One PAX carries full keg various carries (farmer, rifle, side carry, bear hug).  Others work.
+
+-250 burpees
+-350 jump squats
+-330 merkins
+
+2. ISO holds w/ Keg Clean and OH Lift.  One PAX runs 100 yards to keg.  Completes 5 clean and OH lift.   Other hold ISO positions.
+
+-Al Gore
+
+- Plank
+- side plank -L
+
+-side plank R
+
+- bear crawl hold
+
+-stein hold
+-calf hold
+
+- hallow hold
+
+-glute bridge
+-left leg glute bridge
+-right leg glute bridge
+
+- Merkin hold
+
+### Mary
+
+Flutter kicks
+Hello dollys
+LBC
+
+---
+
+## Squeeze Every Ounce of Juice out of that Pickle
+
+### Q
+
+Hamburglar
+
+### Warmup
+
+- SSHs
+- High Knees
+- Learning to FLY
+- Grass Grabbers
+- Goofballs
+
+### Thang
+
+Calisthenics Workout (24 minutes)
+EMOM x 24 (6 rounds of 4 stations)
+
+Minute 1
+·        15 Air Squats
+·        Max Jump Squats for the remainder of time
+
+Minute 2
+·        15 Merkins
+·        Max Mountain Climbers for the remainder of time
+
+Minute 3
+·        10 Bonnie Blairs (H/W)
+·        Hold an air squat if finished early
+
+Minute 4
+·        12 Burpees (Modification: Mountain Man Poopers or Flying Squirrels)
+·        Rest for remaining time
+
+Rinse & Repeat for 6 rounds
+
+Time remaining before Mary
+
+- 120 Air Squats combined as group
+- 15 Burpees IC
+
+### Mary
+
+Bring Sally UP High Low Plank Challenge
+
+---
+
+## It's A Trap!!
+
+### Q
+
+Zero Turn-STL County Line
+
+### Warmup
+
+SSH
+Monkey Humpers
+Willie Mays Haze
+Tin Man Zombie
+Grady Corns
+SSH
+
+### Thang
+
+Offense 8 min
+Lineman Drills:
+-Up Downs
+-Bear Brawls
+-lineman Shuffle
+-fit/walk, drive block
+
+Thang 2 Defense 8 min
+-seat roll
+-back pedal/sprint
+-get offs
+
+Coupon CIrcle
+5 Coupon front punch press at top of each minute then:
+-curl press
+-mike tyson push ups
+-lawn rows
+-cactus jump squats
+-depth charge squats
+-single leg TD R
+-single leg TD L
+
+### Mary
+
+5 to 1 Abdivators
+
+---
+
+## The Way - Variety is the Spice of Life
+
+### Q
+
+FlyBoy
+
+### Warmup
+
+14 Motivators
+Batwings 14 count, w/ add-ons: Moroccan Night Clubs, Pretzels, Raise the Roof, Cherry Pickers, and an attempt at Grady Corn (don’t Q it if you can’t do it)
+14 Abe Vigoda’s
+
+### Thang
+
+2x14 Tabata
+14 exercises, 45 seconds on, 15 seconds rest, 30 seconds between sets, 2 sets
+2 Pax at a time Rifle Carry to Steps and Back, Second Set 2 pax at a time Bear Crawl to the Steps and Back (2 travels each set)
+
+Elf on a Shelf (L/R)
+Goblin squats
+Plank Jacks
+Blockees
+LBC’s
+4-Count Merkins
+Curls
+Coupon Press
+Lawn Mowers L/R
+Lieutenant Dans
+Bonnie Blairs
+Burpees
+Monkey Humpers for the cameras
+Mountain Climbers
+
+### Mary
+
+Box Cutters – 14
+Rick Flair - 1
+
+---
+
+## Time!
+
+### Q
+
+JigglyPuff (StL County Line)
+
+### Thang
+
+work through rounds OyO and then go in reverse through them until time is called.
+
+Round 1: 330 reps (break them up as you wish) and 3 laps
+
+- 30 pull-ups
+- 75 squats
+- 75 merkins
+- 75 xfactors (ew)
+- 75 mountain climbers (hw)
+- Then 3 laps
+
+Round 2: same as round 1 but 220 reps (50 each except for 20 pull-ups) and then 2 laps
+
+Round 3: same as rounds 1&2 but 110 reps (25 reps each except 10 pull-ups) and then 1 lap.
+
+### Mary
+
+none
+
+---
+
+## Backblast
+
+### Q
+
+The Notebook
+
+### Warmup
+
+20 SSH
+Imperial Walkers
+Grass grabbers or piano tappers
+Arm circles
+
+### Thang
+
+Station 1 10 minutes - 85 Bears
+8 merkins
+5 Big boys
+8 Squats
+5 Burpees
+
+Station 2  10 minutes.
+10 merkins
+10 Squats
+Bear crawl down
+High knees back
+
+Station 3 10 minutes. 46 zone
+10 merkins
+10 big boy
+10 squats
+10 burpees
+6 thrusters
+
+Station 4.  46-10 Bears Super Bowl
+46 curls
+10 big boys
+
+---
+
+## The Pickle Jar
+
+### Q
+
+FlatTire
+
+### Warmup
+
+Side Straddle Hops
+Willie Mays Hayes
+Baby Arm Circles
+Seal/Overhead Claps
+Old Man Stretch
+
+### Thang
+
+Lined up at the base of the hill with Coupons. Exercises at the bottom started out x 5 with the count increasing by 5 each round until we reached x 20.
+
+Blockees
+Coupon Squats
+Curls
+
+Bear Crawl up the hill where we did Merkins and Big Boys x 5 with the count increasing by 5 each round until we got to 20.
+
+Ran over to the Pull Up Tree and did 3 pull ups each for two rounds while others planked.
+
+### Mary
+
+Flutter Kicks in cadence x 35
+2-Minute Plank
+
+---
+
+## 12 is a serious number
+
+### Q
+
+Porky
+
+### Warmup
+
+12 to 10 motivators
+Downward dog
+Worlds greatest stretch
+Pigeon
+Cobra
+Old man stretch
+
+### Thang
+
+Round 1
+12’s in the front parking lot
+Lt dans and merkins: rifle carry in between
+Each pax took turn carrying the body bag around the parking lot twice.
+
+We saw some dudes running and yelled at them to come over.  They yelled back to keep it going.  The seed has been planted there.
+
+Round 2
+6’s with curls and bend over rows
+Each pax carried body bag around parking lot once.
+
+### Mary
+
+12 BBSU, 12 flutter kicks, 12 BBSU
+
+---
+
+## MonRon at Village Green
+
+### Q
+
+Ratigan
+
+### Warmup
+
+Stretching
+
+### Thang
+
+Ran the pedestrian blacktop crossing the east bridge, then back crossing the west bridge heading toward 109. Half the PAX doubled back around the back roads, the other half touched the tunnel and made it back to the green before PAX could say "we're going until the clock runs out!" Some of us did a little over 3 miles some of us did a little under 4.
+
+### Mary
+
+Recovery lap
+
+---
+
+## Pathfinder
+
+### Q
+
+RoadRage
+
+### Warmup
+
+stretching  on your own. 5 min.
+
+### Thang
+
+Basketball ( outdoor).  Every time we would miss a shot 30 curls or a variation of.   690 curls today
+
+### Mary
+
+30 BBS, 30 LBC, 30 flutter kick(HW), and 30 sec plank.
+
+---
+
+## Stop This Train
+
+### Q
+
+Dowry
+
+### Warmup
+
+Side Straddle Hops
+Willy Mayes Hayes
+Grass Grabbers
+Learning to Phelps
+Batwings
+
+### Thang
+
+Run 100 yards and back
+20 Merkins
+20 Curls
+20 Dips
+20 Bent Over Rows
+20 Overhead Press
+Run 100 yards and back
+
+Tabata (45s/15s)
+Thrusters
+Bonnie Blairs
+Bobby Hurleys
+Goblet Squats
+Monkey Humpers
+
+Partner up
+Partner 1 - bearcrawl
+Partner 2 - 5 burpees, run to catch up and switch with partner
+Rinse and repeat for 100 yards
+
+On the way back
+Partner 1 - Broad Jump
+Partner 2 - 5 burpees, run to catch up and switch with partner
+Rinse and repeat for 100 yards
+
+EMOM - 5 Minutes
+4 Blockees
+6 Knee Tuck Jumps
+8 Smurf Jacks
+
+5th minute - 5, 7, 9 reps
+
+Rifle carry 25 yards
+10 Overhead Press
+Rifle carry 25 yards back
+
+Murder bunny 25 yards
+10 Taint Scrapers
+Resurrection bunny 25 yards back
+
+Bearcrawl 25 yards
+10 Carolina Dry Docks
+Crawlbear 25 yards back
+
+Lunge walk 25 yards
+10 Bonnie Blairs (Hard way)
+Backwards lunge walk
+
+---
+
+## TCH Miles & Site Seeing
+
+### Q
+
+SledDogg, Porky, Ratigan
+
+### Thang
+
+Ran 3+ miles departing Selvidge Middle School south on New Ballwin Rd. making pitstops at 4 landmarks:
+
+- New Ballwin park - jogged around lake, 20 BBSU (spotted good pavilion for inclement weather days)
+- Ferris park - lap around the back field (so much room for activities!)
+- Woerther Elementary - PAX led speed round of core exercises (WW3s, obliques L&R, LBCs)
+
+### Mary
+
+Ran (literally) out of time
+
+---
+
+## Arkham Bootcamp
+
+### Q
+
+Ringer
+
+### Warmup
+
+100 SSH, 15 minutes of Gorilla Cleans with other moves.
+
+### Thang
+
+Shuttle Runs and Farmer Carries
+
+### Mary
+
+Bag Pipe Victory Mosey
+
+---
+
+## Pickle Jar Bootcamp - FAFO
+
+### Q
+
+Hood Ornament
+
+### Warmup
+
+- SSHs
+- Abe Vigodas
+- Old man stretch
+- Downward dog
+- Runner's stretch
+
+### Thang
+
+Start with 1/2 mile run, then perform exercises, then back to run. Rinse/repeat until time.
+Exercises:
+
+- 5 blockees/sandees
+- 10 OH press
+- 15 coupon/sandbag squat
+- 20 curls
+
+Add five reps to each exercise each time through.
+
+### Mary
+
+(strongly influenced by a certain someone since we had 3 minutes until 6 AM).
+
+- Flutterkicks X 30 IC
+- LBCs X 30 OYO
+
+---
+
+## Aint no Party Like A Worm Party
+
+### Q
+
+Worm
+
+### Warmup
+
+- 5-1 Motivators
+- Learning to Phelps
+- Toe Touches into Yoga Stretches into pigeons into other random things
+
+### Thang
+
+The calm and quiet gloom of #ao_stable was lit up into a neon disco party of fun as some big bootie mix hit with not one BUT TWO BUMPBOXXES as the Pax paired up for a Kraken Dora.
+
+Partners worked through the list while the other man ran to the light and back:
+
+- 100 merkins
+- 150 big boy sit-ups
+- 200 squats
+- 300 curls
+
+Not one to be a basic B... we added a few things to keep it interesting:
+
+- Every 3 minutes the timer went off and all PAX dropped for 3 Kraken burpees
+- Q brought out a sledgehammer and tire to increase the pax testosterone and let out some aggression. One man would do 10 swings each side then tag the next man in from the PAX.
+
+### Mary
+
+A PAX special of "Bring Sally Up"
+
+---
+
+## Hot Potato
+
+### Q
+
+Sandtrap
+
+### Warmup
+
+1. 5 to 1 motivators
+2. Grass Grabber x10 IC
+3. LBAC/Reverse/Seal/OH/Pretzel x10 IC
+
+### Thang
+
+5 Thrusters/rifle/10 curls for a few minutes
+10 OH/Farmer/10 BO Row for a few minutes
+Burpee time bomb to finish (details in thread)
+
+---
+
+## Runnin’ Runnin’ and Runnin’ Runnin’
+
+### Q
+
+5 on 2
+
+### Warmup
+
+Side straddle hops
+Runners stretch
+Willy Mayes hays
+LBAC
+Learning to Phelps
+
+### Thang
+
+5 sandbag overhead toss
+1 lap
+10 sandbag overhead toss
+2 laps
+15 sandbag overhead
+3 laps
+20 sandbag overhead toss
+4 laps
+15 sandbag overhead toss
+3 laps
+10 sandbag overhead toss
+2 laps
+5 overhead toss
+1 lap
+
+= 4 miles (or more)
+
+### Mary
+
+30 monkey humpers
+30 BBSUs
+Planks, plank jacks, merkins, etc. until 6:00 AM
+
+---
+
+## Just some October fun
+
+### Q
+
+Matchbox
+
+### Warmup
+
+5-1 M, Batwings, WMH, Grassgrabbers, L2P
+
+### Thang
+
+Merkins 3 ways, 15 reps standard, 15 incline, 15 derkin, then walk 30yds, then jog 100, 20 supermans, then jailbreak 100, then walk 30…back to merkins but increase the reps by 5
+
+### Mary
+
+flutter kicks, penguin tappers, LBCs, stretches
+
+---
+
+## Fall Weather
+
+### Q
+
+Sandtrap
+
+### Warmup
+
+1. SSH x20 IC
+2. Grass Grabber x10 IC
+3. Willie Mayes Hayes x10 IC
+4. LBAC/Reverse/Seal/OH/Pretzels x10 IC
+
+### Thang
+
+Alternating Ladder to 10 (5 on burpee/4 blockee)
+
+1. Curls
+2. OH Press
+3. Squats
+4. Burpee
+5. BO Row
+6. Chest Press
+7. Blockee
+
+Lunge Walk out, duck walk back after round
+
+Round 2: Start at 10 until 7, then change to 30/30 (2x per exercise)
+
+---
+
+## The Stable
+
+### Q
+
+Fazoli
+
+### Warmup
+
+5-1 motivators
+Willy Mayes Hayes
+Grass grabbers
+Piano Tappers
+Arm stretches
+Quad stretch
+
+### Thang
+
+Ran thru greystone over to Tara neighborhood and back total mileage 2.5 - 2.6 miles
+
+### Mary
+
+20 dead bugs
+15 leg lifts
+30 Freddy mercuries
+
+---
+
+## 3-Year F3-iversary!
+
+### Q
+
+Emilio
+
+### Warmup
+
+Performed a series of calisthenics movements.
+
+### Thang
+
+Divide into groups, depending on how many show up, just need to make sure there are 5 teams.
+Station 1:  Yoke carry around track as timer. One him carries yoke while others have a coupon farmer carry while switching off turns on the yoke until return to starting position.
+Station 2:
+
+- Lawn Mowers x20 HW
+- Bent Over Rows x20
+- Freddie Mercuries till time
+
+Station 3:
+
+- Merkins x25
+- Dips x20
+- SSH’s till time
+
+Station 4:
+
+- Coupon Squats x30
+- Single Leg RDLs x 10 HW
+- Plank till time
+
+Station 5:
+
+- CPRs x20
+- Curls x20
+- Reverse Lunge till time
+
+### Mary
+
+At swing set did 10 hanging knees and 10 pickle merkins
+
+---
+
+## Test Your Strength
+
+### Q
+
+Rogerroger
+
+### Warmup
+
+- 5-1 Motivators
+- Abe Vegotas
+- Willy Mays Hays
+- Old Man Stretch
+
+### Thang
+
+- 2 Minute Hand Release Merkins
+- 2 Minute Big Boy Situps
+- Run for a Time
+
+### Mary
+
+- Plank till failure
+
+---
+
+## Schools Out.
+
+### Q
+
+Bucky, Porky
+
+### Warmup
+
+Trot to the track
+Stretch OYO while BD explained
+
+### Thang
+
+4 cones/lights set up around the track. Jailbreak to each light. Perform exercise Jailbreak to the next light. Rinse and repeat.
+Cone 1
+10 Derkins
+10 Dips
+10 Step Ups (ew)
+10 Shoulder taps
+10 cactus Jacks
+10 Bulgarian Split squats
+20 SSH
+10 Derkins
+2 Stair Sprints
+20 dips
+10 toe taps
+10 Knee Tucks
+Cone 2
+10 Jump Squats
+10 smurf jacks
+5 burpees
+10 Bonnie Blairs
+10 Mike Tyson Merkins
+10 Diamond Merkins
+5 Jillian Michaels
+10 Carolina Dry Docks
+10 SSH
+20 Imperial Walkers
+5 Tuck Jumps
+20 Mountain Climbers
+Cone 3
+10 Squats
+10 Sumo Squats
+10 Monkey Humpers
+10 Squat Jumps
+5 burpees
+10 Reverse Lunges
+10 Gorilla Humpers
+10 Big Boy Sit ups
+20 LBCs
+20 flutter kicks
+10 V-ups
+10 heals to heaven
+Cone 4
+10 OH press
+10 High Rows
+20 curls
+10 Taintscrappers
+10 Bent Rows
+10 lawn mowers
+5 blockees
+5 CPRs
+10 Skullcrushers
+10 Halos
+5 Thrusters
+10 WW3 Sit ups.
+
+### Mary
+
+Return to the flag.
+
+---
+
+## Iron pax remix 1
+
+### Q
+
+Criss-cross
+
+### Warmup
+
+Movements
+
+### Thang
+
+Remixing the exercises and setups of ironies. Getting practice for Diamond dawn later this month.
+
+140 yard cone setup
+
+Round 1: alternate travels
+Murder Bunnies → Rifle Carry → Farmer Carry → Repeat
+
+Round 2:
+5 Blockees
+11 Taint Scrapers
+26 Curls
+
+Round 3:
+12 Hand-Release Merkins
+24 Thrusters
+36 Bonnie Blairs
+48 Overhead Tricep Extensions
+60-Yard Bear Crawl
+72 Knee-to-Blocks or Sit-Ups
+
+---
+
+## Balls of steel part 10: Death by Iron Pax
+
+### Q
+
+5 on 2
+
+### Warmup
+
+Various stretches
+
+### Thang
+
+All IPAX workouts weeks 1-4 in the order of
+1, 2, 4, 3
+
+### Mary
+
+none
+
+---
+
+## The Way
+
+### Q
+
+Chief
+
+### Warmup
+
+- 30 sec — SSH
+- 30 sec — Arm circles
+- 30 sec — Mountain climbers
+- 30 sec — Air squats
+
+### Thang
+
+40 seconds work / 20 seconds rest. Use one coupon/block per PAX when indicated.
+3:00–8:00 — CHEST
+
+- 40 sec — Merkins
+- 40 sec — Coupon chest press
+- 40 sec — Wide-grip merkins
+- 40 sec — Coupon chest press
+- 40 sec — Merkins
+- 20 sec rest between exercises
+
+8:00–13:00 — SHOULDERS
+
+- 40 sec — Coupon overhead press
+- 40 sec — Pike push-ups
+- 40 sec — Coupon front raises
+- 40 sec — Plank shoulder taps
+- 40 sec — Coupon overhead press
+- 20 sec rest between exercises
+
+13:00–18:00 — TRICEPS
+
+- 40 sec — Diamond merkins
+- 40 sec — Coupon skull crushers
+- 40 sec — Bench/coupon dips
+- 40 sec — Close-grip merkins
+- 40 sec — Coupon skull crushers
+- 20 sec rest between exercises
+
+18:00–23:00 — LEGS
+
+- 40 sec — Coupon goblet squats
+- 40 sec — Reverse lunges, alternating
+- 40 sec — Coupon thrusters
+- 40 sec — Jump squats
+- 40 sec — Coupon goblet squats
+- 20 sec rest between exercises
+
+23:00–28:00 — BACK
+
+- 40 sec — Coupon bent-over rows
+- 40 sec — Renegade rows
+- 40 sec — Coupon high pulls
+- 40 sec — Superman
+- 40 sec — Coupon bent-over rows
+- 20 sec rest between exercises
+
+28:00–33:00 — BICEPS
+
+- 40 sec — Coupon curls
+- 40 sec — Hammer curls
+- 40 sec — 21s: 7 bottom-half, 7 top-half, 7 full curls
+- 40 sec — Alternating coupon curls
+- 40 sec — Coupon curls — max reps
+- 20 sec rest between exercises
+- Finish with a 10-second hold at 90° on the final
+
+### Mary
+
+- 30 sec — Burpees
+- 30 sec — Mountain climbers
+- 30 sec — Merkins
+- 30 sec — Air squats
+- 30 sec — Plank hold
+- 30 sec — Recover / circle up
+
+---
+
+## Emergency - Chipper 2.0 BD @ Green pines elementary
+
+### Q
+
+Porky
+
+### Thang
+
+Introducing the Chipper!  Who doesn't like a good IronPax variant.
+Work for 35 minutes.
+Every five minutes, pay the Toll (The 5-Minute Penalty)
+When the clock hits the 5-minute marks, execute:
+20 Murder Bunnies:  10 reps out, 10 reps back.
+The Chipper (The Main Work)
+Once The Toll is paid, pick up exactly where you left off on this list:
+100 Coupon Thrusters
+100 Burpee Coupon Jump-Overs
+100 Hand-Release Merkins
+100 Bonnie Blairs:  Easy way.  Or hard way if you don't particularly like these HIMS ;)
+100 Coupon Swings
+If anyone actually clears all 500 reps before the 35 minutes expire, they immediately start back at the top with the Thrusters - or pickup the 6.
+
+Finished with some playground time.
+
+---
+
+## Intense, slow motion, deep movements - Balls of Flesh Part 1
+
+### Q
+
+5 on 2
+
+### Warmup
+
+SSH
+Burpees
+Willy Mayes hays
+Merkins
+Running in place
+Run up the hill and back
+
+### Thang
+
+90-90s
+Hip thrusters
+Deep runner’s stretch
+Downward dog
+Pigeon stretch
+
+Deep, slow squats IC
+Shoulder backward mobility movement
+Tri stretches
+Touch toes/grab calves pull
+Elephant walks
+Splits training 2 minute holds each way (middle, forward and other way)
+
+Coupon RDLs IC
+Coupon Jefferson curl (two coupons, rotate)
+Coupon arm extension (laying flat, hold arms above head in coupon holes with slight tension)
+
+Partner neck strengthening:
+One partner holds head while other pushes each side
+
+Neck rolls 10 each way
+Neck up and down
+Neck left and right.
+
+Deep squats
+Runners pose (deep hip stretch)
+Splits again (only middle)
+Downward dog
+
+### Mary
+
+2 minute plank hold
+
+---
+
+## Black ops - selvidge middle - likely broga under pavilion
+
+### Q
+
+Porky
+
+### Warmup
+
+mosey around the track x 2
+
+### Thang
+
+yoga stretches, lap around track, yoga stretches, lap around track, 2 min amrap hand release merkins, lap, 2 min amrap bbsu
+
+---
+
+## Core, Coupons and More
+
+### Q
+
+Forrest
+
+### Warmup
+
+5-1 Motivators
+Downward Dog
+Old man stretch
+Arm circles
+Willie Mayes Hayes
+
+### Thang
+
+Station 1 -  CORE
+
+- 20 Big boys
+- 20 Flutters
+- 20 American Hammers
+- 20 taint scrapers
+
+Repeat
+
+Rifle Carry to station 2
+
+Station  2 — COUPONS
+
+- 20 Goblet Squats
+- 20 Coupon stepovers
+- 20 Curls
+
+Rifle carry to station 3
+
+Station  3 — MOBILITY
+
+- World’s Greatest Stretch — R/L
+- Deep Squat Hold — 30 sec
+- 90/90 Hip Switches — 10
+- Pigeon Stretch — 30 sec each side
+- Shoulder stretch
+- another stretch
+- And one other stretch
+
+Rifle carry to station 2
+
+Station 2 - 10 reps speed round
+
+Rifle carry to station 1
+
+Station 1 - 10 reps speed round
+
+2 min wall sit
+
+### Mary
+
+Some Broga
+
+---
+
+## Backwards day
+
+### Q
+
+Goldschläger
+
+### Thang
+
+4PAX exercise at stations while trigger man travels.  Rotate when trigger man returns.
+RD1 (Completed 3 Rounds)
+
+- Station 1: Reverse Lunge
+- Station 2: Merkins
+- Station 3: Curls
+- Station 4: Chest Press
+- Travel (Trigger): DEONs down & back (around circle)
+
+RD2 (Completed 2 Rounds)
+
+- Station 1: Reverse Bag Toss
+- Station 2: Cactus Jack
+- Station 3: Slam Ball
+- Station 4: BBSU
+- Travel (Trigger): Reverse Bear Crawl - DEON back
+
+RD3 (Completed 1 Round)
+
+- Station 1: Reverse Crunches
+- Station 2: Thrusters
+- Station 3: Blockees
+- Station 4: Bobby Hurley
+- Travel (Trigger): Reverse Murder Bunny - DEON back
+
+RD4 (Completed 1 Round)
+
+- Station 1: Reverse Curls
+- Station 2: Bent Over Rows
+- Station 3: Weighted Squats
+- Station 4: Blockees
+- Travel (Trigger): Reverse Walking Lunges - DEON back
+
+Ended with credo,mission statement, and disclaimer
+
+### Mary
+
+flutterkicks, LBCs, V ups, plank while we go through Thang
+
+---
+
+## Grit iron grit
+
+### Q
+
+Wet N Wild, Bobbit
+
+### Warmup
+
+Took a lap around the school stopping to do arm circles, Willy Mayes Hayes, old man stretch
+
+### Thang
+
+Partnered up and did ladder exercises
+One partner does exercises with sandbag at home base
+The other partner runs 10 yards, does exercise at cone of 10 reps
+Jogs back to home base and then goes back to cone to grab sandbag
+Increase by 10 yards each time until we get to 50 yards
+Then go back down the ladder to the 10 yard start
+Exercise at cones were sandees, burpees, Jillian Michaels, sandees and Jillian Michaels and sandees
+Exercises at base were sandees, chest press, air squats, merkins and bent over rows
+
+After completing the ladder we got into two groups and did an Indian run up to the road and back to circle
+
+### Mary
+
+Penguin tappers:25 HW
+Big boys- 15
+Monkey humpers: 25 in cadence
+Some rolled down the hill
+
+---
+
+## The Stable
+
+### Q
+
+The Notebook
+
+### Warmup
+
+5 to 1 motivators
+Learning to Phelps
+Arm circles
+Grass Grabber
+
+### Thang
+
+29 Pushups
+29 Squats
+29 kettle ball swings
+15 rows
+Farmer carry down. Rifle back
+29 count planks
+29 mountain climbers
+10 burpees
+3 rounds
+
+### Mary
+
+29 flutter kicks
+29 LBCs
+10 WW1 sit-ups
+
+---
+
+## Mini IronPax week 2
+
+### Q
+
+Rollerblade
+
+### Warmup
+
+Run around upper lake let pax know about workout
+Willie may hays IC
+Imperial walkers IC
+Old man stretch on Q
+
+### Thang
+
+Mini apron Pax week 2
+For time 35 minutes
+Run 70 yards
+6 lunges HW (3 front 3 back)
+Dion to middle cone then remove pack
+Rifle carry to start line
+6 merkins put pack on bear crawl to middle cone 20 yards
+Take pack off 6 flutter kicks while holding pack over head put pack on
+Crawl bear to start
+3 burpees
+Add 6 reps to each round until 24 reps then count down removing 6 reps
+Pick up 6
+
+No Mary
+
+---
+
+## Boomerang
+
+### Q
+
+BrownOut
+
+### Warmup
+
+- SSH x20 IC
+- Good Mornings x10 IC
+- Grass Grabbers x10 IC
+- Arm Circles x10 F/B IC
+- Mosey 1 lap
+
+### Thang
+
+- Midfield: 15 Thrusters -> Carry to Sideline 1
+- Sideline 1: 15 Merkins -> Deion  to Mid
+- Midfield: 15 Curls -> Carry to Sideline 2
+- Sideline 2: 15 Big Boys -> Deion to Mid
+
+Rinse and Repeat 3/4 times
+
+PERIMETER Work
+
+- 2 Laps, stop at every corner (8 total stops)
+- At corner: 5 Burpees OYO + 1-Min Hold
+- Hold Order: Al Gore, Plank, 6-Inch Heels, Carolina Dry Dock
+
+FINISHER
+
+- 5 Jump Squats / 5 Hand-Release Merkins (x3)
+
+### Mary
+
+- Flutters x20 IC
+- Hammers x20 IC
+- Box Cutters x15 IC
+
+---
+
+## Selvidge Middle - A Non-Ironpax BD
+
+### Q
+
+SledDogg
+
+### Warmup
+
+downward dog, cobra, inch worm, old man, mountain, LBAC, learning to Phelps.
+
+Jog around north side of school, through the Porky hole, and around the western loop of the track until we reached the cement square.
+
+### Thang
+
+- 10 Merkins
+- 20 BBSU
+- 30 air squats
+- 40 mountain climbers (rd. 3 Supermans)
+- 50 LBCs (rd 2 + 3 - American hammers)
+
+PAX then traveled a lap around the track doing different travel (jailbreak, jog, bear crawl, Bernie) - 3 laps total
+
+Jogged back around north side through the Porky hole for a second time, and returned to the flag.
+
+### Mary
+
+Flutter kicks IC
+
+---
+
+## The Anti IPax @ Wildwood Town Center
+
+### Q
+
+Slippin' Jimmy
+
+### Thang
+
+3.5 mile run around the trails of Wildwood.
+
+---
+
 ## Merry Christmas
 
 ### Q
