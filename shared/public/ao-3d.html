@@ -39,6 +39,7 @@
   #spots b { grid-row:span 2; width:28px; height:28px; border-radius:50%; background:var(--red); color:#fff; display:grid; place-items:center; font-size:14px; }
   #spots small { font-weight:400; font-size:14px; color:var(--blue); }
   #load { position:fixed; inset:0; display:grid; place-items:center; text-align:center; padding:24px; background:var(--navy); z-index:9; font-size:18px; }
+  #load p { margin:0 auto 14px; max-width:34em; }
   #load a { color:var(--blue); }
   [hidden] { display:none !important; }
   @media (max-width:700px) {
@@ -75,7 +76,7 @@
   <button type="button" data-go="back" aria-label="Walk backward" style="grid-column:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
   <button type="button" id="run" aria-pressed="false">Run</button>
 </div>
-<div id="load" role="status">Loading the 3D view&hellip;</div>
+<div id="load"><div><p id="msg" role="status">Loading the 3D view&hellip;</p><p id="leave" hidden><a href="index.html">Back to the site</a></p></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <noscript><style>#load{display:none}</style><p style="position:fixed;inset:0;display:grid;place-items:center">The 3D view needs JavaScript.</p></noscript>
 <script src="js/ao-3d.js?v=00000000"></script>
