@@ -3,6 +3,7 @@
 // Put <AoMapModal /> once on the page, then use links like
 //   <a class="ao-explore" href="images/ao-maps/arkham.webp" data-ao-map="Arkham">Explore AO</a>
 // anywhere, including Leaflet pop-ups. Without JavaScript the link simply opens the image.
+// "Explore in 3D" opens ao-3d.html for the AO whose map image is named the same (arkham.webp -> data/ao-3d/arkham.json).
 ---
 <dialog id="ao-map-modal" aria-labelledby="ao-map-title">
   <div class="ao-map-bar">
@@ -10,6 +11,7 @@
     <button type="button" id="ao-map-zoom" aria-pressed="false">Zoom in</button>
     <button type="button" id="ao-map-close" aria-label="Close map">&times;</button>
   </div>
+  <a id="ao-map-3d" href="ao-3d.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></svg>Explore in 3D</a>
   <div class="ao-map-scroll" tabindex="0"><img id="ao-map-img" alt="" width="1530" height="1980"></div>
 </dialog>
 <style is:global>
@@ -22,6 +24,10 @@
   .ao-map-bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; background: var(--dark); color: var(--light); }
   .ao-map-bar h2 { flex: 1; min-width: 0; font-size: 1.15rem; }
   .ao-map-bar button { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--accent-light); background: transparent; color: var(--light); font-weight: 700; font-size: .875rem; }
+  #ao-map-3d { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 8px 16px; background: var(--accent-light); color: var(--dark); font-weight: 700; text-decoration: none; }
+  #ao-map-3d[hidden] { display: none; }
+  #ao-map-3d:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #ao-map-3d svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
   #ao-map-close { font-size: 1.6rem; line-height: 1; padding: 0; }
   .ao-map-scroll { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
   .ao-map-scroll img { display: block; max-width: none; width: 100%; height: auto; cursor: zoom-in; }
@@ -55,6 +61,10 @@
       document.getElementById('ao-map-title').textContent = name;
       img.alt = `Illustrated map of the ${name} AO with its key features numbered`;
       img.src = a.getAttribute('href');
+      const slug = (a.getAttribute('href').match(/([\w-]+)\.webp/) || [])[1], walk = document.getElementById('ao-map-3d');
+      walk.hidden = !slug;
+      walk.href = `ao-3d.html?ao=${slug}`;
+      walk.setAttribute('aria-label', `Explore ${name} in 3D`);
       dlg.showModal();
       document.body.classList.add('ao-map-open');
       zoom(false);
