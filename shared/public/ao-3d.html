@@ -46,6 +46,7 @@
     #map { width:104px; bottom:24px; } #info { bottom:150px; padding:10px 14px; font-size:15px; } #help { bottom:252px; }
     #tools { gap:6px; } button, .btn { padding:0 10px; font-size:14px; } #title { top:64px; } #spots { max-height:calc(100% - 240px); }
   }
+  @media (min-width:701px) and (max-width:1020px) { #info { left:206px; transform:none; width:calc(100% - 402px); } }
   @media (max-height:480px) { #info { bottom:12px; width:min(330px,40%); } #map { width:96px; } #pad { bottom:12px; } #help { bottom:12px; left:206px; } body:has(#help:not([hidden])) #info { display:none; } #title p { display:none; } }
 </style>
 </head>
