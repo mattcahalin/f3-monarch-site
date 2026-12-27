@@ -2,15 +2,16 @@
 // Units are metres, x east, z south, y up.
 (async () => {
   const $ = (id) => document.getElementById(id);
-  const fail = (m) => { $('load').hidden = false; $('load').textContent = m; };
+  const fail = (m) => { $('load').hidden = false; $('msg').textContent = m; $('leave').hidden = false; };
   const ao = (new URLSearchParams(location.search).get('ao') || '').replace(/[^a-z-]/g, '');
   $('back').onclick = (e) => { if (document.referrer.startsWith(location.origin + '/') && history.length > 1) { e.preventDefault(); history.back(); } };
   if (!window.THREE) return fail("The 3D view couldn't load. Check your connection and reload the page.");
   const T = THREE, touch = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let rend, D;
-  try { rend = new T.WebGLRenderer({ canvas: $('c'), antialias: true }); } catch { return fail("This device can't show the 3D view."); }
+  try { rend = new T.WebGLRenderer({ canvas: $('c'), antialias: true }); } catch { return fail("Your browser has 3D graphics turned off right now. Close every browser window, open it again and come back. If that doesn't help, turn on graphics acceleration in your browser's settings, or try another browser."); }
+  $('c').addEventListener('webglcontextlost', (e) => { e.preventDefault(); fail('The 3D view stopped. Reload the page to start it again.'); });
   try { const r = await fetch(`data/ao-3d/${ao}.json`, { cache: 'no-cache' }); if (!r.ok) throw 0; D = await r.json(); } catch { return fail("The map data couldn't load. Reload the page to try again."); }
-  document.title = `Walk ${D.name} in 3D`; $('name').textContent = D.name; $('load').textContent = `Building ${D.name}…`; $('c').setAttribute('aria-label', `3D view of ${D.name}. Use the walk and turn buttons to move, or pick a place from Spots.`);
+  document.title = `Walk ${D.name} in 3D`; $('name').textContent = D.name; $('msg').textContent = `Building ${D.name}…`; $('c').setAttribute('aria-label', `3D view of ${D.name}. Use the walk and turn buttons to move, or pick a place from Spots.`);
   await new Promise((r) => setTimeout(r, 30));
 
   rend.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.6 : 2));
