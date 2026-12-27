@@ -6,6 +6,7 @@
 // Reads dist/spirit, writes dist/spirit-prototype. The real site is not changed. Differences:
 //   - a "Prototype" banner on every page
 //   - the region map uses a saved map image (spirit-region-map.jpg, from OpenStreetMap)
+//   - iPhone and Outlook calendar links show a note (the host blocks downloads)
 //   - "How Far Is Your Next AO?" takes zip codes (spirit-zips.json) and gives straight-line
 //     drive-time estimates; "Use My Location" is hidden (the host blocks location)
 import fs from 'node:fs';
@@ -30,10 +31,27 @@ const BOUNDS = [[38.58253, -90.65918], [38.78835, -90.39551]];
 const ZIPS = JSON.parse(fs.readFileSync(path.join(here, 'spirit-zips.json'), 'utf8'));
 
 const banner = `<div style="background:#f2f2f2; color:#1c1c1c; border-bottom:1px solid #c9c9c9; font:600 13px/1.4 Inter, system-ui, sans-serif; text-align:center; padding:8px 12px;">
-  Prototype for F3 Spirit of St. Louis leadership review &mdash; not the live site. Photos are placeholders, the map finder takes zip codes, and the contact form doesn't send.
+  Prototype for F3 Spirit of St. Louis leadership review &mdash; not the live site. Photos are placeholders, address lookups take zip codes only, only Google Calendar buttons work, and the contact form doesn't send.
 </div>`;
 
-const search = '<meta name="claude:search" content="A clickable prototype of the F3 Spirit of St. Louis region website: free men\'s workouts in west St. Louis County. Browse the AO schedule and map, check how far each AO is from a zip code, and look through the photo gallery, PAX library and Slack guide. Black, white and gray design with a rotating hero carousel.">';
+// The artifact host blocks downloads and calendar subscriptions, so those links say so.
+const calendarNote = `<div id="proto-note" role="status" hidden style="position:fixed; left:16px; right:16px; bottom:16px; z-index:9999; max-width:460px; margin:0 auto; background:#f2f2f2; color:#1c1c1c; border:2px solid #1c1c1c; border-radius:8px; padding:14px 16px; font:600 15px/1.4 Inter, system-ui, sans-serif;">Prototype: this calendar button will work on the live site. Google Calendar works here.</div>
+<script>
+  (() => {
+    let timer;
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href*=".ics"]');
+      if (!a) return;
+      e.preventDefault();
+      const note = document.getElementById('proto-note');
+      const box = document.querySelector('dialog[open]') || document.body;
+      box.appendChild(note); note.hidden = false;
+      clearTimeout(timer); timer = setTimeout(() => { note.hidden = true; }, 6000);
+    }, true);
+  })();
+</script>`;
+
+const search = '<meta name="claude:search" content="A clickable prototype of the F3 Spirit of St. Louis region website: free men\'s workouts in west St. Louis County. Browse the AO schedule, maps, events, first-timer guide, Yeti Challenge leaderboard, workout numbers and a daily beatdown, and find the closest workout to a zip code. Black, white and gray design with a rotating hero carousel.">';
 
 function patch(html, from, to, file) {
   if (!html.includes(from)) throw new Error(`${file}: expected text not found: ${from.slice(0, 60)}`);
@@ -46,6 +64,7 @@ for (const file of fs.readdirSync(out).filter((f) => f.endsWith('.html'))) {
   html = html.replaceAll('"/_astro/', '"assets/');
   if (/(?:href|src)="\/(?!\/)/.test(html)) throw new Error(`${file}: root-relative link left; it would break on the artifact host`);
   html = html.replace(/(<body[^>]*>)/, `$1\n${banner}`);
+  html = html.replace(/<\/body>/, () => `${calendarNote}\n</body>`);
   html = html.replace(/(<\/title>)/, `$1\n${search}`);
   html = html.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex, nofollow">');
 
@@ -86,4 +105,7 @@ fs.writeFileSync(lookup, patch(fs.readFileSync(lookup, 'utf8').replace(/\r\n/g, 
     return z ? { coords: z.c, label: m[1] + ' (' + z.n + ')' } : null;
   }
   return { geocode: zipOnly, driveTable: () => Promise.reject(new Error('prototype')), estimate };`, 'js/drive-times.js'));
+// Calendar files can't be opened on the artifact host (see calendarNote)
+fs.rmSync(path.join(out, 'calendar'), { recursive: true, force: true });
+fs.rmSync(path.join(out, 'robots.txt'), { force: true });
 console.log('Prototype written to', path.relative(root, out));
