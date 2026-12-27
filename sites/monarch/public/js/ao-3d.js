@@ -172,6 +172,22 @@
     for (const L of sets.values()) { if (L.length < 2) continue; const P = [], N = [], U = []; for (const o of L) { let q = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); q.applyMatrix4(o.matrixWorld); const n = q.attributes.position.count; P.push(q.attributes.position.array); N.push(q.attributes.normal.array); U.push(q.attributes.uv ? q.attributes.uv.array : new Float32Array(n * 2)); o.parent.remove(o); }
       const join = (A) => { const r = new Float32Array(A.reduce((n, a) => n + a.length, 0)); let i = 0; for (const a of A) { r.set(a, i); i += a.length; } return r; }, geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(join(P), 3)); geo.setAttribute('normal', new T.BufferAttribute(join(N), 3)); geo.setAttribute('uv', new T.BufferAttribute(join(U), 2)); add(geo, L[0].material).castShadow = L[0].castShadow; } }
 
+  // ---- Someone waiting at centre court. Kept here, not in the map data, so a new export doesn't drop him. Add voice: 'audio/....mp3' to have him speak.
+  const guest = { 'the-stable': { at: [-37.5, -44.7], img: 'images/ao-3d/goldschlager.webp', name: 'Goldschlager', say: ['Hello, I’m Goldschlager.', 'Go fuck yourself.'] } }[ao];
+  if (guest) {
+    const [x, z] = guest.at, o = group(x, z), low = .85, tall = 1.15; add(box(.95, low, .5), mat(0x20262d), 0, low / 2, 0, 0, o); add(box(1.05, .05, .6), mat(0xd4a63a, { shininess: 60 }), 0, low, 0, 0, o);
+    guest.o = o; guest.m = new T.MeshBasicMaterial({ transparent: true, alphaTest: .35, side: T.DoubleSide });
+    new T.TextureLoader().load(guest.img, (t) => { t.anisotropy = rend.capabilities.getMaxAnisotropy(); guest.m.map = t; guest.m.needsUpdate = true; const q = new T.Mesh(new T.PlaneGeometry(tall * t.image.width / t.image.height, tall), guest.m); q.position.set(0, low + .02 + tall / 2, 0); o.add(q); });
+    guest.bubble = sprite(720, 300, (c) => { c.fillStyle = '#fff'; c.strokeStyle = '#0d1b2a'; c.lineWidth = 8; c.lineJoin = 'round'; c.beginPath(); c.moveTo(6, 6); c.lineTo(714, 6); c.lineTo(714, 230); c.lineTo(400, 230); c.lineTo(360, 292); c.lineTo(320, 230); c.lineTo(6, 230); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#0d1b2a'; c.textAlign = 'center'; c.font = '700 48px Inter,sans-serif'; c.fillText(guest.say[0], 360, 98); c.font = '700 60px Inter,sans-serif'; c.fillText(guest.say[1], 360, 184); });
+    guest.bubble.center.set(.5, 0); guest.bubble.renderOrder = 7; guest.bubble.visible = false; if (guest.voice) { guest.audio = new Audio(guest.voice); guest.audio.preload = 'auto'; }
+  }
+  const meet = (k) => {
+    const [x, z] = guest.at, d = Math.hypot(x - me.x, z - me.z), hi = !fly && d < (guest.on ? 7.5 : 6); guest.o.rotation.y = Math.atan2(me.x - x, me.z - z);
+    if (hi !== !!guest.on) { guest.on = hi; guest.bubble.visible = hi; if (guest.audio) { if (hi) { guest.audio.currentTime = 0; guest.audio.play().catch(() => {}); } else guest.audio.pause(); } }
+    if (hi) { const w = Math.min(340, innerWidth * .82) * k * Math.max(d, 1); guest.bubble.position.set(x, guest.o.position.y + 2.08, z); guest.bubble.scale.set(w, w * 300 / 720, 1); }
+    return hi;
+  };
+
   // ---- Light and sky
   const hemi = new T.HemisphereLight(), sun = new T.DirectionalLight(); scene.add(hemi, sun, sun.target); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0006; sun.shadow.normalBias = .25;
   Object.assign(sun.shadow.camera, { left: -190, right: 190, top: 200, bottom: -200, near: 1, far: 700 });
@@ -184,7 +200,7 @@
     sky.material.uniforms.a.value.set(low); sky.material.uniforms.b.value.set(night ? 0x0a1428 : 0x4f8fc9); F.color.set(night ? 0x24374f : 0xc9dfee); F.near = night ? 25 : 90; F.far = night ? 300 : 460;
     hemi.color.set(night ? 0x7f9dcb : 0xdcecff); hemi.groundColor.set(night ? 0x2a3444 : 0x6f6a4c); hemi.intensity = night ? .62 : .62;
     sun.color.set(night ? 0x9db8e8 : 0xfff0d2); sun.intensity = night ? .22 : .85; sun.position.set(night ? -120 : 170, 210, night ? -80 : 110);
-    lamp.intensity = night ? 1.35 : 0; stars.visible = night; for (const m of [walls.brick, walls.plain, glowM]) m.emissiveIntensity = night ? 1 : 0; water.color.set(night ? 0x2c4766 : 0x3f6f8c); rend.shadowMap.needsUpdate = true;
+    lamp.intensity = night ? 1.35 : 0; stars.visible = night; if (guest) guest.m.color.set(night ? 0xc4cad6 : 0xffffff); for (const m of [walls.brick, walls.plain, glowM]) m.emissiveIntensity = night ? 1 : 0; water.color.set(night ? 0x2c4766 : 0x3f6f8c); rend.shadowMap.needsUpdate = true;
     $('time').textContent = night ? 'Show daylight' : 'Show the gloom';
   };
 
@@ -192,7 +208,7 @@
   const [[wx0, wz0], [wx1, wz1]] = D.walk, me = { x: 0, z: 0, yaw: 0, pitch: 0, y: 0 }, hold = {}; let fly = null, picked = null;
   const face = (from, to) => Math.atan2(from[0] - to[0], from[1] - to[1]);
   const solids = D.solids.map((P) => ({ P, x0: Math.min(...P.map((p) => p[0])) - .5, x1: Math.max(...P.map((p) => p[0])) + .5, z0: Math.min(...P.map((p) => p[1])) - .5, z1: Math.max(...P.map((p) => p[1])) + .5 }));
-  const blocked = (x, z) => x < wx0 || x > wx1 || z < wz0 || z > wz1 || onDeck(x, z) === null && solids.some(({ P, x0, x1, z0, z1 }) => { if (x < x0 || x > x1 || z < z0 || z > z1) return false; for (const [a, b] of [[0, 0], [.5, 0], [-.5, 0], [0, .5], [0, -.5]]) if (inside(x + a, z + b, P)) return true; });
+  const blocked = (x, z) => guest && Math.hypot(x - guest.at[0], z - guest.at[1]) < 1.3 || x < wx0 || x > wx1 || z < wz0 || z > wz1 || onDeck(x, z) === null && solids.some(({ P, x0, x1, z0, z1 }) => { if (x < x0 || x > x1 || z < z0 || z > z1) return false; for (const [a, b] of [[0, 0], [.5, 0], [-.5, 0], [0, .5], [0, -.5]]) if (inside(x + a, z + b, P)) return true; });
   const place = (p, look, tilt = -.04) => { me.x = p[0]; me.z = p[1]; me.y = footing(...p); me.yaw = face(p, look); me.pitch = tilt; };
   const go = (s) => {
     picked = s; const yaw = face(s.from, s.look); if (calm) return place(s.from, s.look, s.tilt);
@@ -245,7 +261,7 @@
       const y = s.y + Math.max(3.2, 2.6 + d * .035); s.disc.position.set(s.p[0], y, s.p[1]); s.disc.scale.setScalar(Math.max(.5, 30 * px)); s.disc.material.opacity = d < 3 ? 0 : 1;
       s.plate.visible = d < 75 && d > 3; s.plate.position.set(s.p[0], y + Math.max(.45, 28 * px), s.p[1]); const h = Math.max(.42, 25 * px); s.plate.scale.set(h * s.w / 78, h, 1);
     }
-    if (picked && !fly && Math.hypot(picked.from[0] - me.x, picked.from[1] - me.z) > 6) picked = null; if (picked) best = fly ? null : picked; if (best !== near) { near = best; $('info').hidden = !near; if (near) { $('info').children[0].textContent = near.name; $('info').children[1].textContent = near.text; } }
+    if (picked && !fly && Math.hypot(picked.from[0] - me.x, picked.from[1] - me.z) > 6) picked = null; if (picked) best = fly ? null : picked; if (guest && meet(k)) best = { name: guest.name, text: guest.say.join(' ') }, near && near.name === guest.name && (best = near); if (best !== near) { near = best; $('info').hidden = !near; if (near) { $('info').children[0].textContent = near.name; $('info').children[1].textContent = near.text; } }
     if (frames++ % 3 === 0) drawMap(); rend.render(scene, cam);
   };
   setTime(true); requestAnimationFrame(step); requestAnimationFrame(() => { $('load').hidden = true; });
