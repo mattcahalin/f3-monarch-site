@@ -34,8 +34,12 @@ export const EVENTS = [
     place: 'Black Diamond, Eureka (County Line region)', address: '401 Forby Rd, Eureka, MO', blurb: '5 on 2 visits County Line to lead a hard one.' },
   { id: 'balls-of-steel-2026-12-31', title: 'Balls of Steel 11', emoji: '💪', kind: 'workout', date: '2026-12-31', start: '04:30',
     place: 'The Paddock (Corridor region)', address: '13525 Clayton Rd, St. Louis, MO', blurb: 'An early, extra-tough workout to close out the year.' },
+  { id: 'thirsty-2027-01-02', title: 'Beatdown for the Thirsty', emoji: '💧', kind: 'workout', date: '2027-01-02', start: '05:15',
+    place: 'Game Day, Eureka Soccer Park (County Line region)', address: '102 Williams Rd, Eureka, MO 63025', blurb: 'The 7th annual workout to help bring safe water to 6,000 people in Homa Bay County, Kenya. Free to attend, with free breakfast after.' },
   { id: 'rotating-2027-01-02', title: 'Saturday Rotating: Pickle Jar', emoji: '🥒', kind: 'workout', date: '2027-01-02', start: '05:30',
-    place: 'Pickle Jar, Vlasis Park, Ballwin', address: '38.5957,-90.5403', blurb: 'The Saturday workout that moves to a different Monarch AO each week.' },
+    place: 'Pickle Jar, Vlasis Park, Ballwin', address: '38.5957,-90.5403', blurb: "The Saturday workout that moves to a different Monarch AO each week. This one is also Porky's 1-year anniversary." },
+  { id: 'the-way-flag-2027-01-11', title: 'Flag handoff at The Way', emoji: '🚩', kind: 'workout', date: '2027-01-11', start: '05:30', finish: '06:15',
+    place: 'The Way, Crestview Middle School, Ballwin', address: '38.6063,-90.5931', blurb: 'The site Q passes the flag to the next man.' },
   { id: 'forge-2027-01-25', title: 'The Forge: Mousetrap', emoji: '🔨', kind: 'workout', date: '2027-01-25',
     place: 'Mousetrap, Wildwood Community Park', address: '38.5870,-90.6482', blurb: 'The monthly tough one, shared with Spirit. The man who stands out goes home with the Forge hammer.' },
   { id: 'meadery-2027-01-30', title: "Old Northmen's Meadery grand opening", emoji: '🍯', kind: 'social', date: '2027-01-30', start: '13:00', finish: '17:00',
@@ -45,8 +49,7 @@ export const EVENTS = [
 ];
 
 export const SOON = [
-  { title: 'Flag handoff at The Way', when: 'Early January', blurb: 'The site Q passes the flag to the next man.', until: '2027-01-31' },
-  { title: "YHQ's 6-year anniversary", when: 'First week of January', blurb: 'Six years in the gloom.', until: '2027-01-09' },
+  { title: "Gumbo's 6-year anniversary", when: 'First week of January', blurb: 'Six years in the gloom.', until: '2027-01-09' },
   { title: 'F3 Bible study', when: 'Back in January, after a holiday break', blurb: "Usually Fridays at 6:30 AM at McDonald's, 15204 Manchester Rd, Ballwin.", until: '2027-01-31' },
 ];
 
